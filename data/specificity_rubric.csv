@@ -1,0 +1,6 @@
+score,label,definition,required_elements,example_pattern,status
+1,Generic,"AI is mentioned with no business area or function.",none,"We use AI to improve our business.",DRAFT - agree with C
+2,Area named,"Names the business area or purpose, but not what the AI actually does.",(a),"We apply AI in fraud prevention.",DRAFT - agree with C
+3,Concrete application,"Says what the AI does in that area - a specific function or task.",(a) + (b),"Machine-learning models flag suspicious card transactions for analyst review.",DRAFT - agree with C
+4,Named tool or quantified deployment,"A concrete application plus a named tool, model or vendor, or a number for scale (users, use cases, documents, volume).",(a) + (b) + (c) or (d),"[Named assistant] is used by [N] advisors to prepare client meetings.",DRAFT - agree with C
+5,Quantified outcome,"States a measured result that the passage attributes to the AI (time, cost, revenue, error or productivity change).",(e) - usually with (a) + (b),"[Named tool] cut document review time by [X]%.",DRAFT - agree with C

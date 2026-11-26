@@ -184,7 +184,17 @@ def test_taxonomy_file_is_consistent():
     tax = read_csv(DATA / "taxonomy.csv")
     need = {"category_id", "category", "definition", "include_rules", "exclude_rules", "example_paraphrase", "example_citation"}
     assert need <= set(tax[0]) and len({t["category_id"] for t in tax}) == len(tax)
-    assert all(t["status"].startswith("v0.1-DRAFT") for t in tax)
+    assert all(t["status"].startswith("v0.") and "DRAFT" in t["status"] for t in tax)
+    framing = read_csv(DATA / "framing_rules.csv")
+    assert [f["framing"] for f in framing] == ["talk", "plan", "use"]
+    for t in tax:                                      # every allowed framing exists; risk and C00 are talk only
+        allowed = t["allowed_framing"].split(";")
+        assert allowed and set(allowed) <= {"talk", "plan", "use"}
+        if t["category_id"] in ("C12", "C00"):
+            assert allowed == ["talk"]
+    assert [r["score"] for r in read_csv(DATA / "specificity_rubric.csv")] == ["1", "2", "3", "4", "5"]
+    changes = read_csv(DATA / "taxonomy_changelog.csv")
+    assert changes and len({c["change_id"] for c in changes}) == len(changes)
 
 
 # ------------------------------------------------------------- taxonomy document
@@ -222,3 +232,53 @@ def test_taxonomy_doc_word_copy(tmp_path):
     d = Document(out)
     assert d.paragraphs[0].text == "Title" and "**" not in d.paragraphs[1].text and "*" not in d.paragraphs[1].text
     assert d.tables[0].cell(1, 0).text == "x | y" and "Source: s" in d.paragraphs[-1].text
+
+
+# ------------------------------------------------------------- TP3 scope + gold set
+def test_extractor_scope_filter():
+    from part2_extract_ai_passages import keep_filing
+    assert keep_filing("jpm", "10-K", 2023, ["jpm"], ["10-K"], [2021, 2025])
+    assert not keep_filing("jpm", "ARS", 2023, ["jpm"], ["10-K"], [2021, 2025])      # form outside scope
+    assert not keep_filing("jpm", "10-K", 2026, ["jpm"], ["10-K"], [2021, 2025])     # year outside scope
+    assert not keep_filing("wfc", "10-K", 2023, ["jpm"], ["10-K"], [2021, 2025])     # firm outside scope
+    assert not keep_filing("jpm", "10-K", "", None, None, [2021, 2025])              # unknown year
+    assert keep_filing("x", "8-K", "", None, None, None)                              # no limits
+
+
+def _gold_passages():
+    rows = []
+    for firm, fy, form, n in (("jpm", "2023", "10-K", 30), ("jpm", "2024", "10-K", 15), ("bac", "2024", "10-K", 4),
+                              ("bac", "2025", "10-K", 1), ("jpm", "2024", "ARS", 20)):
+        rows += [{"passage_id": f"{firm}-{fy}-{form}-{i:02d}", "firm_id": firm, "fiscal_year": fy, "form": form,
+                  "section": "", "page": "", "text": f"AI text {i}", "dup_of": ""} for i in range(n)]
+    rows.append({"passage_id": "dup-1", "firm_id": "jpm", "fiscal_year": "2024", "form": "10-K", "section": "",
+                 "page": "", "text": "AI text 0", "dup_of": "jpm-2023-10-K-00"})
+    return rows
+
+
+def test_gold_sample_scope_spread_and_blank():
+    import part2_gold_sample as gs
+    pool = [p for p in _gold_passages() if gs.in_scope(p, ["10-K"], [2021, 2025])]
+    assert len(pool) == 50 and all(p["form"] == "10-K" for p in pool)                 # ARS and duplicate dropped
+    s1, s2 = gs.draw_sample(pool, 20, seed=7), gs.draw_sample(pool, 20, seed=7)
+    assert [p["passage_id"] for p in s1] == [p["passage_id"] for p in s2] and len(s1) == 20
+    assert {(p["firm_id"], p["fiscal_year"]) for p in s1} == {("jpm", "2023"), ("jpm", "2024"), ("bac", "2024"),
+                                                              ("bac", "2025")}           # every firm-year present
+    rows = gs.sheet_rows(s1)
+    assert all(r[c] == "" for r in rows for c in gs.LABEL_COLS) and rows[0]["gold_id"] == "G001"
+
+
+def test_gold_cli_refuses_to_overwrite(tmp_path, monkeypatch):
+    import part2_gold_sample as gs
+    pfile = tmp_path / "ai_passages.csv"
+    write_csv(pfile, _gold_passages(), list(_gold_passages()[0]))
+    argv = ["x", "--passages", str(pfile), "--out", str(tmp_path), "--n", "10", "--forms", "10-K"]
+    monkeypatch.setattr(sys, "argv", argv)
+    gs.main()
+    a, b = read_csv(tmp_path / "gold_coder1.csv"), read_csv(tmp_path / "gold_coder2.csv")
+    assert a == b and len(a) == 10 and (tmp_path / "gold_rating_guide.md").exists()
+    with pytest.raises(SystemExit):
+        gs.main()                                                     # a coder may have started
+    monkeypatch.setattr(sys, "argv", argv + ["--force"])
+    gs.main()
+    assert len(list((tmp_path / "archive").glob("gold_coder*.csv"))) == 2

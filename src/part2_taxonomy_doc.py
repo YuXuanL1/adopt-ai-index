@@ -8,6 +8,9 @@ re-run after every taxonomy revision so the document never drifts from the data.
 Reads (missing files are reported, never fatal):
   data/taxonomy.csv                          categories, rules, paraphrased examples + citations
   data/taxonomy_starter_crosswalk.csv        what happened to each starter-list category
+  data/framing_rules.csv                     talk / plan / use definitions, rules and examples
+  data/specificity_rubric.csv                1-5 specificity scale
+  data/taxonomy_changelog.csv                changes since v0.1 and open decisions
   outputs/part2/ai_passages.csv              to count passages and check cited passage ids
   outputs/part2/sample_manifest.csv          frozen sample, if any (else the draft is noted)
 
@@ -26,9 +29,13 @@ from pathlib import Path
 
 from config import DATA
 from part2_common import PART2_OUT, read_csv, rel
+from part2_gold_sample import SPEC_ELEMENTS
 
 TAXONOMY = DATA / "taxonomy.csv"
 CROSSWALK = DATA / "taxonomy_starter_crosswalk.csv"
+FRAMING = DATA / "framing_rules.csv"
+RUBRIC = DATA / "specificity_rubric.csv"
+CHANGELOG = DATA / "taxonomy_changelog.csv"
 PASSAGES = PART2_OUT / "ai_passages.csv"
 FROZEN = PART2_OUT / "sample_manifest.csv"
 OUT = PART2_OUT / "taxonomy_document.md"
@@ -62,12 +69,12 @@ def cited_ids(rows: list[dict]) -> dict[str, list[str]]:
     return {r["category_id"]: _PID.findall(r.get("example_citation", "")) for r in rows}
 
 
-def check_citations(rows: list[dict], passages: list[dict]) -> list[str]:
+def check_citations(rows: list[dict], passages: list[dict], key: str = "category_id") -> list[str]:
     """Problems with the examples: wrong count, unpaired citations, ids not in ai_passages.csv."""
     known = {p["passage_id"] for p in passages}
     out = []
     for r in rows:
-        cid = r["category_id"]
+        cid = r[key]
         ex, cit = numbered(r.get("example_paraphrase", "")), numbered(r.get("example_citation", ""))
         if not 2 <= len(ex) <= 3:
             out.append(f"{cid}: {len(ex)} examples (the assignment asks for 2-3)")
@@ -100,7 +107,9 @@ def _cell(text: str) -> str:
     return (text or "").replace("|", "\\|").replace("\n", " ")
 
 
-def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: bool, today: str) -> str:
+def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: bool, today: str,
+          framing: list[dict] | None = None, rubric: list[dict] | None = None, changes: list[dict] | None = None) -> str:
+    framing, rubric, changes = framing or [], rubric or [], changes or []
     use = [r for r in rows if is_use(r)]
     non = [r for r in rows if not is_use(r)]
     status = sorted({r.get("status", "") for r in rows} - {""})
@@ -113,7 +122,7 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
         firms = ", ".join(x.upper() for x in f["firms"])
         o += ["> **Status.** Draft for team review. Built from "
               + ("the frozen document sample" if frozen else "all filings on disk (sample not frozen yet)")
-              + f" for **{firms}** only. Categories must be re-checked when the other pilot banks are added.", ""]
+              + f" for **{firms}** only. Categories must be re-checked when the other firms in scope are added.", ""]
 
     # 1. Purpose
     o += ["## 1. Purpose and unit of analysis", "",
@@ -126,7 +135,10 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
           f"- **Non-use categories** ({', '.join(r['category_id'] for r in non)}): AI is mentioned, but no specific "
           "use is the subject — strategy and spending, risks and governance, or text that is not about the firm's "
           "own AI at all. These are kept, not discarded, so later parts can measure how much AI text is talk rather "
-          "than use.", ""]
+          "than use.", "",
+          "Besides the category, each passage gets two more labels: **framing** — whether the firm only *talks* about "
+          "AI, *plans* it, or *uses* it (section 6) — and **specificity**, 1–5 (section 7). The category says what the "
+          "passage is about; framing says how real the firm claims it is.", ""]
 
     # 2. Method
     o += ["## 2. How it was built", ""]
@@ -142,7 +154,7 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
               f"open coding (`{rel(PART2_OUT / 'open_coding_sheet.csv')}`) is the check on it.",
               "4. **Grouping.** Similar uses were grouped into categories, then compared with the assignment's "
               "starter list: categories were kept, merged, split, or added when the filings required it "
-              "(section 6). Uses with no supporting passage were not adopted (section 7).",
+              "(section 8). Uses with no supporting passage were not adopted (section 9).",
               "5. **Rules.** Each category got inclusion/exclusion rules written from the boundary cases met in "
               "coding, and 2–3 paraphrased examples cited to the filing, page/section and passage id.", ""]
     else:
@@ -150,11 +162,12 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
 
     # 3. Overview
     o += ["## 3. Categories at a glance", "",
-          "| ID | Category | AI use? | Definition | Supporting passages |", "|---|---|---|---|---|"]
+          "| ID | Category | AI use? | Allowed framing | Definition | Supporting passages |",
+          "|---|---|---|---|---|---|"]
     for r in rows:
         n = len([x for x in (r.get("supporting_passages") or "").split(";") if x.strip()])
         o.append(f"| {r['category_id']} | {_cell(r['category'])} | {'yes' if is_use(r) else 'no'} | "
-                 f"{_cell(r['definition'])} | {n} |")
+                 f"{_cell((r.get('allowed_framing') or '').replace(';', ', '))} | {_cell(r['definition'])} | {n} |")
     o += ["", "_Supporting passages = passages linked to the category while drafting; not a full count._", ""]
 
     # 4. General rules
@@ -165,7 +178,9 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
           "2. Does it name a **specific business use** of AI as its main subject? Code that use (**C01–C10**), "
           "even if strategy words appear around it. If several uses are named, pick the one described most.",
           "3. Is it about **risks created by AI**, AI regulation or **oversight** of AI? Code **C12**.",
-          "4. Otherwise — ambition, budgets, data readiness, talent, use-case counts, rankings — code **C11**.", "",
+          "4. Otherwise — ambition, budgets, data readiness, talent, use-case counts, rankings — code **C11**.",
+          "5. Then set **framing** (section 6) — it must be one the category allows — and **specificity** "
+          "(section 7) for the claim about that category.", "",
           "Judge only from the passage text. Automation, algorithms or models with **no AI term** in the passage "
           "are not AI. Boundary rules for each category are in section 5.", ""]
 
@@ -180,19 +195,46 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
               "", "**Examples (paraphrased):**", ""]
         for i, e in enumerate(ex):
             o.append(f"{i + 1}. {e}  \n   _Source: {cit[i] if i < len(cit) else 'citation missing'}_")
+        if r.get("allowed_framing"):
+            o += ["", f"**Allowed framing:** {r['allowed_framing'].replace(';', ', ')}"]
         o += ["", f"**Relation to starter list:** {r.get('starter_mapping', '')}"]
         if (r.get("review_notes") or "").strip():
             o += ["", f"**Note for reviewers:** {r['review_notes']}"]
         o.append("")
 
-    # 6. Crosswalk
-    o += ["## 6. Changes from the starter list", "",
+    # 6. Framing
+    o += ["## 6. Framing: talk, plan or use", "",
+          "Framing records the status the firm **claims** for its AI — not whether the claim is true. "
+          "Judge it for the coded category only.", ""]
+    if not framing:
+        o += [f"_`{rel(FRAMING)}` not found._", ""]
+    for fr in framing:
+        ex, cit = numbered(fr.get("example_paraphrase", "")), numbered(fr.get("example_citation", ""))
+        o += [f"### {fr['framing']} — {fr['label']}", "", f"**Definition.** {fr['definition']}", "",
+              f"**Decision rules.** {fr['decision_rules']}", "",
+              f"**Cue phrases (hints, not rules):** {fr.get('cue_phrases', '').replace(';', ',')}", "",
+              "**Examples (paraphrased):**", ""]
+        for i, e in enumerate(ex):
+            o.append(f"{i + 1}. {e}  \n   _Source: {cit[i] if i < len(cit) else 'citation missing'}_")
+        o.append("")
+
+    # 7. Specificity
+    o += ["## 7. Specificity (1–5)", "",
+          "How much detail the passage gives about the coded category. Count only what is stated.", "",
+          "| Score | Label | Definition | Needs | Pattern |", "|---|---|---|---|---|"]
+    o += [f"| {r['score']} | {_cell(r['label'])} | {_cell(r['definition'])} | {_cell(r['required_elements'])} | "
+          f"{_cell(r['example_pattern'])} |" for r in rubric] or ["| | _" + rel(RUBRIC) + " not found_ | | | |"]
+    o += ["", f"Elements: {SPEC_ELEMENTS}. A target is not an outcome (max 4). C00 passages get 1. "
+          "Patterns use placeholders, not real figures.", ""]
+
+    # 8. Crosswalk
+    o += ["## 8. Changes from the starter list", "",
           "| Starter category | v0.1 | Decision | Evidence in sample | Reason |", "|---|---|---|---|---|"]
     for c in cross:
         o.append(f"| {_cell(c['starter_category'])} | {_cell(c['v01_category_ids'])} | {_cell(c['decision'])} | "
                  f"{_cell(c['evidence_in_sample'])} | {_cell(c['reason'])} |")
     gaps = [c for c in cross if (c.get("evidence_in_sample") or "").strip().lower() in ("none", "partial")]
-    o += ["", "## 7. Not yet supported by evidence", ""]
+    o += ["", "## 9. Not yet supported by evidence", ""]
     o += [f"- **{c['starter_category']}** ({c['starter_examples']}): {c['reason']}" for c in gaps] or ["- none"]
     o += [f"- **{name}**: {why}" for name, why in OTHER_GAPS]
     o += ["", "These stay out of the taxonomy until passages from other firms or sectors support them. "
@@ -200,19 +242,31 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
           "plan design and auto-features, sponsor analytics, participant chatbots) are also not covered yet: "
           "they need filings from retirement-plan providers.", ""]
 
-    # 8. Limits
-    o += ["## 8. Limitations", ""]
+    # 10. Change log
+    o += ["## 10. Change log and open decisions", ""]
+    if changes:
+        o += ["| ID | Categories | Change | Reason | Status |", "|---|---|---|---|---|"]
+        o += [f"| {c['change_id']} | {_cell(c['categories'])} | {_cell(c['change'])} | {_cell(c['reason'])} | "
+              f"{_cell(c['status'])} |" for c in changes]
+    else:
+        o.append(f"_No changes recorded in `{rel(CHANGELOG)}`._")
+    o.append("")
+
+    # 11. Limits
+    o += ["## 11. Limitations", ""]
     if f and len(f["firms"]) == 1:
         o.append(f"- **One firm.** Every example comes from {f['firms'][0].upper()}, so the taxonomy describes how one "
                  "bank talks about AI. Category boundaries may move when other banks are added.")
     o += ["- **Where the text comes from.** Most concrete uses appear in annual-report shareholder letters, which "
           "are promotional and unaudited; the categories record what firms *say*, not verified deployment.",
+          "- **Scope change.** The final index reads 10-K filings only, but most examples here come from annual-report "
+          "letters; they are being re-sourced from 10-Ks (change log).",
           "- **Keyword recall.** Uses described without any AI term are not found, so some uses may be missing.",
           "- **One category per passage.** Passages that name several uses are coded by their main use; the others "
           "are lost at this level.",
           "- **Drafted with AI assistance.** The team must check every definition, rule and paraphrase against the "
           "cited passages before submission.", ""]
-    o += ["## 9. Citation and paraphrase policy", "",
+    o += ["## 12. Citation and paraphrase policy", "",
           "Examples are paraphrased, never copied, and each cites the firm, document, filing date, SEC accession "
           f"number, page or section, and the passage id. The full passage text is in `{rel(PASSAGES)}` for checking; "
           "it is a working file and is not reproduced here (see the appendix).", ""]
@@ -370,14 +424,21 @@ def md_to_docx(md: str, path: Path) -> bool:
 
 def main() -> None:
     rows, cross, passages = read_csv(TAXONOMY), read_csv(CROSSWALK), read_csv(PASSAGES)
+    framing, rubric, changes = read_csv(FRAMING), read_csv(RUBRIC), read_csv(CHANGELOG)
     print("Inputs:")
-    for path, data in ((TAXONOMY, rows), (CROSSWALK, cross), (PASSAGES, passages), (FROZEN, read_csv(FROZEN))):
+    for path, data in ((TAXONOMY, rows), (CROSSWALK, cross), (FRAMING, framing), (RUBRIC, rubric),
+                       (CHANGELOG, changes), (PASSAGES, passages), (FROZEN, read_csv(FROZEN))):
         print(f"  {'ok     ' if data else 'MISSING'} {rel(path)} ({len(data)} rows)")
     if not rows:
         raise SystemExit(f"No categories in {rel(TAXONOMY)} - nothing to write.")
-    problems = check_citations(rows, passages)
+    problems = check_citations(rows, passages) + check_citations(framing, passages, key="framing")
+    frames = {f["framing"] for f in framing}
+    for r in rows:
+        bad = [x for x in (r.get("allowed_framing") or "").split(";") if x.strip() and x.strip() not in frames]
+        if bad:
+            problems.append(f"{r['category_id']}: allowed_framing {bad} not defined in {rel(FRAMING)}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    md = build(rows, cross, passages, FROZEN.exists(), date.today().isoformat())
+    md = build(rows, cross, passages, FROZEN.exists(), date.today().isoformat(), framing, rubric, changes)
     OUT.write_text(md, encoding="utf-8")
     wrote_docx = md_to_docx(md, OUT_DOCX)
     n_ex = sum(len(numbered(r.get("example_paraphrase", ""))) for r in rows)

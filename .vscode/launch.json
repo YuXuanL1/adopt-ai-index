@@ -104,6 +104,15 @@
       "cwd": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Part 2 - Gold-set coder sheets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/part2_gold_sample.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
     }
   ]
 }

@@ -25,6 +25,10 @@ Outputs (outputs/part2/):
 Run:
   python src/part2_extract_ai_passages.py
   python src/part2_extract_ai_passages.py --source all
+  python src/part2_extract_ai_passages.py --forms all --years 2023 2026    # override the TP3 scope
+
+Scope (which firms, forms and fiscal years) comes from data/part2_settings.json: pilot_firms,
+forms (TP3: 10-K only) and fiscal_years (TP3: 2021-2025). --firms/--forms/--years override it.
 """
 from __future__ import annotations
 
@@ -153,20 +157,37 @@ def merge_coding_sheet(existing: list[dict], passages: list[dict]) -> list[dict]
 
 
 # ------------------------------------------------------------------ documents to read
-def documents(source: str, settings: dict) -> tuple[list[dict], str]:
+def keep_filing(firm_id: str, form: str, fiscal_year, firms=None, forms=None, years=None) -> bool:
+    """Scope filter. Empty/None means 'any'. years = [first, last] fiscal year, inclusive."""
+    if firms and firm_id not in firms:
+        return False
+    if forms and form not in forms:
+        return False
+    if years:
+        try:
+            fy = int(fiscal_year)
+        except (TypeError, ValueError):
+            return False
+        if not years[0] <= fy <= years[-1]:
+            return False
+    return True
+
+
+def documents(source: str, settings: dict, firms=None, forms=None, years=None) -> tuple[list[dict], str]:
     from part2_sample_docs import to_rows
     frozen, draft = PART2_OUT / "sample_manifest.csv", PART2_OUT / "sample_manifest_draft.csv"
+    scope = lambda r: keep_filing(r["firm_id"], r["form"], r.get("fiscal_year"), firms, forms, years)  # noqa: E731
     if source in ("auto", "sample") and frozen.exists():
-        return read_csv(frozen), "frozen_sample"
+        return [r for r in read_csv(frozen) if scope(r)], "frozen_sample"
     if source == "sample":
         raise SystemExit(f"No frozen sample at {frozen}. Run part2_sample_docs.py --freeze, or use --source all.")
     if source == "draft":
         if not draft.exists():
             raise SystemExit(f"No draft sample at {draft}. Run src/part2_sample_docs.py first.")
-        return read_csv(draft), "draft_sample"
+        return [r for r in read_csv(draft) if scope(r)], "draft_sample"
     filings, _ = scan_filings()
-    pilot = set(settings.get("pilot_firms", []))
-    rows = to_rows([f for f in filings if not pilot or f.firm_id in pilot], firm_info())
+    rows = to_rows([f for f in filings if keep_filing(f.firm_id, f.form, f.fiscal_year, firms, forms, years)],
+                   firm_info())
     for r in rows:
         r["sample_id"] = ""
     return rows, "all_available"
@@ -177,11 +198,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--source", choices=["auto", "sample", "draft", "all"], default="auto")
     ap.add_argument("--out", type=Path, default=PART2_OUT)
+    ap.add_argument("--firms", nargs="*", help="firm_ids (default: pilot_firms in data/part2_settings.json)")
+    ap.add_argument("--forms", nargs="*", help="forms, e.g. 10-K 'DEF 14A' (default: forms in settings; 'all' = any)")
+    ap.add_argument("--years", nargs=2, type=int, metavar=("FIRST", "LAST"),
+                    help="fiscal years, inclusive (default: fiscal_years in settings)")
     args = ap.parse_args()
 
-    docs, doc_set = documents(args.source, settings)
+    firms = args.firms or settings.get("pilot_firms") or None
+    forms = args.forms if args.forms is not None else settings.get("forms")
+    forms = None if not forms or forms == ["all"] else forms
+    years = args.years or settings.get("fiscal_years") or None
+    docs, doc_set = documents(args.source, settings, firms, forms, years)
+    print(f"Scope: firms {', '.join(firms) if firms else 'all'} | forms {', '.join(forms) if forms else 'all'} | "
+          f"fiscal years {f'{years[0]}-{years[-1]}' if years else 'all'}")
     if doc_set == "all_available":
-        print("WARNING: no frozen sample yet - reading EVERY pilot filing on disk (provisional run).")
+        print("Reading every filing on disk inside that scope (no frozen sample).")
     print(f"Documents: {len(docs)} ({doc_set})")
     terms, sections = load_keywords(), load_sections()
     passages, stats, failed = [], defaultdict(Counter), []

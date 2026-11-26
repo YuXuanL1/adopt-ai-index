@@ -8,6 +8,7 @@
 | 2 — Taxonomy | `src/part2_sample_docs.py` | Stratified 30–50 filing sample (draft, then frozen on approval) + coverage report |
 | 2 — Taxonomy | `src/part2_extract_ai_passages.py` | Every AI passage with firm/quarter/form/section/page + a blank open-coding sheet |
 | 2 — Taxonomy | `src/part2_taxonomy_doc.py` | The taxonomy document (deliverable, Markdown + Word) built from `data/taxonomy.csv`, with every cited passage checked |
+| 2 — Taxonomy | `src/part2_gold_sample.py` | 60-passage gold set: two identical blank coder sheets + labeling guide |
 
 ## 1. Set up (once)
 
@@ -121,16 +122,29 @@ changes:
 ## 7. Part 2 — Categorization taxonomy
 
 Part 2 turns the filings into AI passages and a taxonomy built **from those passages** (not from the
-starter list): **what the AI is used for** (`data/taxonomy.csv`), with inclusion/exclusion rules
-and cited, paraphrased examples. Scoring (specificity, evidence, sentiment) and the inter-rater
-check belong to Part 3. Nothing in Part 2 touches the network.
+starter list). Every passage gets three labels: **category** — what it is about
+(`data/taxonomy.csv`); **framing** — whether the firm only *talks* about AI, *plans* it or *uses* it
+(`data/framing_rules.csv`); and **specificity** 1–5 (`data/specificity_rubric.csv`). Nothing in
+Part 2 touches the network.
+
+**TP3 scope** (`data/part2_settings.json`): 10-K filings only, FY2021–FY2025, 8 firms
+(`jpm bac trow blk voya pfg met schw`). The extractor reads every filing on disk inside that scope;
+`--firms`, `--forms` and `--years` override it.
 
 ```bash
-python src/part2_sample_docs.py                     # draft sample + coverage report (re-run freely)
-python src/part2_sample_docs.py --freeze --reason "5 banks downloaded, approved by team"
-python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv
+python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv (TP3 scope)
+python src/part2_gold_sample.py                     # 60-passage gold set: two blank coder sheets + guide
 python src/part2_taxonomy_doc.py                    # outputs/part2/taxonomy_document.md + .docx
+python src/part2_sample_docs.py                     # (v0.1 only) stratified sample across form types
 ```
+
+**Gold set.** `part2_gold_sample.py` draws 60 unique passages in scope, spread over firm × fiscal
+year, and writes `gold_coder1.csv` (B) and `gold_coder2.csv` (C): same rows, same order, blank
+`category`, `framing`, `specificity`, `evidence_quote`, plus `gold_rating_guide.md`. The coders label
+on their own; their agreement (Cohen's kappa) and the resolved labels (`eval/gold_labels.csv`) are
+the next step. The sheets stay in `outputs/part2/` (not committed — the `text` column is verbatim
+filing text) and the script will not overwrite them (`--force` archives first). Before the 10-K pull,
+`--forms all` draws from every form on disk.
 
 **Workflow.** (1) Freeze the sample. (2) Extract passages. (3) Each team member fills
 `open_coding_sheet.csv` — a free-text `use_description` and a `proposed_category` per passage
@@ -178,15 +192,20 @@ earliest passage, so it is coded once but still counted per filing later.
 | --- | --- |
 | Add/remove AI terms or false-positive vetoes | `data/ai_keywords.csv` (quote a pattern that contains a comma) |
 | Change how many filings per firm and form | `data/part2_sample_plan.csv` |
-| Change seed, pilot firms, passage window | `data/part2_settings.json` |
+| Change seed, firms, forms, fiscal years, passage window, gold-set size | `data/part2_settings.json` |
 | Fix section labels | `data/part2_sections.csv` |
 | Revise categories, rules and examples | `data/taxonomy.csv` (+ `data/taxonomy_starter_crosswalk.csv`) |
+| Revise talk / plan / use or specificity | `data/framing_rules.csv`, `data/specificity_rubric.csv` |
+| Record a taxonomy decision | `data/taxonomy_changelog.csv` |
 
-### Taxonomy v0.1 (DRAFT — for team review)
+### Taxonomy v0.2 (DRAFT — for team review)
 
-Drafted with AI assistance from **JPMorgan only** — all 30 filings on disk on 2026-11-09, 147 unique
-passages. It must be re-checked when the other four banks arrive. Each category has a definition,
-include/exclude rules, three paraphrased and cited examples, and the passage ids that support it.
+v0.1 was drafted with AI assistance from **JPMorgan only** — all 30 filings on disk on 2026-11-09,
+147 unique passages. v0.2 (2026-11-26) adds framing and specificity, `allowed_framing` per category
+(C12 and C00 are always talk), and renames C00; every change and open decision is in
+`data/taxonomy_changelog.csv`. Still to do before freezing v1.0: the team review, examples
+re-sourced from 10-Ks (only 3 of 39 come from a 10-K today), and decisions on insurance underwriting,
+portfolio construction and retirement sub-tags once the new firms' 10-Ks are in.
 
 | ID | Category | AI use? | Starter list |
 | --- | --- | --- | --- |

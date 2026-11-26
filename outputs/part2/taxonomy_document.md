@@ -1,8 +1,8 @@
-# AI-Use Categorization Taxonomy — v0.1-DRAFT - for team review
+# AI-Use Categorization Taxonomy — v0.2-DRAFT - for team review
 
-_Generated 2026-11-09 by `src/part2_taxonomy_doc.py` from `data/taxonomy.csv` and `data/taxonomy_starter_crosswalk.csv`. Edit those files and re-run; do not edit this document by hand._
+_Generated 2026-11-26 by `src/part2_taxonomy_doc.py` from `data/taxonomy.csv` and `data/taxonomy_starter_crosswalk.csv`. Edit those files and re-run; do not edit this document by hand._
 
-> **Status.** Draft for team review. Built from all filings on disk (sample not frozen yet) for **JPM** only. Categories must be re-checked when the other pilot banks are added.
+> **Status.** Draft for team review. Built from all filings on disk (sample not frozen yet) for **JPM** only. Categories must be re-checked when the other firms in scope are added.
 
 ## 1. Purpose and unit of analysis
 
@@ -11,31 +11,33 @@ The taxonomy classifies **AI passages** — a sentence that mentions AI plus one
 - **AI-use categories** (C01, C02, C03, C04, C05, C06, C07, C08, C09, C10): the passage names a business function where the firm applies AI.
 - **Non-use categories** (C11, C12, C00): AI is mentioned, but no specific use is the subject — strategy and spending, risks and governance, or text that is not about the firm's own AI at all. These are kept, not discarded, so later parts can measure how much AI text is talk rather than use.
 
+Besides the category, each passage gets two more labels: **framing** — whether the firm only *talks* about AI, *plans* it, or *uses* it (section 6) — and **specificity**, 1–5 (section 7). The category says what the passage is about; framing says how real the firm claims it is.
+
 ## 2. How it was built
 
 1. **Documents.** Filings already downloaded in Part 1 (10-K, 10-Q, earnings 8-K, proxy DEF 14A, annual report ARS). AI terms were found in 14 documents.
 2. **Passages.** A keyword list (`data/ai_keywords.csv`) found 165 AI passages; 147 remain after removing repeated text (e.g. the annual report reprinting the 10-K). Unique passages by form: 10-K 19, 8-K 2, ARS 88, DEF 14A 38.
 3. **Open coding.** Unique passages were read and their AI use described in free text before any category list was applied. For this draft that pass was done with AI assistance; the team's own open coding (`outputs/part2/open_coding_sheet.csv`) is the check on it.
-4. **Grouping.** Similar uses were grouped into categories, then compared with the assignment's starter list: categories were kept, merged, split, or added when the filings required it (section 6). Uses with no supporting passage were not adopted (section 7).
+4. **Grouping.** Similar uses were grouped into categories, then compared with the assignment's starter list: categories were kept, merged, split, or added when the filings required it (section 8). Uses with no supporting passage were not adopted (section 9).
 5. **Rules.** Each category got inclusion/exclusion rules written from the boundary cases met in coding, and 2–3 paraphrased examples cited to the filing, page/section and passage id.
 
 ## 3. Categories at a glance
 
-| ID | Category | AI use? | Definition | Supporting passages |
-|---|---|---|---|---|
-| C01 | Fraud, financial crime & KYC | yes | AI used to detect or prevent fraud, screen transactions (sanctions/AML) and run know-your-customer due diligence. | 8 |
-| C02 | Credit underwriting & decisioning | yes | AI used in deciding whether, how much and at what terms to lend (consumer, mortgage, card, commercial). | 4 |
-| C03 | Risk management & modelling | yes | AI/ML used to measure, monitor or manage the firm's own market, credit, liquidity or operational risk, incl. valuation and stress-testing models and 'risk intelligence'. | 6 |
-| C04 | Markets, trading & capital optimization | yes | AI used in trading, pricing, securities inventory, execution or optimizing the trading balance sheet and capital. | 3 |
-| C05 | Advice, sales & personalization | yes | AI that decides or suggests what to offer or recommend to clients - delivered straight to clients (personalization, robo-advice, marketing) or through advisors and bankers (next-best-action and prospecting tools). | 10 |
-| C06 | Customer service, onboarding & client tools | yes | AI used to serve clients' existing needs: contact-centre support, routing, faster onboarding, and AI features inside tools clients use themselves (e.g. cash-flow forecasting). | 5 |
-| C07 | Operations & process automation | yes | AI used to run back- and middle-office processes: payments and trade processing, document handling, workflow, removing manual steps, operations productivity. | 6 |
-| C08 | Software engineering | yes | AI used to write, test or maintain the firm's own software (coding assistants, developer tools). | 5 |
-| C09 | Employee productivity, knowledge & HR | yes | General-purpose AI given to employees (LLM platforms, assistants, knowledge search, drafting/summarizing), plus AI used in HR processes such as training or recruiting. | 6 |
-| C10 | Research & investment insights | yes | AI used to produce or speed up research and investment analysis: reading reports and documents, generating insights for investors or analysts. | 5 |
-| C11 | AI strategy, investment & capability | no | Statements about the firm's AI ambition, spending, data/cloud readiness, AI talent and organization, number of use cases or overall AI value - with NO specific business use as the subject. | 14 |
-| C12 | AI risk, governance & regulation | no | Text about risks created by AI (failures, bias, misuse, AI-enabled attacks, workforce displacement, competition), AI regulation, and how the board and management oversee AI. | 14 |
-| C00 | Context only (not the firm's AI) | no | AI is mentioned but the passage is not about the firm's own AI use, strategy or governance. | 16 |
+| ID | Category | AI use? | Allowed framing | Definition | Supporting passages |
+|---|---|---|---|---|---|
+| C01 | Fraud, financial crime & KYC | yes | talk, plan, use | AI used to detect or prevent fraud, screen transactions (sanctions/AML) and run know-your-customer due diligence. | 8 |
+| C02 | Credit underwriting & decisioning | yes | talk, plan, use | AI used in deciding whether, how much and at what terms to lend (consumer, mortgage, card, commercial). | 4 |
+| C03 | Risk management & modelling | yes | talk, plan, use | AI/ML used to measure, monitor or manage the firm's own market, credit, liquidity or operational risk, incl. valuation and stress-testing models and 'risk intelligence'. | 6 |
+| C04 | Markets, trading & capital optimization | yes | talk, plan, use | AI used in trading, pricing, securities inventory, execution or optimizing the trading balance sheet and capital. | 3 |
+| C05 | Advice, sales & personalization | yes | talk, plan, use | AI that decides or suggests what to offer or recommend to clients - delivered straight to clients (personalization, robo-advice, marketing) or through advisors and bankers (next-best-action and prospecting tools). | 10 |
+| C06 | Customer service, onboarding & client tools | yes | talk, plan, use | AI used to serve clients' existing needs: contact-centre support, routing, faster onboarding, and AI features inside tools clients use themselves (e.g. cash-flow forecasting). | 5 |
+| C07 | Operations & process automation | yes | talk, plan, use | AI used to run back- and middle-office processes: payments and trade processing, document handling, workflow, removing manual steps, operations productivity. | 6 |
+| C08 | Software engineering | yes | talk, plan, use | AI used to write, test or maintain the firm's own software (coding assistants, developer tools). | 5 |
+| C09 | Employee productivity, knowledge & HR | yes | talk, plan, use | General-purpose AI given to employees (LLM platforms, assistants, knowledge search, drafting/summarizing), plus AI used in HR processes such as training or recruiting. | 6 |
+| C10 | Research & investment insights | yes | talk, plan, use | AI used to produce or speed up research and investment analysis: reading reports and documents, generating insights for investors or analysts. | 5 |
+| C11 | AI strategy, investment & capability | no | talk, plan, use | Statements about the firm's AI ambition, spending, data/cloud readiness, AI talent and organization, number of use cases or overall AI value - with NO specific business use as the subject. | 14 |
+| C12 | AI risk, governance & regulation | no | talk | Text about risks created by AI (failures, bias, misuse, AI-enabled attacks, workforce displacement, competition), AI regulation, and how the board and management oversee AI. | 14 |
+| C00 | Not the firm's AI (incl. false positives) | no | talk | AI is mentioned, but the passage is not about the firm's own AI use, plans, strategy or governance - including keyword false positives where the matched word is not about AI at all. | 16 |
 
 _Supporting passages = passages linked to the category while drafting; not a full count._
 
@@ -47,6 +49,7 @@ Give each passage the **one** category it says most about. Work through these qu
 2. Does it name a **specific business use** of AI as its main subject? Code that use (**C01–C10**), even if strategy words appear around it. If several uses are named, pick the one described most.
 3. Is it about **risks created by AI**, AI regulation or **oversight** of AI? Code **C12**.
 4. Otherwise — ambition, budgets, data readiness, talent, use-case counts, rankings — code **C11**.
+5. Then set **framing** (section 6) — it must be one the category allows — and **specificity** (section 7) for the claim about that category.
 
 Judge only from the passage text. Automation, algorithms or models with **no AI term** in the passage are not AI. Boundary rules for each category are in section 5.
 
@@ -79,6 +82,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The consumer bank says its AI work started in risk areas such as fraud detection more than ten years ago.  
    _Source: JPMorganChase 2024 Annual Report (ARS, filed 2025-04-07, acc. 0000019617-25-000326), PDF p. 69; passage jpm-2025-annual-ARS-c34dea_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** Fraud detection & AML/KYC (kept; transaction screening from 'Compliance' moved here)
 
 **Note for reviewers:** Strongest operational evidence in the sample: two passages state quantified results.
@@ -109,6 +114,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The consumer bank describes predictive AI/ML in credit as a mature, established use case.  
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 59; passage jpm-2026-annual-ARS-461216_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** Underwriting (kept, narrowed to lending)
 
 ### C03 — Risk management & modelling
@@ -126,6 +133,7 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 - Risks CAUSED BY AI (bias, AI failures, AI regulation -> C12).
 - Fraud and screening (-> C01).
 - Credit decisions on new loans (-> C02).
+- Risk-factor text saying the firm's own AI models may fail (-> C12, talk).
 
 **Examples (paraphrased):**
 
@@ -135,6 +143,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
    _Source: JPMorganChase 2025 Proxy Statement (DEF 14A, filed 2025-04-07, acc. 0000019617-25-000321), Executive compensation; passage jpm-2025-annual-DEF14A-5992a6_
 3. Asset & Wealth Management says it uses AI in part to streamline processing and manage risk, alongside routine stress testing of client portfolios.  
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 79; passage jpm-2024-annual-ARS-d6cdd3_
+
+**Allowed framing:** talk, plan, use
 
 **Relation to starter list:** Risk management (kept; risks OF AI split out to C12)
 
@@ -165,6 +175,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 64; passage jpm-2026-annual-ARS-9be90e_
 3. Listed AI use cases include tools that optimize how capital is used in the trading business.  
    _Source: JPMorganChase 2024 Annual Report (ARS, filed 2025-04-07, acc. 0000019617-25-000326), PDF p. 73; passage jpm-2025-annual-ARS-a5c7d4_
+
+**Allowed framing:** talk, plan, use
 
 **Relation to starter list:** Trading & execution (kept, broadened to capital optimization)
 
@@ -197,6 +209,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The consumer bank says its AI focus moved from cutting cost and risk toward revenue growth, with data used to personalize at scale.  
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 67; passage jpm-2024-annual-ARS-88c2aa_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** MERGES 'Client-facing advice' + 'Marketing': the filings discuss personalization, sales and advice together and rarely separate them
 
 **Note for reviewers:** If coders keep splitting C05 into advice vs marketing, split it in v0.2.
@@ -227,6 +241,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 69; passage jpm-2024-annual-ARS-27a5ef_
 3. Corporate treasury clients are said to have a cash-flow-forecasting tool to help manage liquidity.  
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 64; passage jpm-2026-annual-ARS-9be90e_
+
+**Allowed framing:** talk, plan, use
 
 **Relation to starter list:** Customer service (kept, broadened with onboarding and client tools)
 
@@ -259,6 +275,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. AWM mentions applying AI to streamline trade, transaction and money-movement processing.  
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 79; passage jpm-2024-annual-ARS-d6cdd3_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** Back-office/operations (kept)
 
 **Note for reviewers:** Note 672c24: the 40% figure is a 2030 TARGET (not a realized result); the 60% figure is stated realized value.
@@ -286,6 +304,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 64; passage jpm-2026-annual-ARS-9be90e_
 3. In 2024 the CEO named software engineering as one of the areas where the firm was exploring generative AI.  
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 19; passage jpm-2024-annual-ARS-d5b7f5_
+
+**Allowed framing:** talk, plan, use
 
 **Relation to starter list:** SPLIT from 'HR/internal productivity': coding is named often, has its own metrics, and shows a clear pilot -> deployment -> impact path
 
@@ -318,6 +338,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. Private-bank advisor training now uses AI-driven role plays; practice volume rose while cost per advisor trained fell by about a quarter.  
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 68; passage jpm-2026-annual-ARS-9ae227_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** HR/internal productivity (kept minus coding)
 
 **Note for reviewers:** In 9ae227 the cost drop is not attributed to AI alone.
@@ -346,6 +368,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 69; passage jpm-2026-annual-ARS-405104_
 3. AWM describes an AI research capability covering about 90,000 securities and 22 million documents.  
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 69; passage jpm-2026-annual-ARS-4b8596_
+
+**Allowed framing:** talk, plan, use
 
 **Relation to starter list:** Research & analytics (kept, narrowed to research for investment decisions)
 
@@ -378,6 +402,8 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The annual-report highlights cite a #1 ranking for AI capability on an external industry index.  
    _Source: JPMorgan Chase 2023 Annual Report (ARS, filed 2024-04-08, acc. 0000019617-24-000278), PDF p. 2; passage jpm-2024-annual-ARS-aab5bf_
 
+**Allowed framing:** talk, plan, use
+
 **Relation to starter list:** NEW - not in the starter list. Captures most 'hype' text, so the index can separate talk from use
 
 **Note for reviewers:** Not an AI USE: exclude from use-category breadth in Part 3, but keep for mention density.
@@ -395,6 +421,7 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 - Director AI expertise
 - Shareholder engagement on AI
 - Responsible-AI controls.
+- Risk factors saying the firm's own AI-based models may fail or be inaccurate
 
 **Exclude:**
 
@@ -409,13 +436,15 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The proxy says the full Board oversees AI matters, with the Audit and Risk Committees overseeing related controls.  
    _Source: JPMorganChase 2026 Proxy Statement (DEF 14A, filed 2026-04-06, acc. 0000019617-26-000096), Board oversight; passage jpm-2026-annual-DEF14A-49df1b_
 
+**Allowed framing:** talk
+
 **Relation to starter list:** NEW - not in the starter list. Regulation OF AI was folded out of 'Compliance & regulatory'
 
-**Note for reviewers:** Risk-factor wording repeats yearly - code the duplicate group once (dup_of).
+**Note for reviewers:** Always framing = talk: risk factors are legal boilerplate, not evidence of deployment, even when they imply the firm uses AI. Risk-factor wording repeats yearly - code the duplicate group once (dup_of).
 
-### C00 — Context only (not the firm's AI) _(not an AI use)_
+### C00 — Not the firm's AI (incl. false positives) _(not an AI use)_
 
-**Definition.** AI is mentioned but the passage is not about the firm's own AI use, strategy or governance.
+**Definition.** AI is mentioned, but the passage is not about the firm's own AI use, plans, strategy or governance - including keyword false positives where the matched word is not about AI at all.
 
 **Include:**
 
@@ -439,11 +468,76 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 3. The CEO calls the firm a 'neural network' of its people - a metaphor about culture, a keyword false positive.  
    _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 29; passage jpm-2026-annual-ARS-a3ab9d_
 
+**Allowed framing:** talk
+
 **Relation to starter list:** NEW - needed because these passages pass the keyword filter
 
 **Note for reviewers:** Kept so the false-positive rate of the keyword list is measurable.
 
-## 6. Changes from the starter list
+## 6. Framing: talk, plan or use
+
+Framing records the status the firm **claims** for its AI — not whether the claim is true. Judge it for the coded category only.
+
+### talk — Talk (AI mentioned; no claim of own use or concrete plan)
+
+**Definition.** AI is mentioned, but the passage does not claim that the firm uses AI or has a concrete plan to: risks, regulation, competition, workforce effects, macro or societal commentary, governance and oversight, or general statements that AI matters.
+
+**Decision rules.** Risk-factor and forward-looking-statement text is talk even when it implies the firm uses AI ('models, including those using AI, may not be effective'): it is legal boilerplate, not a claim about deployment. A general commitment with no named activity, resource or date ('we will deploy AI as we deploy all technology') is talk, not plan. AI used by others (criminals, competitors, clients) is talk. Category C12 and C00 passages are always talk.
+
+**Cue phrases (hints, not rules):** could, may, risk, regulation, competitors, bad actors, we believe AI will, AI will transform
+
+**Examples (paraphrased):**
+
+1. The 10-K warns that if the firm fails to keep pace with technology such as generative AI, it could lose clients and market share to competitors.  
+   _Source: JPMorganChase 10-K FY2025 (filed 2026-02-13, acc. 0001628280-26-008131), Item 1A Risk Factors; passage jpm-2025Q4-10-K-485837_
+2. The CEO letter says the firm will deploy AI as it does any technology and that AI will touch almost every function - a broad commitment that names no activity, resource or date.  
+   _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 25; passage jpm-2026-annual-ARS-81c44d_
+
+### plan — Plan (concrete intention or work in progress)
+
+**Definition.** The firm says it is exploring, piloting, testing or developing a specific AI application, or will launch one, or commits concrete resources (budget, team, target date) to future AI use - but does not claim the application is in operation yet.
+
+**Decision rules.** Needs something concrete: a named activity or area ('exploring GenAI for software engineering'), a resource, or a date/target. A target ('more than 40% efficiency by 2030') is plan unless the passage also reports current use of AI for that category - then use. 'Starting to use', 'rolling out', 'has launched' are use, not plan. If the plan is only a vague hope for AI in general, it is talk.
+
+**Cue phrases (hints, not rules):** exploring, piloting, testing, developing, building, plan to, will launch, going forward, by 2030, target, objective
+
+**Examples (paraphrased):**
+
+1. The consumer bank says that, going forward, it is building generative and agentic AI into the personalized interactions it has with customers.  
+   _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 59; passage jpm-2026-annual-ARS-1035b1_
+2. The CEO letter says that, beyond automating cash transfers, AI will eventually let clients predict their cash needs and upcoming bills - a named client function, with no date.  
+   _Source: JPMorganChase 2025 Annual Report (ARS, filed 2026-04-06, acc. 0001628280-26-023927), PDF p. 21; passage jpm-2026-annual-ARS-275b33_
+
+### use — Use (AI in operation)
+
+**Definition.** The firm states that it currently uses, has deployed or has launched AI in an activity, or reports users, volume or results of AI in operation.
+
+**Decision rules.** Present or past tense about the firm's own AI in operation ('we use', 'is used to', 'has rolled out', 'N employees use'). Vague claims still count ('we use AI across the firm' = use with specificity 1). If a passage mixes use and plan for the coded category, label use. Counts of users or use cases are use, not impact; specificity carries the detail.
+
+**Cue phrases (hints, not rules):** we use, uses, is used to, deployed, launched, rolled out, in production, employees use, resulted in
+
+**Examples (paraphrased):**
+
+1. The 10-K's model-risk section says the firm runs estimation models, some built on machine learning or AI, for valuation, risk measurement, capital and stress testing.  
+   _Source: JPMorganChase 10-K FY2024 (filed 2025-02-14, acc. 0000019617-25-000270), MD&A (Estimations and Model Risk Management); passage jpm-2024Q4-10-K-4c8cb2_
+2. The annual report says software engineers gain roughly 10-20% productivity across the development life cycle from AI coding assistants.  
+   _Source: JPMorganChase 2024 Annual Report (ARS, filed 2025-04-07, acc. 0000019617-25-000326), PDF p. 62; passage jpm-2025-annual-ARS-dfbffe_
+
+## 7. Specificity (1–5)
+
+How much detail the passage gives about the coded category. Count only what is stated.
+
+| Score | Label | Definition | Needs | Pattern |
+|---|---|---|---|---|
+| 1 | Generic | AI is mentioned with no business area or function. | none | We use AI to improve our business. |
+| 2 | Area named | Names the business area or purpose, but not what the AI actually does. | (a) | We apply AI in fraud prevention. |
+| 3 | Concrete application | Says what the AI does in that area - a specific function or task. | (a) + (b) | Machine-learning models flag suspicious card transactions for analyst review. |
+| 4 | Named tool or quantified deployment | A concrete application plus a named tool, model or vendor, or a number for scale (users, use cases, documents, volume). | (a) + (b) + (c) or (d) | [Named assistant] is used by [N] advisors to prepare client meetings. |
+| 5 | Quantified outcome | States a measured result that the passage attributes to the AI (time, cost, revenue, error or productivity change). | (e) - usually with (a) + (b) | [Named tool] cut document review time by [X]%. |
+
+Elements: (a) business area or purpose, (b) concrete function - what the AI does, (c) named tool, model or vendor, (d) number for scale (users, use cases, volume), (e) measured outcome attributed to AI. A target is not an outcome (max 4). C00 passages get 1. Patterns use placeholders, not real figures.
+
+## 8. Changes from the starter list
 
 | Starter category | v0.1 | Decision | Evidence in sample | Reason |
 |---|---|---|---|---|
@@ -463,7 +557,7 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 | (new) | C12 | added | yes (most frequent in 10-K) | AI risk factors, AI regulation, board oversight - dominant in 10-K Item 1A and proxies |
 | (new) | C00 | added | yes | Keyword hits not about the firm's AI (macro, policy, metaphors, glossary, AI companies as clients) - needed to measure false positives |
 
-## 7. Not yet supported by evidence
+## 9. Not yet supported by evidence
 
 - **Portfolio construction/optimization** (asset allocation, factor models, rebalancing): No passage describes AI in allocation or rebalancing. AWM AI text is about research and advisor tools (C10, C05). Re-test when asset managers / retirement firms are added
 - **Compliance & regulatory** (surveillance, regulatory reporting automation): No passage on AI for surveillance or regulatory reporting. Sanctions/transaction screening went to C01; regulation OF AI went to C12. Re-test with other banks
@@ -473,15 +567,30 @@ Judge only from the passage text. Automation, algorithms or models with **no AI 
 
 These stay out of the taxonomy until passages from other firms or sectors support them. The retirement-plan sub-tags described in Part 1.5 (participant advice, retirement income modelling, plan design and auto-features, sponsor analytics, participant chatbots) are also not covered yet: they need filings from retirement-plan providers.
 
-## 8. Limitations
+## 10. Change log and open decisions
+
+| ID | Categories | Change | Reason | Status |
+|---|---|---|---|---|
+| CHG01 | all | Category = what the passage is about; how real it is moves to a separate 'framing' field (talk \| plan \| use, data/framing_rules.csv). New column allowed_framing per category. | TP3 label format has category and framing as separate fields; keeping status out of the categories avoids two ways of coding the same thing. | applied in v0.2 draft - confirm in team review |
+| CHG02 | C00 | Renamed 'Context only' to 'Not the firm's AI (incl. false positives)'; definition now names keyword false positives explicitly. Rules unchanged. | TP3 label format defines C00 as the false-positive code; the index drops these passages. | applied in v0.2 draft - confirm in team review |
+| CHG03 | C12; C03 | C12 is always framing = talk. Risk factors saying the firm's own AI models may fail go to C12 (talk), not C03 (use). C03 keeps descriptive text such as the MD&A model-risk section. | 10-K risk factors repeat every year and are legal boilerplate; counting them as deployment would inflate the index - the client's main concern. | applied in v0.2 draft - confirm in team review |
+| CHG04 | C11 | C11 allows talk, plan or use: firm-wide claims ('400 use cases in production', 'we use AI across the firm') are use with low specificity; budgets and hires are plan; ambition alone is talk. | Keeps firm-wide adoption claims in the index without forcing them into a business-function category. | applied in v0.2 draft - confirm in team review |
+| CHG05 | all | Re-source examples from 10-Ks. Only 3 of the 39 examples come from a 10-K (32 from annual-report letters, 3 from proxies, 1 from an 8-K). | TP3 scope is 10-K only, so examples must come from the documents the agent will read. | to do after the 10-K pull (Person A) |
+| CHG06 | C02 | Broaden C02 to 'Underwriting & decisioning (credit and insurance)'. | MetLife, Voya and Principal are now in scope; insurance underwriting was a starter category with no bank evidence. | pending 10-K evidence - decide at freeze |
+| CHG07 | new C13? | Possible new category: portfolio construction / investment management (asset allocation, rebalancing, factor models). | BlackRock and T. Rowe Price are now in scope; JPM text had no evidence for it. | pending 10-K evidence - decide at freeze |
+| CHG08 | C05; C06 | Retirement sub-tags (participant advice, retirement income modelling, plan design and auto-features, participant chatbots) as sub-tags of C05/C06, not new categories. | Client priority (retirement chapter); Part 1.5 says to layer them on the general categories. | pending 10-K evidence - decide at freeze |
+| CHG09 | C05 | Split C05 into advice vs. marketing if coders keep separating them. | Open since v0.1; Schwab (robo-advice) may make the split necessary. | open - team decision |
+
+## 11. Limitations
 
 - **One firm.** Every example comes from JPM, so the taxonomy describes how one bank talks about AI. Category boundaries may move when other banks are added.
 - **Where the text comes from.** Most concrete uses appear in annual-report shareholder letters, which are promotional and unaudited; the categories record what firms *say*, not verified deployment.
+- **Scope change.** The final index reads 10-K filings only, but most examples here come from annual-report letters; they are being re-sourced from 10-Ks (change log).
 - **Keyword recall.** Uses described without any AI term are not found, so some uses may be missing.
 - **One category per passage.** Passages that name several uses are coded by their main use; the others are lost at this level.
 - **Drafted with AI assistance.** The team must check every definition, rule and paraphrase against the cited passages before submission.
 
-## 9. Citation and paraphrase policy
+## 12. Citation and paraphrase policy
 
 Examples are paraphrased, never copied, and each cites the firm, document, filing date, SEC accession number, page or section, and the passage id. The full passage text is in `outputs/part2/ai_passages.csv` for checking; it is a working file and is not reproduced here (see the appendix).
 
