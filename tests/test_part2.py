@@ -46,6 +46,25 @@ def test_scan_filings_reads_tree_and_reports_gaps(tmp_path):
     assert none == []
 
 
+def test_scan_filings_reads_tp3_fy_folders_once(tmp_path):
+    """TP3 10-K pull uses <firm>/FY2024/10-K_<acc>/; the same accession may also sit in a Part 1 2024Q4 folder."""
+    from part2_common import scan_filings
+    raw = tmp_path / "raw"
+    for period, acc in (("2024Q4", "0000000000-25-000001"), ("FY2024", "0000000000-25-000001"),
+                        ("FY2021", "0000000000-22-000002")):
+        d = raw / "jpm" / period / f"10-K_{acc}"
+        d.mkdir(parents=True)
+        (d / "jpm.htm").write_text("<p>x</p>")
+    tenk = tmp_path / "tenk.csv"
+    write_csv(tenk, [{"accession": "0000000000-22-000002", "firm_id": "jpm", "form": "10-K",
+                      "filing_date": "2022-02-22", "report_date": "2021-12-31"}],
+              ["accession", "firm_id", "form", "filing_date", "report_date"])
+    filings, problems = scan_filings(raw, tmp_path / "none.csv", extra_manifests=(tenk,))
+    assert sorted(f.fiscal_year for f in filings) == [2021, 2024]       # duplicate accession read once
+    fy21 = next(f for f in filings if f.period == "FY2021")
+    assert fy21.filing_date == "2022-02-22" and fy21.in_manifest and problems == []
+
+
 def test_sample_spread_deterministic_and_stable_when_firms_added(tmp_path):
     from part2_common import scan_filings
     from part2_sample_docs import draw

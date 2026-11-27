@@ -66,30 +66,42 @@ class FilingDoc:
 
     @property
     def fiscal_year(self) -> int | None:
-        """Year the filing reports on. '2026-annual' (proxy + annual report filed in 2026) covers FY2025."""
-        m = re.match(r"(\d{4})Q[1-4]$", self.period)
+        """Year the filing reports on. '2026-annual' (proxy + annual report filed in 2026) covers FY2025.
+        'FY2024' is the TP3 10-K pull's folder name (Person A) and is the fiscal year itself."""
+        m = re.match(r"(?:FY(\d{4})|(\d{4})Q[1-4])$", self.period)
         if m:
-            return int(m.group(1))
+            return int(m.group(1) or m.group(2))
         m = re.match(r"(\d{4})-annual$", self.period)
         return int(m.group(1)) - 1 if m else None
 
 
-def scan_filings(raw_root: Path = RAW_EDGAR, manifest: Path = OUTPUTS / "part1" / "edgar_manifest.csv"
-                 ) -> tuple[list[FilingDoc], list[dict]]:
-    """Every filing folder on disk, enriched from the Part 1 manifest.
+TENK_MANIFEST = OUTPUTS / "part1" / "tenk_manifest.csv"     # TP3 10-K pull (Person A): FY<year> folders
+
+
+def scan_filings(raw_root: Path = RAW_EDGAR, manifest: Path = OUTPUTS / "part1" / "edgar_manifest.csv",
+                 extra_manifests: tuple[Path, ...] | None = None) -> tuple[list[FilingDoc], list[dict]]:
+    """Every filing folder on disk, enriched from the Part 1 manifest (and the TP3 10-K manifest).
 
     Returns (filings, problems). problems lists manifest rows whose folder or files are missing,
     and folders that hold no files - nothing raises, so a half-finished Part 1 still works.
+    The same accession in two folders (Part 1 '2024Q4' and TP3 'FY2024') is read once.
     """
-    by_acc = {r["accession"]: r for r in read_csv(manifest)}
-    filings, problems = [], []
+    if extra_manifests is None:                         # default: the 10-K manifest goes with the real tree only
+        extra_manifests = (TENK_MANIFEST,) if Path(raw_root) == RAW_EDGAR else ()
+    by_acc = {}
+    for path in (*extra_manifests, manifest):           # Part 1 manifest wins where both have a row
+        by_acc.update({r["accession"]: r for r in read_csv(path)})
+    filings, problems, seen = [], [], set()
     if raw_root.exists():
         for folder in sorted(p for p in raw_root.glob("*/*/*") if p.is_dir()):
             firm_id, period = folder.parent.parent.name, folder.parent.name
             if "_" not in folder.name:
                 continue
             form_dir, accession = folder.name.split("_", 1)
-            files = sorted(p for p in folder.iterdir() if p.is_file() and not p.name.startswith("."))
+            if accession in seen:
+                continue
+            seen.add(accession)
+            files =sorted(p for p in folder.iterdir() if p.is_file() and not p.name.startswith("."))
             m = by_acc.get(accession, {})
             fd = FilingDoc(firm_id, period, m.get("form") or FORM_DIRS.get(form_dir, form_dir), accession,
                            folder, files, m.get("filing_date", ""), m.get("report_date", ""),
