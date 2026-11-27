@@ -9,6 +9,7 @@
 | 2 — Taxonomy | `src/part2_extract_ai_passages.py` | Every AI passage with firm/quarter/form/section/page + a blank open-coding sheet |
 | 2 — Taxonomy | `src/part2_taxonomy_doc.py` | The taxonomy document (deliverable, Markdown + Word) built from `data/taxonomy.csv`, with every cited passage checked |
 | 2 — Taxonomy | `src/part2_gold_sample.py` | 60-passage gold set: two identical blank coder sheets + labeling guide |
+| 2 — Taxonomy | `src/part2_kappa.py` | Coder agreement (Cohen's kappa), disagreements sheet, `eval/gold_labels.csv` |
 
 ## 1. Set up (once)
 
@@ -134,6 +135,8 @@ Part 2 touches the network.
 ```bash
 python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv (TP3 scope)
 python src/part2_gold_sample.py                     # 60-passage gold set: two blank coder sheets + guide
+python src/part2_kappa.py                           # coder agreement (kappa) + disagreements sheet
+python src/part2_kappa.py --finalize                # eval/gold_labels.csv once every disagreement is settled
 python src/part2_taxonomy_doc.py                    # outputs/part2/taxonomy_document.md + .docx
 python src/part2_sample_docs.py                     # (v0.1 only) stratified sample across form types
 ```
@@ -141,10 +144,17 @@ python src/part2_sample_docs.py                     # (v0.1 only) stratified sam
 **Gold set.** `part2_gold_sample.py` draws 60 unique passages in scope, spread over firm × fiscal
 year, and writes `gold_coder1.csv` (B) and `gold_coder2.csv` (C): same rows, same order, blank
 `category`, `framing`, `specificity`, `evidence_quote`, plus `gold_rating_guide.md`. The coders label
-on their own; their agreement (Cohen's kappa) and the resolved labels (`eval/gold_labels.csv`) are
-the next step. The sheets stay in `outputs/part2/` (not committed — the `text` column is verbatim
+on their own. The sheets stay in `outputs/part2/` (not committed — the `text` column is verbatim
 filing text) and the script will not overwrite them (`--force` archives first). Before the 10-K pull,
 `--forms all` draws from every form on disk.
+
+**Agreement and gold labels.** When both sheets are filled, `python src/part2_kappa.py` checks every
+label (known category, framing allowed for it, specificity 1–5, quote found in the passage), computes
+Cohen's kappa for category and framing and quadratic-weighted kappa for specificity, and writes
+`gold_agreement.md` and `gold_disagreements.csv` (rows where the coders differ, with blank `final_*`
+columns; re-running keeps what is already filled). After B and C settle each disagreement,
+`python src/part2_kappa.py --finalize` writes `eval/gold_labels.csv`, the agent's answer key — it
+refuses while any row is unresolved or invalid. The script never fills in a label itself.
 
 **Workflow.** (1) Freeze the sample. (2) Extract passages. (3) Each team member fills
 `open_coding_sheet.csv` — a free-text `use_description` and a `proposed_category` per passage

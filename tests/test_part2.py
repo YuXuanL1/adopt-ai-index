@@ -301,3 +301,86 @@ def test_gold_cli_refuses_to_overwrite(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", argv + ["--force"])
     gs.main()
     assert len(list((tmp_path / "archive").glob("gold_coder*.csv"))) == 2
+
+
+# ------------------------------------------------------------- gold-set agreement (kappa)
+def test_cohen_kappa_matches_reference_values():
+    from part2_kappa import band, cohen_kappa
+    assert cohen_kappa([1, 1, 0, 0], [1, 0, 0, 0]) == pytest.approx(0.5)
+    a, b = [1, 2, 3, 4, 5, 3, 2, 1, 4, 5, 2, 3], [1, 3, 3, 4, 4, 2, 2, 1, 5, 5, 2, 4]
+    assert cohen_kappa(a, b) == pytest.approx(0.47826, abs=1e-4)               # = sklearn cohen_kappa_score
+    assert cohen_kappa(a, b, "quadratic", [1, 2, 3, 4, 5]) == pytest.approx(0.88372, abs=1e-4)
+    assert cohen_kappa(["use"] * 3, ["use"] * 3) is None                     # one value only: undefined
+    assert band(0.7) == "substantial" and band(None) == "n/a" and band(-0.1) == "poor"
+
+
+_TAX = [{"category_id": "C03", "allowed_framing": "talk;plan;use", "status": "v0.2-DRAFT"},
+        {"category_id": "C12", "allowed_framing": "talk", "status": "v0.2-DRAFT"},
+        {"category_id": "C00", "allowed_framing": "talk", "status": "v0.2-DRAFT"}]
+_TEXT = "The firm uses machine learning models for fraud detection. AI may also create new risks."
+
+
+def _sheet(labels):
+    from part2_gold_sample import SHEET_COLS
+    rows = []
+    for i, lab in enumerate(labels, 1):
+        r = {c: "" for c in SHEET_COLS}
+        r.update(gold_id=f"G{i:03d}", passage_id=f"p-{i}", firm_id="jpm", text=_TEXT)
+        if lab:
+            r.update(category=lab[0], framing=lab[1], specificity=str(lab[2]), evidence_quote=lab[3])
+        rows.append(r)
+    return rows
+
+
+def test_kappa_flags_invalid_labels_and_lists_disagreements(tmp_path):
+    from part2_kappa import compare, disagreement_rows
+    q1, q2 = "The firm uses machine learning models for fraud detection.", "AI may also create new risks."
+    c1 = _sheet([("C03", "use", 3, q1), ("C12", "use", 1, q2), ("c03", "USE", 3, q1), None])
+    c2 = _sheet([("C03", "use", 3, q1), ("C12", "talk", 1, q2), ("C03", "plan", 2, "not in the text"), None])
+    res = compare(c1, c2, _TAX)
+    assert res["labelled"] == (3, 3) and len(res["both"]) == 3
+    assert res["stats"]["category"]["agree"] == 3                              # case is ignored
+    probs = {(who, gid, p) for who, gid, p in res["problems"]}
+    assert ("coder 1", "G002", "C12 allows only talk, not use") in probs
+    assert ("coder 2", "G003", "evidence_quote not found in the passage text") in probs
+    assert [a["gold_id"] for a, _, _ in res["disagree"]] == ["G002", "G003"]
+    prev = [{"gold_id": "G003", "final_category": "C03", "final_framing": "use", "final_specificity": "3",
+             "final_evidence_quote": "", "resolution_notes": "rolled out = use"}]
+    rows = disagreement_rows(res["disagree"], prev)
+    assert rows[1]["final_framing"] == "use" and rows[1]["differs"] == "framing;specificity"   # kept on re-run
+    assert rows[0]["final_category"] == ""
+
+
+def test_kappa_finalize_needs_every_row_resolved(tmp_path):
+    from part2_kappa import finalize
+    q1, q2 = "The firm uses machine learning models for fraud detection.", "AI may also create new risks."
+    c1 = _sheet([("C03", "use", 3, q1), ("C12", "talk", 1, q2)])
+    c2 = _sheet([("C03", "use", 3, "  the firm uses machine learning models   for fraud detection. "),
+                 ("C03", "use", 2, q1)])
+    gold, errors = finalize(c1, c2, [], _TAX)
+    assert gold == [] and errors and "G002" in errors[0]                      # unresolved -> nothing written
+    bad = [{"gold_id": "G002", "final_category": "C12", "final_framing": "use", "final_specificity": "1"}]
+    assert finalize(c1, c2, bad, _TAX)[0] == []                                # C12 cannot be use
+    ok = [{"gold_id": "G002", "final_category": "C12", "final_framing": "talk", "final_specificity": "1",
+           "final_evidence_quote": "", "resolution_notes": "risk factor"}]
+    gold, errors = finalize(c1, c2, ok, _TAX)
+    assert errors == [] and [g["resolution"] for g in gold] == ["agreed", "resolved"]
+    assert gold[1]["evidence_quote"] == q2 and gold[1]["taxonomy_version"] == "v0.2-DRAFT"
+    assert all(g["quote_verified"] == "True" for g in gold)
+
+
+def test_kappa_cli_reports_and_refuses_unfinished_finalize(tmp_path, monkeypatch, capsys):
+    import part2_kappa as pk
+    q1 = "The firm uses machine learning models for fraud detection."
+    write_csv(tmp_path / "gold_coder1.csv", _sheet([("C03", "use", 3, q1), None]), list(_sheet([None])[0]))
+    write_csv(tmp_path / "gold_coder2.csv", _sheet([("C03", "plan", 3, q1), None]), list(_sheet([None])[0]))
+    write_csv(tmp_path / "tax.csv", _TAX, ["category_id", "allowed_framing", "status"])
+    argv = ["x", "--sheets", str(tmp_path), "--taxonomy", str(tmp_path / "tax.csv"), "--gold", str(tmp_path / "g.csv")]
+    monkeypatch.setattr(sys, "argv", argv)
+    pk.main()
+    assert "both: 1" in capsys.readouterr().out
+    assert (tmp_path / "gold_agreement.md").exists() and len(read_csv(tmp_path / "gold_disagreements.csv")) == 1
+    monkeypatch.setattr(sys, "argv", argv + ["--finalize"])
+    with pytest.raises(SystemExit):
+        pk.main()
+    assert not (tmp_path / "g.csv").exists()

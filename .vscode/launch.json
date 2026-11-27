@@ -113,6 +113,15 @@
       "cwd": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Part 2 - Gold-set agreement (kappa)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/part2_kappa.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
     }
   ]
 }
