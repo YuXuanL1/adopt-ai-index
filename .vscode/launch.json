@@ -122,6 +122,15 @@
       "cwd": "${workspaceFolder}",
       "envFile": "${workspaceFolder}/.env",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Part 2 - Agent codebook (SKILL.md)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/part2_skill_md.py",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal"
     }
   ]
 }

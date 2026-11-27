@@ -384,3 +384,39 @@ def test_kappa_cli_reports_and_refuses_unfinished_finalize(tmp_path, monkeypatch
     with pytest.raises(SystemExit):
         pk.main()
     assert not (tmp_path / "g.csv").exists()
+
+
+# ------------------------------------------------------------- SKILL.md (agent codebook)
+def test_skill_md_covers_codebook_and_matches_output_schema():
+    from part2_skill_md import OUTPUT_FIELDS, build, split_rules
+    from config import DATA
+    tax, fr, rub = (read_csv(DATA / f) for f in ("taxonomy.csv", "framing_rules.csv", "specificity_rubric.csv"))
+    text = build(tax, fr, rub)
+    assert text.startswith("---\nname: ai-disclosure-labeling\ndescription: ")
+    assert all(f"### {t['category_id']} - " in text for t in tax)
+    assert all(f"### `{f}` - " in text for f in ("talk", "plan", "use"))
+    assert all(f'"{k}"' in text for k in OUTPUT_FIELDS)
+    assert "C12, C00 are always `talk`" in text
+    assert split_rules("a; b (e.g. X, Y).", include=True) == ["A", "B (e.g. X, Y)"]
+    assert split_rules("Not this (-> C01). Nor that.", include=False) == ["Not this (-> C01)", "Nor that"]
+
+
+def test_committed_skill_md_is_in_sync_with_data():
+    """Fails when data/ changed but SKILL.md was not regenerated: run python src/part2_skill_md.py."""
+    from part2_skill_md import SKILL_DIR, build
+    from config import DATA
+    path = SKILL_DIR / "SKILL.md"
+    tax, fr, rub = (read_csv(DATA / f) for f in ("taxonomy.csv", "framing_rules.csv", "specificity_rubric.csv"))
+    assert path.exists() and path.read_text(encoding="utf-8") == build(tax, fr, rub)
+
+
+def test_skill_md_check_flag(tmp_path, monkeypatch):
+    import part2_skill_md as sk
+    out = tmp_path / "SKILL.md"
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(out), "--check"])
+    with pytest.raises(SystemExit):
+        sk.main()                                                    # missing -> out of date
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(out)])
+    sk.main()
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(out), "--check"])
+    sk.main()                                                        # now up to date, no exit

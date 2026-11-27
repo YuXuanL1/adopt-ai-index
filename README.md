@@ -10,6 +10,7 @@
 | 2 — Taxonomy | `src/part2_taxonomy_doc.py` | The taxonomy document (deliverable, Markdown + Word) built from `data/taxonomy.csv`, with every cited passage checked |
 | 2 — Taxonomy | `src/part2_gold_sample.py` | 60-passage gold set: two identical blank coder sheets + labeling guide |
 | 2 — Taxonomy | `src/part2_kappa.py` | Coder agreement (Cohen's kappa), disagreements sheet, `eval/gold_labels.csv` |
+| 2 — Taxonomy | `src/part2_skill_md.py` | `skills/ai-disclosure-labeling/SKILL.md`: the agent's codebook, built from `data/` |
 
 ## 1. Set up (once)
 
@@ -137,6 +138,7 @@ python src/part2_extract_ai_passages.py             # passages + open_coding_she
 python src/part2_gold_sample.py                     # 60-passage gold set: two blank coder sheets + guide
 python src/part2_kappa.py                           # coder agreement (kappa) + disagreements sheet
 python src/part2_kappa.py --finalize                # eval/gold_labels.csv once every disagreement is settled
+python src/part2_skill_md.py                        # skills/ai-disclosure-labeling/SKILL.md (agent codebook)
 python src/part2_taxonomy_doc.py                    # outputs/part2/taxonomy_document.md + .docx
 python src/part2_sample_docs.py                     # (v0.1 only) stratified sample across form types
 ```
@@ -155,6 +157,14 @@ Cohen's kappa for category and framing and quadratic-weighted kappa for specific
 columns; re-running keeps what is already filled). After B and C settle each disagreement,
 `python src/part2_kappa.py --finalize` writes `eval/gold_labels.csv`, the agent's answer key — it
 refuses while any row is unresolved or invalid. The script never fills in a label itself.
+
+**Agent codebook (SKILL.md).** `skills/ai-disclosure-labeling/SKILL.md` tells the labeling agent how to
+code one passage: the procedure, every category with its include/exclude rules and allowed framing,
+the talk/plan/use rules, the specificity rubric, and the JSON output (`category`, `framing`,
+`specificity`, `evidence_quote`, `rationale`). It is generated from `data/taxonomy.csv`,
+`data/framing_rules.csv` and `data/specificity_rubric.csv` — after editing any of them, run
+`python src/part2_skill_md.py` (a test fails if the committed file is out of date; `--check` tells
+you without writing).
 
 **Workflow.** (1) Freeze the sample. (2) Extract passages. (3) Each team member fills
 `open_coding_sheet.csv` — a free-text `use_description` and a `proposed_category` per passage
