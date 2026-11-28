@@ -392,7 +392,7 @@ AI is mentioned, but the passage is not about the firm's own AI use, plans, stra
 
 AI is mentioned, but the passage does not claim that the firm uses AI or has a concrete plan to: risks, regulation, competition, workforce effects, macro or societal commentary, governance and oversight, or general statements that AI matters.
 
-**Rules.** Risk-factor and forward-looking-statement text is talk even when it implies the firm uses AI ('models, including those using AI, may not be effective'): it is legal boilerplate, not a claim about deployment. A general commitment with no named activity, resource or date ('we will deploy AI as we deploy all technology') is talk, not plan. AI used by others (criminals, competitors, clients) is talk. Category C12 and C00 passages are always talk.
+**Rules.** Risk-factor and forward-looking-statement text is talk even when it implies the firm uses AI ('models, including those using AI, may not be effective'): it is legal boilerplate, not a claim about deployment. A general commitment with no named activity, resource or date ('we will deploy AI as we deploy all technology') is talk, not plan. AI used by others (criminals, competitors, clients) is talk. Category C12 and C00 passages are always talk. The own-model-failure rule applies when the firm's AI use appears only inside the risk clause ('models, including those using AI, may not be effective'). If a separate sentence states that the firm uses AI for a named business function ('we use models, including AI and machine learning, to support investment decisions'), code that function's category as use, even in Item 1A. A general use sentence with no function ('we use AI in our business') stays C12/talk.
 
 **Cue phrases** (hints only - apply the rules, not tense alone): could, may, risk, regulation, competitors, bad actors, we believe AI will, AI will transform
 
@@ -418,7 +418,7 @@ The firm says it is exploring, piloting, testing or developing a specific AI app
 
 The firm states that it currently uses, has deployed or has launched AI in an activity, or reports users, volume or results of AI in operation.
 
-**Rules.** Present or past tense about the firm's own AI in operation ('we use', 'is used to', 'has rolled out', 'N employees use'). Vague claims still count ('we use AI across the firm' = use with specificity 1). If a passage mixes use and plan for the coded category, label use. Counts of users or use cases are use, not impact; specificity carries the detail.
+**Rules.** Present or past tense about the firm's own AI in operation ('we use', 'is used to', 'has rolled out', 'N employees use'). Vague claims still count ('we use AI across the firm' = use with specificity 1). If a passage mixes use and plan for the coded category, label use. Counts of users or use cases are use, not impact; specificity carries the detail. For C11, use means the capability activity itself is in place - training delivered, an AI academy available, an AI investment made and integrated - not that AI performs a task.
 
 **Cue phrases** (hints only - apply the rules, not tense alone): we use, uses, is used to, deployed, launched, rolled out, in production, employees use, resulted in
 
@@ -431,9 +431,9 @@ The firm states that it currently uses, has deployed or has launched AI in an ac
 
 | Score | Label | Definition | Needs |
 |---|---|---|---|
-| 1 | Generic | AI is mentioned with no business area or function. | none |
-| 2 | Area named | Names the business area or purpose, but not what the AI actually does. | (a) |
-| 3 | Concrete application | Says what the AI does in that area - a specific function or task. | (a) + (b) |
+| 1 | Generic | AI is mentioned with no business area or function. Also 1: AI is only one item in a list (laws, risks, technologies, trends) or appears in a generic keep-pace or adoption-failure risk, with no AI-specific area. | none |
+| 2 | Area named | Names the business area or purpose, but not what the AI actually does. In risk and governance text, the area is the domain the AI risk sits in (cyberattacks, model risk, AI governance) with no task the AI itself performs. AI used by attackers is area only unless the passage says what the AI does. | (a) |
+| 3 | Concrete application | Says what the AI does in that area - a specific function or task. In risk text, 3 needs a function tied to the AI itself (AI models used to identify and mitigate risk; generative AI producing inaccurate content). A function stated only for models in general ('models may not be predictive') does not count. | (a) + (b) |
 | 4 | Named tool or quantified deployment | A concrete application plus a named tool, model or vendor, or a number for scale (users, use cases, documents, volume). | (a) + (b) + (c) or (d) |
 | 5 | Quantified outcome | States a measured result that the passage attributes to the AI (time, cost, revenue, error or productivity change). | (e) - usually with (a) + (b) |
 
