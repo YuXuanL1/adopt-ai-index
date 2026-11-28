@@ -9,6 +9,7 @@
 | 2 — Taxonomy | `src/part2_extract_ai_passages.py` | Every AI passage with firm/quarter/form/section/page + a blank open-coding sheet |
 | 2 — Taxonomy | `src/part2_taxonomy_doc.py` | The taxonomy document (deliverable, Markdown + Word) built from `data/taxonomy.csv`, with every cited passage checked |
 | 2 — Taxonomy | `src/part2_gold_sample.py` | 60-passage gold set: two identical blank coder sheets + labeling guide |
+| 2 — Taxonomy | `src/part2_label_tool.py` | One-file HTML labeling tool per coder; imports the exported sheet back |
 | 2 — Taxonomy | `src/part2_kappa.py` | Coder agreement (Cohen's kappa), disagreements sheet, `eval/gold_labels.csv` |
 | 2 — Taxonomy | `src/part2_skill_md.py` | `skills/ai-disclosure-labeling/SKILL.md`: the agent's codebook, built from `data/` |
 
@@ -136,6 +137,8 @@ Part 2 touches the network.
 ```bash
 python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv (TP3 scope)
 python src/part2_gold_sample.py                     # 60-passage gold set: two blank coder sheets + guide
+python src/part2_label_tool.py --coder 1            # outputs/part2/label_tool_coder1.html (open in a browser)
+python src/part2_label_tool.py --coder 1 --import ~/Downloads/gold_coder1.csv   # bring labels back
 python src/part2_kappa.py                           # coder agreement (kappa) + disagreements sheet
 python src/part2_kappa.py --finalize                # eval/gold_labels.csv once every disagreement is settled
 python src/part2_skill_md.py                        # skills/ai-disclosure-labeling/SKILL.md (agent codebook)
@@ -149,6 +152,14 @@ year, and writes `gold_coder1.csv` (B) and `gold_coder2.csv` (C): same rows, sam
 on their own. The sheets stay in `outputs/part2/` (not committed — the `text` column is verbatim
 filing text) and the script will not overwrite them (`--force` archives first). Before the 10-K pull,
 `--forms all` draws from every form on disk.
+
+**Labeling tool.** `part2_label_tool.py --coder N` writes `label_tool_coderN.html`, a single file that
+opens in any browser: one passage at a time, category list with its rules, talk/plan/use buttons
+(framings the category does not allow are disabled), the 1–5 rubric, the codebook in a side panel, and
+the same checks as `part2_kappa.py`. Selecting text in the passage fills the evidence quote. It never
+suggests a label. Work is autosaved in the browser; **Export CSV** saves `gold_coderN.csv` to
+Downloads, and `--import` checks it against the gold set and copies it into `outputs/part2/` (old
+sheet archived). The HTML embeds the passage text, so it is not committed.
 
 **Agreement and gold labels.** When both sheets are filled, `python src/part2_kappa.py` checks every
 label (known category, framing allowed for it, specificity 1–5, quote found in the passage), computes

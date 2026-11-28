@@ -369,6 +369,18 @@ def test_kappa_finalize_needs_every_row_resolved(tmp_path):
     assert all(g["quote_verified"] == "True" for g in gold)
 
 
+def test_kappa_finalize_blank_final_keeps_agreed_field():
+    from part2_kappa import finalize
+    q = "AI may also create new risks."
+    c1 = _sheet([("C12", "talk", 1, q)])
+    c2 = _sheet([("C12", "talk", 2, q)])
+    only_spec = [{"gold_id": "G001", "final_specificity": "2"}]                # category/framing agreed
+    gold, errors = finalize(c1, c2, only_spec, _TAX)
+    assert errors == [] and (gold[0]["category"], gold[0]["framing"], gold[0]["specificity"]) == ("C12", "talk", 2)
+    gold, errors = finalize(c1, c2, [{"gold_id": "G001", "final_category": "C12"}], _TAX)
+    assert gold == [] and "specificity" in errors[0]                           # the differing field is still blank
+
+
 def test_kappa_cli_reports_and_refuses_unfinished_finalize(tmp_path, monkeypatch, capsys):
     import part2_kappa as pk
     q1 = "The firm uses machine learning models for fraud detection."
@@ -420,3 +432,46 @@ def test_skill_md_check_flag(tmp_path, monkeypatch):
     sk.main()
     monkeypatch.setattr(sys, "argv", ["x", "--out", str(out), "--check"])
     sk.main()                                                        # now up to date, no exit
+
+
+# ------------------------------------------------------------- labeling tool (HTML)
+def test_label_tool_embeds_rows_safely_and_imports_back(tmp_path, monkeypatch):
+    import json
+    import part2_label_tool as lt
+    from part2_gold_sample import SHEET_COLS
+    rows = _sheet([("C03", "use", 3, "The firm uses machine learning models for fraud detection."), None])
+    rows[1]["text"] = "Evil </script><script>alert(1)</script> text"
+    html = lt.build_html(rows, 1, _TAX, [{"framing": "talk"}], [{"score": "1"}], "<script>__DATA__</script>")
+    assert "</script><script>alert" not in html                                  # cannot break out of the script tag
+    data = json.loads(html[len("<script>"):-len("</script>")])
+    assert data["filename"] == "gold_coder1.csv" and data["columns"] == SHEET_COLS
+    assert data["rows"][1]["text"].startswith("Evil </script>") and data["rows"][0]["category"] == "C03"
+
+    write_csv(tmp_path / "gold_coder1.csv", _sheet([None, None]), SHEET_COLS)
+    exported = tmp_path / "export.csv"
+    write_csv(exported, rows, SHEET_COLS)
+    monkeypatch.setattr(sys, "argv", ["x", "--coder", "1", "--sheets", str(tmp_path), "--import", str(exported)])
+    lt.main()
+    got = read_csv(tmp_path / "gold_coder1.csv")
+    assert got[0]["category"] == "C03" and got[1]["text"] == _TEXT                # labels in, sheet text kept
+    assert len(list((tmp_path / "archive").glob("gold_coder1_*.csv"))) == 1
+
+
+def test_label_tool_rejects_export_from_another_sample(tmp_path, monkeypatch):
+    import part2_label_tool as lt
+    from part2_gold_sample import SHEET_COLS
+    write_csv(tmp_path / "gold_coder1.csv", _sheet([None, None]), SHEET_COLS)
+    other = _sheet([None, None])
+    other[1]["passage_id"] = "p-somewhere-else"
+    write_csv(tmp_path / "other.csv", other, SHEET_COLS)
+    assert lt.check_import(other, _sheet([None, None]))
+    monkeypatch.setattr(sys, "argv", ["x", "--coder", "1", "--sheets", str(tmp_path), "--import", str(tmp_path / "other.csv")])
+    with pytest.raises(SystemExit):
+        lt.main()
+    assert not (tmp_path / "archive").exists()                                   # sheet untouched
+
+
+def test_read_csv_tolerates_excel_bom(tmp_path):
+    p = tmp_path / "excel.csv"
+    p.write_bytes("﻿gold_id,category\nG001,C12\n".encode("utf-8"))
+    assert read_csv(p) == [{"gold_id": "G001", "category": "C12"}]

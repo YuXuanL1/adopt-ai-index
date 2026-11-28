@@ -271,12 +271,17 @@ def finalize(c1: list[dict], c2: list[dict], resolved: list[dict], taxonomy: lis
             notes = " | ".join(n for n in (a.get("coder_notes", ""), b.get("coder_notes", "")) if n.strip())
         else:
             r = res_by.get(gid, {})
-            if not all((r.get(f"final_{f}") or "").strip() for f in FIELDS):
-                errors.append(f"{gid}: coders differ and final_category/final_framing/final_specificity are not all filled")
+            # A blank final_<field> keeps the coders' label when they agreed on that field;
+            # a field they differ on must be filled.
+            final = {f: (r.get(f"final_{f}") or "").strip() or (a[f] if ca[f] == cb[f] else "") for f in FIELDS}
+            open_fields = [f for f in FIELDS if not final[f]]
+            if open_fields:
+                errors.append(f"{gid}: coders differ on {', '.join(open_fields)} and final_"
+                              + "/final_".join(open_fields) + " is blank")
                 continue
             quote = (r.get("final_evidence_quote") or "").strip() or next(
                 (q for q in (a.get("evidence_quote"), b.get("evidence_quote")) if quote_found(q or "", a.get("text", ""))), "")
-            lab = {**clean({f: r[f"final_{f}"] for f in FIELDS}), "evidence_quote": quote}
+            lab = {**clean(final), "evidence_quote": quote}
             how, notes = "resolved", r.get("resolution_notes", "")
         bad = label_problems(lab["category"], lab["framing"], str(lab["specificity"]), lab["evidence_quote"],
                              a.get("text", ""), allowed)

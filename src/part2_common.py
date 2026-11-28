@@ -30,7 +30,7 @@ def load_settings(path: Path = DATA / "part2_settings.json") -> dict:
 def read_csv(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    with open(path, newline="", encoding="utf-8") as fh:
+    with open(path, newline="", encoding="utf-8-sig") as fh:     # utf-8-sig: tolerate the BOM Excel adds
         return list(csv.DictReader(fh))
 
 
