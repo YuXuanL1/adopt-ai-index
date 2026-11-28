@@ -125,7 +125,7 @@ FY2023, the first 10-Ks written after ChatGPT, is the turning point: five of eig
 - **Use cases are passages.** The labels carry no `use_case_id`, so two sentences about the same tool would count twice (flagged on every row; it does not happen in the current data).
 - **Disclosure, not adoption.** The index measures what firms say in 10-Ks, not what they run. 10-Ks are narrow: annual reports contain far more AI discussion, and retirement-specific AI barely appears in 10-Ks.
 - **Small, overlapping groups.** 8 firms; sector groups hold 2–6 firms and overlap because firms carry several tags.
-- **LLM labels.** Labels come from an LLM with codebook, schema and quote guardrails. Agreement with 60 human-labelled passages is reported by Part 3.
+- **LLM labels and guardrails.** Labels come from an LLM with codebook, schema and quote guardrails, and the index uses guardrails-on labels only. Part 3's evaluation on 60 human-labelled passages (`eval/guardrails_comparison.csv`) shows why: without guardrails, the classifier labelled 10 risk or strategy passages as AI "use" (0 with guardrails), and category accuracy fell from 90% to 42%. Because deployment is 30% of the index and "use" labels drive it, unguarded labels could inflate scores for firms whose AI text is mostly risk and regulation, such as Bank of America and Voya, and hide the gap between talk and use.
 - **Investment not yet verified.** Its 15% weight is re-spread. Pilots score as "plan" (0), as in Part 3's rules.
 
 ### What's next
