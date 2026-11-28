@@ -411,6 +411,8 @@ def test_skill_md_covers_codebook_and_matches_output_schema():
     assert all(f"### `{f}` - " in text for f in ("talk", "plan", "use"))
     assert all(f'"{k}"' in text for k in OUTPUT_FIELDS)
     assert "C12, C00 are always `talk`" in text
+    risk_rule = next(l for l in text.splitlines() if l.startswith("- Risk-factor"))
+    assert "unless a separate sentence states the firm's own AI use" in risk_rule      # CHG11 exception
     assert split_rules("a; b (e.g. X, Y).", include=True) == ["A", "B (e.g. X, Y)"]
     assert split_rules("Not this (-> C01). Nor that.", include=False) == ["Not this (-> C01)", "Nor that"]
 

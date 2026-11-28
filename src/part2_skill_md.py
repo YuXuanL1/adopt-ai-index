@@ -80,7 +80,8 @@ def build(taxonomy: list[dict], framing: list[dict], rubric: list[dict]) -> str:
          "(**C01-C10**), even if strategy words appear around it. If several uses are named, pick the one "
          "described most.",
          "3. **Risk or oversight?** If it is about risks created by AI, AI regulation or oversight of AI - "
-         "including risk factors saying the firm's own models may fail - code **C12**.",
+         "including risk factors saying the firm's own models may fail, when the AI use appears only inside the "
+         "risk clause - code **C12**.",
          "4. **Otherwise** - ambition, budgets, data readiness, talent, use-case counts, rankings - code **C11**.",
          "5. **Framing.** Set `talk`, `plan` or `use` with the rules below. It must be one the category allows"
          + (f" ({', '.join(talk_only)} are always `talk`)." if talk_only else "."),
@@ -146,7 +147,8 @@ def build(taxonomy: list[dict], framing: list[dict], rubric: list[dict]) -> str:
           "## Hard rules", "",
           "- One category per passage. Never invent a category or a framing.",
           "- The category/framing pair must be allowed" + (f"; {', '.join(talk_only)} are always `talk`." if talk_only else "."),
-          "- Risk-factor and forward-looking-statement text is `talk`, even when it implies the firm uses AI.",
+          "- Risk-factor and forward-looking-statement text is `talk`, even when it implies the firm uses AI - "
+          "unless a separate sentence states the firm's own AI use for a named function: code that function, `use`.",
           "- A passage that mixes `use` and `plan` for the coded category is `use`.",
           "- The evidence quote is copied, never paraphrased, shortened or merged from two places.",
           "- If unsure between two categories, follow the procedure order above and say why in the rationale.",
