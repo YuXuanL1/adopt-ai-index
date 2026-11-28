@@ -229,14 +229,18 @@ earliest passage, so it is coded once but still counted per filing later.
 | Revise talk / plan / use or specificity | `data/framing_rules.csv`, `data/specificity_rubric.csv` |
 | Record a taxonomy decision | `data/taxonomy_changelog.csv` |
 
-### Taxonomy v0.2 (DRAFT — for team review)
+### Taxonomy v1.0 (frozen 2026-11-27)
 
 v0.1 was drafted with AI assistance from **JPMorgan only** — all 30 filings on disk on 2026-11-09,
-147 unique passages. v0.2 (2026-11-26) adds framing and specificity, `allowed_framing` per category
-(C12 and C00 are always talk), and renames C00; every change and open decision is in
-`data/taxonomy_changelog.csv`. Still to do before freezing v1.0: the team review, examples
-re-sourced from 10-Ks (only 3 of 39 come from a 10-K today), and decisions on insurance underwriting,
-portfolio construction and retirement sub-tags once the new firms' 10-Ks are in.
+147 unique passages. v0.2 (2026-11-26) added framing and specificity, `allowed_framing` per category
+(C12 and C00 are always talk), and renamed C00. v1.0 adds the rules B and C settled while resolving the
+60-passage 10-K gold set (agreement before discussion: category κ 0.81, framing κ 0.58, specificity
+weighted κ 0.74): specificity for risk text, the own-model-failure rule, C11 use, and AI-as-trend = C00
+(CHG10–CHG13). Insurance underwriting, portfolio construction, retirement sub-tags and a C05 split were
+rejected for lack of 10-K evidence (CHG06–CHG09). Examples for C00, C11, C12 and talk now come from
+10-Ks; the AI-use categories keep annual-report examples because the 10-Ks have almost no AI-use
+passages outside the gold set, and examples never reuse gold passages (CHG05). Every change is in
+`data/taxonomy_changelog.csv`.
 
 | ID | Category | AI use? | Starter list |
 | --- | --- | --- | --- |
@@ -252,11 +256,11 @@ portfolio construction and retirement sub-tags once the new firms' 10-Ks are in.
 | C10 | Research & investment insights | yes | kept, narrowed |
 | C11 | AI strategy, investment & capability | no | **new** — most "hype" text |
 | C12 | AI risk, governance & regulation | no | **new** — dominates 10-K risk factors and proxies |
-| C00 | Context only (not the firm's AI) | no | **new** — macro, policy, metaphors, glossary |
+| C00 | Not the firm's AI (incl. false positives) | no | **new** — macro, policy, trends, metaphors, glossary |
 
 **No evidence in the sample:** portfolio construction/optimization, compliance surveillance and
 regulatory reporting, insurance underwriting, AI for cyber-defence, customer chatbots. They stay
-out of v0.1; re-test them with the other banks and sectors.
+out of v1.0: the 10-Ks of the eight TP3 firms showed no AI-use evidence for them either.
 
 ## 8. Part 2 limits to state in your methodology
 

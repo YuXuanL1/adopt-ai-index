@@ -37,6 +37,7 @@ FRAMING = DATA / "framing_rules.csv"
 RUBRIC = DATA / "specificity_rubric.csv"
 CHANGELOG = DATA / "taxonomy_changelog.csv"
 PASSAGES = PART2_OUT / "ai_passages.csv"
+TENK_PASSAGES = PART2_OUT / "tenk" / "ai_passages.csv"     # TP3 10-K pull, 8 firms: cited examples may come from here
 FROZEN = PART2_OUT / "sample_manifest.csv"
 OUT = PART2_OUT / "taxonomy_document.md"
 OUT_DOCX = PART2_OUT / "taxonomy_document.docx"
@@ -83,7 +84,7 @@ def check_citations(rows: list[dict], passages: list[dict], key: str = "category
         if known:
             for pid in _PID.findall(r.get("example_citation", "")):
                 if pid not in known:
-                    out.append(f"{cid}: cited passage {pid} is not in {rel(PASSAGES)}")
+                    out.append(f"{cid}: cited passage {pid} is in neither {rel(PASSAGES)} nor {rel(TENK_PASSAGES)}")
     return out
 
 
@@ -120,9 +121,13 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
 
     if f:
         firms = ", ".join(x.upper() for x in f["firms"])
-        o += ["> **Status.** Draft for team review. Built from "
+        frozen_codebook = bool(status) and "frozen" in status[0].lower()
+        o += ["> **Status.** " + ("Frozen codebook; rules confirmed on the 10-K gold set (`eval/gold_labels.csv`). "
+                                  "First drafted from " if frozen_codebook else "Draft for team review. Built from ")
               + ("the frozen document sample" if frozen else "all filings on disk (sample not frozen yet)")
-              + f" for **{firms}** only. Categories must be re-checked when the other firms in scope are added.", ""]
+              + f" for **{firms}** only. "
+              + ("Rules and examples were then checked against the 10-Ks of the eight TP3 firms." if frozen_codebook
+                 else "Categories must be re-checked when the other firms in scope are added."), ""]
 
     # 1. Purpose
     o += ["## 1. Purpose and unit of analysis", "",
@@ -259,8 +264,9 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
                  "bank talks about AI. Category boundaries may move when other banks are added.")
     o += ["- **Where the text comes from.** Most concrete uses appear in annual-report shareholder letters, which "
           "are promotional and unaudited; the categories record what firms *say*, not verified deployment.",
-          "- **Scope change.** The final index reads 10-K filings only, but most examples here come from annual-report "
-          "letters; they are being re-sourced from 10-Ks (change log).",
+          "- **Scope change.** The final index reads 10-K filings only. Examples for C00, C11, C12 and talk now come from "
+          "10-Ks of the eight TP3 firms; the AI-use categories (C01-C10) and plan keep annual-report examples because "
+          "the 10-Ks have almost no AI-use passages outside the gold set, which examples must not reuse.",
           "- **Keyword recall.** Uses described without any AI term are not found, so some uses may be missing.",
           "- **One category per passage.** Passages that name several uses are coded by their main use; the others "
           "are lost at this level.",
@@ -431,7 +437,8 @@ def main() -> None:
         print(f"  {'ok     ' if data else 'MISSING'} {rel(path)} ({len(data)} rows)")
     if not rows:
         raise SystemExit(f"No categories in {rel(TAXONOMY)} - nothing to write.")
-    problems = check_citations(rows, passages) + check_citations(framing, passages, key="framing")
+    cite_pool = passages + read_csv(TENK_PASSAGES)          # examples may cite either passage file
+    problems = check_citations(rows, cite_pool) + check_citations(framing, cite_pool, key="framing")
     frames = {f["framing"] for f in framing}
     for r in rows:
         bad = [x for x in (r.get("allowed_framing") or "").split(";") if x.strip() and x.strip() not in frames]

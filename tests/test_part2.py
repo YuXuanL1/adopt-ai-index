@@ -1,4 +1,5 @@
 """Offline tests for Part 2 (pytest). No network, no real filings needed: everything is synthetic."""
+import re
 import sys
 from pathlib import Path
 
@@ -203,7 +204,8 @@ def test_taxonomy_file_is_consistent():
     tax = read_csv(DATA / "taxonomy.csv")
     need = {"category_id", "category", "definition", "include_rules", "exclude_rules", "example_paraphrase", "example_citation"}
     assert need <= set(tax[0]) and len({t["category_id"] for t in tax}) == len(tax)
-    assert all(t["status"].startswith("v0.") and "DRAFT" in t["status"] for t in tax)
+    assert len({t["status"] for t in tax}) == 1                                 # one version for the whole codebook
+    assert all(re.match(r"v\d+\.\d+", t["status"]) for t in tax)
     framing = read_csv(DATA / "framing_rules.csv")
     assert [f["framing"] for f in framing] == ["talk", "plan", "use"]
     for t in tax:                                      # every allowed framing exists; risk and C00 are talk only
