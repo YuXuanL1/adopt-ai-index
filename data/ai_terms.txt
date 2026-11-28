@@ -1,0 +1,24 @@
+# AI terms used by find_ai_passages (one regular expression per line; # = comment).
+# A sentence matching any line becomes the centre of a candidate passage.
+# Keep this in step with the Part 2 extractor's keyword list.
+# Case-sensitive lines start with (?-i) ; all others ignore case.
+artificial[\s-]intelligence
+(?-i)\bA\.?I\.?\b
+(?-i)\bGenAI\b
+generative\s+(AI|artificial)
+machine[\s-]learning
+deep[\s-]learning
+neural\s+networks?
+large\s+language\s+models?
+(?-i)\bLLMs?\b
+natural[\s-]language\s+(processing|understanding|generation)
+(?-i)\bNLP\b
+chat\s?bots?
+virtual\s+(assistants?|agents?)
+\bcopilots?\b
+\bagentic\b
+\bAI[\s-]agents?\b
+robo[\s-]?advis\w*
+predictive\s+analytics
+computer\s+vision
+intelligent\s+automation

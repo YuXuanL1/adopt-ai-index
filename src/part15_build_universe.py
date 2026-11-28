@@ -97,7 +97,8 @@ def sec_evidence(s, firm: dict, rules, sic_map, rk_threshold: float, auto_dir: P
     from edgar import all_filings, get_submissions, latest
     out = {"sec_name": "", "sic": "", "sic_description": "", "fiscal_year_end": "",
            "segments": [], "segment_source": "", "text": "", "text_source": "", "review": []}
-    sub = get_submissions(s, firm["cik"], refresh_days=30)
+    from edgar import ciks
+    sub = get_submissions(s, ciks(firm["cik"])[0], refresh_days=30)   # first CIK = current entity
     out.update(sec_name=sub.get("name", ""), sic=str(sub.get("sic", "")),
                sic_description=sub.get("sicDescription", ""), fiscal_year_end=sub.get("fiscalYearEnd", ""))
     if not name_matches(firm["name"], out["sec_name"]):

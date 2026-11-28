@@ -4,10 +4,20 @@ __pycache__/
 data/cache/
 data/raw/
 data/descriptions_auto/
+data/text/
+data/passages/
 outputs/*
 !outputs/part2/
 outputs/part2/*
 !outputs/part2/taxonomy_document.docx
 !outputs/part2/taxonomy_document.md
+# TP3 shared results (public SEC text; no keys)
+!outputs/part1/
+outputs/part1/*
+!outputs/part1/tenk_manifest.csv
+!outputs/agent/
+outputs/agent/*
+!outputs/agent/agent_labels.csv
+!outputs/agent/ai_passages.csv
 .DS_Store
 .pytest_cache/
