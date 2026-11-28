@@ -176,6 +176,7 @@ def classify_with_openai(
     model: str | None = None,
     rules: Rules | None = None,
     provider: str = 'gemini',
+    filing_text: str | None = None,
 ) -> dict[str, Any]:
     """Classify using Gemini's OpenAI-compatible endpoint or the OpenAI API.
 
