@@ -1,0 +1,542 @@
+gold_id,passage_id,category,framing,specificity,evidence_quote,rationale,passage_quote_verified,category_valid,label_valid,model,guardrails,status,raw_response,error
+G001,trow-FY2023-10-K-5e0107,C11,talk,1,"adopt new or adapt existing technologies to meet client, industry, and regulatory demands, including, for example, generative AI technology.","The passage discusses the company's general strategy and need to adapt to new technological demands, specifically mentioning generative AI as part of its technological evolution and capital expenditure considerations.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""adopt new or adapt existing technologies to meet client, industry, and regulatory demands, including, for example, generative AI technology."",
+  ""rationale"": ""The passage discusses the company's general strategy and need to adapt to new technological demands, specifically mentioning generative AI as part of its technological evolution and capital expenditure considerations.""
+}
+```",
+G002,pfg-FY2025-10-K-8dd7c2,C09,use,2,"In 2025, we implemented enterprise-wide artificial intelligence and data literacy training.","The passage discusses internal employee training programs related to artificial intelligence and data literacy, which falls under employee productivity, knowledge, and HR.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C09"",
+  ""framing"": ""use"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""In 2025, we implemented enterprise-wide artificial intelligence and data literacy training."",
+  ""rationale"": ""The passage discusses internal employee training programs related to artificial intelligence and data literacy, which falls under employee productivity, knowledge, and HR.""
+}
+```",
+G003,met-FY2025-10-K-9cceca,C09,use,3,Our digitally enabled MyLearning platform offers personalized recommendations with AI-driven “focus skills” helping employees target their development needs.,"The passage discusses internal employee training, talent development, and learning platforms, which falls squarely under employee productivity, knowledge, and HR (C09). It describes the actual use of an AI-driven feature for employee skill development.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C09"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Our digitally enabled MyLearning platform offers personalized recommendations with AI-driven “focus skills” helping employees target their development needs."",
+  ""rationale"": ""The passage discusses internal employee training, talent development, and learning platforms, which falls squarely under employee productivity, knowledge, and HR (C09). It describes the actual use of an AI-driven feature for employee skill development.""
+}
+```",
+G004,pfg-FY2025-10-K-ec94c9,C11,talk,2,"These changes, led by rapidly evolving AI capabilities, may lead to significant changes in the marketing, distribution, underwriting and pricing of financial services products.","The passage discusses how evolving AI capabilities may drive strategic changes in financial services products, marketing, underwriting, and pricing, reflecting high-level discussion of AI capability and strategy.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""These changes, led by rapidly evolving AI capabilities, may lead to significant changes in the marketing, distribution, underwriting and pricing of financial services products."",
+  ""rationale"": ""The passage discusses how evolving AI capabilities may drive strategic changes in financial services products, marketing, underwriting, and pricing, reflecting high-level discussion of AI capability and strategy.""
+}
+```",
+G005,met-FY2024-10-K-59f179,C09,use,2,our AI Academy to learn about the responsible use of AI through courses and other resources,"The passage discusses internal talent and skill development, specifically mentioning an AI Academy and learning platforms designed to educate employees, which falls under employee productivity, knowledge, and HR.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C09"",
+  ""framing"": ""use"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""our AI Academy to learn about the responsible use of AI through courses and other resources"",
+  ""rationale"": ""The passage discusses internal talent and skill development, specifically mentioning an AI Academy and learning platforms designed to educate employees, which falls under employee productivity, knowledge, and HR.""
+}
+```",
+G006,blk-FY2022-10-K-4e7233,C11,use,2,"BlackRock has made minority investments in the financial technology and digital distribution companies Human Interest, Circle, Envestnet, Scalable Capital, iCapital, Acorns and Clarity AI.","The passage discusses BlackRock's strategic minority investments in various financial technology and AI-related companies (such as Clarity AI) and partnerships for its technology infrastructure, which falls under AI strategy and investment.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""use"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""BlackRock has made minority investments in the financial technology and digital distribution companies Human Interest, Circle, Envestnet, Scalable Capital, iCapital, Acorns and Clarity AI."",
+  ""rationale"": ""The passage discusses BlackRock's strategic minority investments in various financial technology and AI-related companies (such as Clarity AI) and partnerships for its technology infrastructure, which falls under AI strategy and investment.""
+}
+```",
+G007,voya-FY2025-10-K-638ffe,C12,use,3,"While regulations and legislation generally mandate that companies develop an AI risk management framework that includes safeguarding individuals' privacy and protecting against discrimination, some impose more stringent requirements.","The passage discusses emerging federal and state regulations, legislation, and compliance requirements (such as AI-specific rules from the NAIC and various states) regarding artificial intelligence and machine learning, which directly relates to AI risk, governance, and regulation.",True,True,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""While regulations and legislation generally mandate that companies develop an AI risk management framework that includes safeguarding individuals' privacy and protecting against discrimination, some impose more stringent requirements."",
+  ""rationale"": ""The passage discusses emerging federal and state regulations, legislation, and compliance requirements (such as AI-specific rules from the NAIC and various states) regarding artificial intelligence and machine learning, which directly relates to AI risk, governance, and regulation.""
+}
+```",
+G008,met-FY2025-10-K-d20b67,C12,talk,2,"We expect big data and AI technologies to remain important issues for the NAIC and state, federal and international regulators.","The passage discusses regulatory scrutiny, compliance requirements, and laws such as the EU AI Act governing big data and AI technologies, which aligns with AI risk, governance, and regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""We expect big data and AI technologies to remain important issues for the NAIC and state, federal and international regulators."",
+  ""rationale"": ""The passage discusses regulatory scrutiny, compliance requirements, and laws such as the EU AI Act governing big data and AI technologies, which aligns with AI risk, governance, and regulation.""
+}
+```",
+G009,met-FY2023-10-K-5de7d0,C12,talk,1,"presents significant opportunities but also complex challenges, including with respect to balancing and mitigating potential risks of harm posed by the development or deployment of AI technologies.","The passage discusses the complex challenges, risks of harm, and mitigation associated with the development and deployment of artificial intelligence technologies, which fits the AI risk, governance & regulation category at a general disclosure level.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""presents significant opportunities but also complex challenges, including with respect to balancing and mitigating potential risks of harm posed by the development or deployment of AI technologies."",
+  ""rationale"": ""The passage discusses the complex challenges, risks of harm, and mitigation associated with the development and deployment of artificial intelligence technologies, which fits the AI risk, governance & regulation category at a general disclosure level.""
+}
+```",
+G010,schw-FY2024-10-K-4c2999,C03: Risk management & modelling,use,3,"Schwab manages model risk, including use of artificial intelligence, through use of policies, standards, and controls which evaluate the conceptual and technical soundness of models used by the Company.","The passage discusses the company's internal use of models and artificial intelligence for risk management purposes, such as calculating capital requirements, estimating interest and credit risk, and managing overall model risk through governance policies.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C03: Risk management & modelling"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Schwab manages model risk, including use of artificial intelligence, through use of policies, standards, and controls which evaluate the conceptual and technical soundness of models used by the Company."",
+  ""rationale"": ""The passage discusses the company's internal use of models and artificial intelligence for risk management purposes, such as calculating capital requirements, estimating interest and credit risk, and managing overall model risk through governance policies.""
+}
+```",
+G011,met-FY2023-10-K-fc0785,C12,talk,4,"In 2023, Colorado adopted the first legally binding regulation requiring life insurers to adopt a governance and risk management framework for the use of AI, machine learning and other technologies that utilize “external consumer data” in connection with individual life insurance policies.","The passage discusses regulatory focus, state laws, and binding regulations regarding AI, machine learning, and consumer data discrimination in the insurance sector, which falls directly under AI risk, governance & regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 4,
+  ""evidence_quote"": ""In 2023, Colorado adopted the first legally binding regulation requiring life insurers to adopt a governance and risk management framework for the use of AI, machine learning and other technologies that utilize “external consumer data” in connection with individual life insurance policies."",
+  ""rationale"": ""The passage discusses regulatory focus, state laws, and binding regulations regarding AI, machine learning, and consumer data discrimination in the insurance sector, which falls directly under AI risk, governance & regulation.""
+}
+```",
+G012,jpm-2025Q4-10-K-3e7cd5,"C12: AI risk, governance & regulation",talk,2,technological advances such as artificial intelligence (“AI”) and quantum computing that may enable malicious actors to develop more advanced social engineering attacks,"The passage discusses the risks and security threats associated with the use of artificial intelligence by malicious actors, which aligns with AI risk and security governance.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""technological advances such as artificial intelligence (“AI”) and quantum computing that may enable malicious actors to develop more advanced social engineering attacks"",
+  ""rationale"": ""The passage discusses the risks and security threats associated with the use of artificial intelligence by malicious actors, which aligns with AI risk and security governance.""
+}
+```",
+G013,jpm-2024Q4-10-K-4c8cb2,C03: Risk management & modelling,use,3,"The Firm uses models and other analytical and judgment-based estimations, including those based upon machine learning or artificial intelligence techniques, across various businesses and functions.","The passage discusses 'Estimations and Model risk management,' detailing how the firm uses machine learning and AI techniques for risk measurement, valuation, stress testing, and capital requirements, which directly falls under risk management and modeling.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C03: Risk management & modelling"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""The Firm uses models and other analytical and judgment-based estimations, including those based upon machine learning or artificial intelligence techniques, across various businesses and functions."",
+  ""rationale"": ""The passage discusses 'Estimations and Model risk management,' detailing how the firm uses machine learning and AI techniques for risk measurement, valuation, stress testing, and capital requirements, which directly falls under risk management and modeling.""
+}
+```",
+G014,trow-FY2025-10-K-e2b697,C12,talk,1,"We are subject to various securities/financial services, compliance, corporate governance, disclosure, privacy, cybersecurity, technology and artificial intelligence...","The passage mentions that the company is subject to various laws and regulations, including artificial intelligence regulations and compliance frameworks, which aligns with AI risk, governance, and regulation.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""We are subject to various securities/financial services, compliance, corporate governance, disclosure, privacy, cybersecurity, technology and artificial intelligence..."",
+  ""rationale"": ""The passage mentions that the company is subject to various laws and regulations, including artificial intelligence regulations and compliance frameworks, which aligns with AI risk, governance, and regulation.""
+}
+```",
+G015,pfg-FY2024-10-K-3032de,C11,talk,1,"These changes, led by rapidly evolving AI capabilities, may lead to significant changes in the marketing, distribution, underwriting and pricing of financial services products.","The passage discusses the overarching industry impact and strategic implications of evolving artificial intelligence capabilities on the firm's business model and products, making it a high-level discussion of AI strategy and capability.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""These changes, led by rapidly evolving AI capabilities, may lead to significant changes in the marketing, distribution, underwriting and pricing of financial services products."",
+  ""rationale"": ""The passage discusses the overarching industry impact and strategic implications of evolving artificial intelligence capabilities on the firm's business model and products, making it a high-level discussion of AI strategy and capability.""
+}
+```",
+G016,blk-FY2024-10-K-5ac98b,C05,use,3,"Investments in Aladdin AI copilots, enhancements in openness supporting ecosystem partnerships, and advancing whole portfolio solutions including private markets and digital assets are expected to further augment the value of using Aladdin.","The passage discusses investments in Aladdin AI copilots to enhance the client experience and augment the value of using the platform for clients, aligning with client-facing tools and personalization.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C05"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Investments in Aladdin AI copilots, enhancements in openness supporting ecosystem partnerships, and advancing whole portfolio solutions including private markets and digital assets are expected to further augment the value of using Aladdin."",
+  ""rationale"": ""The passage discusses investments in Aladdin AI copilots to enhance the client experience and augment the value of using the platform for clients, aligning with client-facing tools and personalization.""
+}
+```",
+G017,voya-FY2023-10-K-c03aa6,C11,talk,2,"Our success depends, in part, on our ability to develop and implement new or revised solutions that anticipate and keep pace with rapid and continuing innovation, changes in technology, industry standards and client preferences, including changes that result from developments in artificial intelligence and big data analytics.","The passage discusses the company's strategic need to develop and adapt to new technological innovations, specifically mentioning artificial intelligence and generative AI, which falls under AI strategy and investment capabilities.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""Our success depends, in part, on our ability to develop and implement new or revised solutions that anticipate and keep pace with rapid and continuing innovation, changes in technology, industry standards and client preferences, including changes that result from developments in artificial intelligence and big data analytics."",
+  ""rationale"": ""The passage discusses the company's strategic need to develop and adapt to new technological innovations, specifically mentioning artificial intelligence and generative AI, which falls under AI strategy and investment capabilities.""
+}
+```",
+G018,blk-FY2023-10-K-ca0df9,C11,use,1,"the Company’s longstanding commitment to innovation, technology services and the continued development of, and increased interest in, BlackRock technology products and solutions, including Aladdin, Aladdin Wealth, eFront, and Cachematrix.","The passage discusses the company's investments in technology products, platforms, and fintech capabilities (such as Aladdin and Clarity AI), which aligns with AI strategy, investment, and technological capabilities.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""use"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""the Company’s longstanding commitment to innovation, technology services and the continued development of, and increased interest in, BlackRock technology products and solutions, including Aladdin, Aladdin Wealth, eFront, and Cachematrix."",
+  ""rationale"": ""The passage discusses the company's investments in technology products, platforms, and fintech capabilities (such as Aladdin and Clarity AI), which aligns with AI strategy, investment, and technological capabilities.""
+}
+```",
+G019,met-FY2024-10-K-0cd898,C12,talk,3,"In 2024, the NYDFS released its circular letter... providing guidance on how insurers should develop and manage their use of external consumer data and AI systems in underwriting and pricing so as not to harm consumers.","The passage discusses regulatory guidance, circular letters, and laws (such as the EU AI Act) governing AI usage, compliance, and consumer protection in the insurance sector.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""In 2024, the NYDFS released its circular letter... providing guidance on how insurers should develop and manage their use of external consumer data and AI systems in underwriting and pricing so as not to harm consumers."",
+  ""rationale"": ""The passage discusses regulatory guidance, circular letters, and laws (such as the EU AI Act) governing AI usage, compliance, and consumer protection in the insurance sector.""
+}
+```",
+G020,jpm-2024Q4-10-K-b766aa,C09,talk,1,"advances in technology, such as automation and artificial intelligence, may lead to workforce displacement. This could require JPMorganChase to invest in additional employee training, manage impacts on morale and retention","The passage discusses the impact of AI and automation on workforce displacement, employee training, morale, and retention, which falls squarely under employee productivity, knowledge, and HR.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C09"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""advances in technology, such as automation and artificial intelligence, may lead to workforce displacement. This could require JPMorganChase to invest in additional employee training, manage impacts on morale and retention"",
+  ""rationale"": ""The passage discusses the impact of AI and automation on workforce displacement, employee training, morale, and retention, which falls squarely under employee productivity, knowledge, and HR.""
+}
+```",
+G021,voya-FY2023-10-K-bf235c,C11,talk,1,"Such technology, including artificial intelligence and big data analytics, may develop in unanticipated ways that could harm customers, the Company or our business models or that could lead to increasing regulatory scrutiny.","The passage discusses general risks, market acceptance, and expenses associated with developing and applying artificial intelligence and big data analytics, fitting the AI strategy, investment & capability category at a high-level (specificity 1) risk-disclosure framing.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Such technology, including artificial intelligence and big data analytics, may develop in unanticipated ways that could harm customers, the Company or our business models or that could lead to increasing regulatory scrutiny."",
+  ""rationale"": ""The passage discusses general risks, market acceptance, and expenses associated with developing and applying artificial intelligence and big data analytics, fitting the AI strategy, investment & capability category at a high-level (specificity 1) risk-disclosure framing.""
+}
+```",
+G022,blk-FY2023-10-K-b87dac,"C12: AI risk, governance & regulation",use,3,"A failure to effectively manage the development and use of AI, combined with an evolving regulatory environment, could have an adverse effect on BlackRock’s growth, reputation or business.","The passage discusses the risks, regulatory scrutiny, and governance challenges associated with BlackRock's use and expansion of AI and machine learning technologies.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""A failure to effectively manage the development and use of AI, combined with an evolving regulatory environment, could have an adverse effect on BlackRock’s growth, reputation or business."",
+  ""rationale"": ""The passage discusses the risks, regulatory scrutiny, and governance challenges associated with BlackRock's use and expansion of AI and machine learning technologies.""
+}
+```",
+G023,jpm-2025Q4-10-K-805f42,C09,talk,2,"Advances in technology, such as automation, AI and data science, could lead to workforce displacement. This could require JPMorganChase to invest in additional employee training...","The passage discusses how advancements in AI and automation could cause workforce displacement and necessitate employee training, which falls squarely under employee productivity, knowledge, and HR.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C09"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""Advances in technology, such as automation, AI and data science, could lead to workforce displacement. This could require JPMorganChase to invest in additional employee training..."",
+  ""rationale"": ""The passage discusses how advancements in AI and automation could cause workforce displacement and necessitate employee training, which falls squarely under employee productivity, knowledge, and HR.""
+}
+```",
+G024,blk-FY2025-10-K-9d9ae8,C11,plan,2,"BlackRock is focused on enhancing Aladdin, with continued investment into areas such as AI, whole portfolio, private markets, and wealth.",The passage discusses the firm's ongoing investment and strategic focus on incorporating artificial intelligence into its Aladdin platform as a growth and enhancement capability.,True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""plan"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""BlackRock is focused on enhancing Aladdin, with continued investment into areas such as AI, whole portfolio, private markets, and wealth."",
+  ""rationale"": ""The passage discusses the firm's ongoing investment and strategic focus on incorporating artificial intelligence into its Aladdin platform as a growth and enhancement capability.""
+}
+```",
+G025,bac-FY2021-10-K-a46d86,"C12: AI risk, governance & regulation",use,3,"implement emerging technologies, such as automation, AI and robotics, our data management processes may not be effective and are subject to weaknesses and failures","The passage discusses the implementation of AI and emerging technologies within data management and the associated risks, weaknesses, and potential failures of these systems, which aligns with AI risk and governance.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""implement emerging technologies, such as automation, AI and robotics, our data management processes may not be effective and are subject to weaknesses and failures"",
+  ""rationale"": ""The passage discusses the implementation of AI and emerging technologies within data management and the associated risks, weaknesses, and potential failures of these systems, which aligns with AI risk and governance.""
+}
+```",
+G026,bac-FY2024-10-K-5cedca,C03: Risk management & modelling,talk,4,"Under our Enterprise Model Risk Policy, Model Risk Management is required to perform end-to-end model oversight, including independent validation before initial use, implementation monitoring, ongoing monitoring reviews through outcomes analysis and benchmarking, and periodic revalidation.","The passage discusses internal risk management policies, model risk oversight, validation, monitoring procedures, and the inherent limitations of models—including those using AI—qualifying it directly under risk management and modelling.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C03: Risk management & modelling"",
+  ""framing"": ""talk"",
+  ""specificity"": 4,
+  ""evidence_quote"": ""Under our Enterprise Model Risk Policy, Model Risk Management is required to perform end-to-end model oversight, including independent validation before initial use, implementation monitoring, ongoing monitoring reviews through outcomes analysis and benchmarking, and periodic revalidation."",
+  ""rationale"": ""The passage discusses internal risk management policies, model risk oversight, validation, monitoring procedures, and the inherent limitations of models—including those using AI—qualifying it directly under risk management and modelling.""
+}
+```",
+G027,schw-FY2023-10-K-b0d928,C12,talk,2,"the increased sophistication and activities, including the use of artificial intelligence technologies, of organized crime, activists, hackers and other external parties, including foreign state actors.","The passage discusses the risks posed by external actors using artificial intelligence technologies to launch cyber attacks and target financial systems, which falls under AI risk and security governance.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""the increased sophistication and activities, including the use of artificial intelligence technologies, of organized crime, activists, hackers and other external parties, including foreign state actors."",
+  ""rationale"": ""The passage discusses the risks posed by external actors using artificial intelligence technologies to launch cyber attacks and target financial systems, which falls under AI risk and security governance.""
+}
+```",
+G028,bac-FY2023-10-K-3256fb,"C12: AI risk, governance & regulation",talk,2,"emerging technologies, such as the development and use of AI and machine learning, cybersecurity and data, and further climate risk management and ESG reporting","The passage discusses regulatory compliance, evolving expectations, and rulemaking related to emerging technologies like AI and machine learning, which aligns with AI risk, governance, and regulation.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""emerging technologies, such as the development and use of AI and machine learning, cybersecurity and data, and further climate risk management and ESG reporting"",
+  ""rationale"": ""The passage discusses regulatory compliance, evolving expectations, and rulemaking related to emerging technologies like AI and machine learning, which aligns with AI risk, governance, and regulation.""
+}
+```",
+G029,bac-FY2025-10-K-dfbd22,C12,talk,3,"Artificial intelligence-related (AI) LRRs are also rapidly evolving in the U.S. and non-U.S. jurisdictions imposing various obligations, including AI governance and risk management, transparency and consumer disclosures, documentation and reporting requirements, AI use restrictions and enhanced compliance obligations for AI systems...","The passage discusses emerging legal, regulatory, and requirements (LRRs) specifically related to artificial intelligence governance, risk management, compliance obligations, and transparency, which aligns directly with AI risk, governance, and regulation.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Artificial intelligence-related (AI) LRRs are also rapidly evolving in the U.S. and non-U.S. jurisdictions imposing various obligations, including AI governance and risk management, transparency and consumer disclosures, documentation and reporting requirements, AI use restrictions and enhanced compliance obligations for AI systems..."",
+  ""rationale"": ""The passage discusses emerging legal, regulatory, and requirements (LRRs) specifically related to artificial intelligence governance, risk management, compliance obligations, and transparency, which aligns directly with AI risk, governance, and regulation.""
+}
+```",
+G030,bac-FY2024-10-K-0e52c6,C11,talk,1,"Our success depends on our and our third-party providers’ ability to timely change or adapt our business strategies, products and services and their respective features, including available payment processing services and technology, such as AI and machine learning, to rapidly evolving industry standards and consumer preferences.","The passage discusses the firm's strategic dependence on adapting to emerging technologies like AI and machine learning, and the need to invest in them to remain competitive and adapt to industry standards, which falls under AI strategy, investment & capability at a high-level (general discussion).",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Our success depends on our and our third-party providers’ ability to timely change or adapt our business strategies, products and services and their respective features, including available payment processing services and technology, such as AI and machine learning, to rapidly evolving industry standards and consumer preferences."",
+  ""rationale"": ""The passage discusses the firm's strategic dependence on adapting to emerging technologies like AI and machine learning, and the need to invest in them to remain competitive and adapt to industry standards, which falls under AI strategy, investment & capability at a high-level (general discussion).""
+}
+```",
+G031,met-FY2025-10-K-b2ffe4,C11,talk,1,"Competitive pressures, based on a number of factors including ... technology, AI, adaptation in light of pandemics ... may adversely affect the persistency of our products","The passage briefly mentions AI as one of many competitive factors in the market that could affect business operations and product sales, representing general discussion (talk) with very low specificity about AI capabilities.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Competitive pressures, based on a number of factors including ... technology, AI, adaptation in light of pandemics ... may adversely affect the persistency of our products"",
+  ""rationale"": ""The passage briefly mentions AI as one of many competitive factors in the market that could affect business operations and product sales, representing general discussion (talk) with very low specificity about AI capabilities.""
+}
+```",
+G032,jpm-2025Q4-10-K-e596b6,C12,talk,3,"The rapid development and deployment of advanced technologies, including generative and agentic AI systems, present a range of risks to JPMorganChase’s businesses and operations","The passage discusses the risks, regulatory uncertainty, failures, and security concerns associated with the bank's use and deployment of advanced AI systems, which fits squarely into AI risk, governance, and regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""The rapid development and deployment of advanced technologies, including generative and agentic AI systems, present a range of risks to JPMorganChase’s businesses and operations"",
+  ""rationale"": ""The passage discusses the risks, regulatory uncertainty, failures, and security concerns associated with the bank's use and deployment of advanced AI systems, which fits squarely into AI risk, governance, and regulation.""
+}
+```",
+G033,voya-FY2024-10-K-78111c,C12,talk,3,"Data Regulation There are emerging federal and state regulations and legislation that address the use of big data and artificial intelligence, including machine learning in the business of insurance.","The passage discusses emerging state and federal regulations, risk management frameworks, and compliance requirements regarding the use of artificial intelligence and machine learning in insurance, placing it squarely in the AI risk, governance, and regulation category.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Data Regulation There are emerging federal and state regulations and legislation that address the use of big data and artificial intelligence, including machine learning in the business of insurance."",
+  ""rationale"": ""The passage discusses emerging state and federal regulations, risk management frameworks, and compliance requirements regarding the use of artificial intelligence and machine learning in insurance, placing it squarely in the AI risk, governance, and regulation category.""
+}
+```",
+G034,blk-FY2021-10-K-e52e52,C11,use,3,"To deliver best-in-class sustainability capabilities in Aladdin, including within Aladdin Climate, BlackRock acquired the transition risk models of Baringa through a long term partnership with ongoing innovation and solution development, and the physical risk models of Rhodium...","The passage discusses acquiring and investing in risk models and AI-related sustainability capabilities (like Clarity AI and Aladdin Climate) to enhance the firm's core platform, fitting the AI strategy, investment, and capability category.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""To deliver best-in-class sustainability capabilities in Aladdin, including within Aladdin Climate, BlackRock acquired the transition risk models of Baringa through a long term partnership with ongoing innovation and solution development, and the physical risk models of Rhodium..."",
+  ""rationale"": ""The passage discusses acquiring and investing in risk models and AI-related sustainability capabilities (like Clarity AI and Aladdin Climate) to enhance the firm's core platform, fitting the AI strategy, investment, and capability category.""
+}
+```",
+G035,blk-FY2021-10-K-19abd5,C11,talk,1,"the Company’s longstanding commitment to innovation, technology services and the continued development of, and increased interest in, BlackRock technology products and solutions, including Aladdin, Aladdin Wealth, eFront, Aladdin Climate, and Cachematrix.","The passage discusses the firm's strategic investments and commitments to technology products, software platforms, and data capabilities (such as Aladdin Climate and Clarity AI), which aligns with AI strategy, investment, and capability development at a high level.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""the Company’s longstanding commitment to innovation, technology services and the continued development of, and increased interest in, BlackRock technology products and solutions, including Aladdin, Aladdin Wealth, eFront, Aladdin Climate, and Cachematrix."",
+  ""rationale"": ""The passage discusses the firm's strategic investments and commitments to technology products, software platforms, and data capabilities (such as Aladdin Climate and Clarity AI), which aligns with AI strategy, investment, and capability development at a high level.""
+}
+```",
+G036,bac-FY2025-10-K-c4d1a7,C00,talk,1,AI Artificial intelligence,"The passage is simply an alphabetical glossary/acronym list from a financial report mentioning 'AI Artificial intelligence' as a definition, with no substantive discussion of the firm's own AI use, plans, or capabilities.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C00"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""AI Artificial intelligence"",
+  ""rationale"": ""The passage is simply an alphabetical glossary/acronym list from a financial report mentioning 'AI Artificial intelligence' as a definition, with no substantive discussion of the firm's own AI use, plans, or capabilities."",
+  ""category_name"": ""Not the firm's AI (incl. false positives)""
+}
+```",
+G037,pfg-FY2024-10-K-c04ec0,C12,talk,3,"Ongoing global developments in artificial intelligence (“AI”) regulations, such as the EU AI Act, Colorado AI Act, and other AI-related legislation will continue to increase and require attention and investments","The passage discusses compliance, laws, and regulations related to data protection and artificial intelligence (such as the EU AI Act), which falls directly under AI risk, governance, and regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""Ongoing global developments in artificial intelligence (“AI”) regulations, such as the EU AI Act, Colorado AI Act, and other AI-related legislation will continue to increase and require attention and investments"",
+  ""rationale"": ""The passage discusses compliance, laws, and regulations related to data protection and artificial intelligence (such as the EU AI Act), which falls directly under AI risk, governance, and regulation.""
+}
+```",
+G038,blk-FY2024-10-K-2ab4f3,C11,talk,1,"Mega forces like artificial intelligence (""AI"") and an ongoing evolution in debt financing are transforming economies and their long-term growth trajectories.","The passage discusses artificial intelligence broadly as a macroeconomic trend ('mega force') impacting capital markets and the investing environment, which aligns with AI strategy, investment, and capability.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Mega forces like artificial intelligence (\""AI\"") and an ongoing evolution in debt financing are transforming economies and their long-term growth trajectories."",
+  ""rationale"": ""The passage discusses artificial intelligence broadly as a macroeconomic trend ('mega force') impacting capital markets and the investing environment, which aligns with AI strategy, investment, and capability.""
+}
+```",
+G039,jpm-FY2021-10-K-86daf4,C12,talk,1,"These include laws, rules and regulations relating to data protection, privacy, data use, confidentiality, secrecy, cybersecurity, technology, artificial intelligence, data localization and storage...","The passage discusses regulatory compliance risks related to data, privacy, cybersecurity, and artificial intelligence, which falls under AI risk, governance, and regulation.",False,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""These include laws, rules and regulations relating to data protection, privacy, data use, confidentiality, secrecy, cybersecurity, technology, artificial intelligence, data localization and storage..."",
+  ""rationale"": ""The passage discusses regulatory compliance risks related to data, privacy, cybersecurity, and artificial intelligence, which falls under AI risk, governance, and regulation.""
+}
+```",
+G040,jpm-2024Q4-10-K-5e7ebb,C12,talk,3,"incorrect, biased or misleading results or content generated by artificial intelligence, leading to harmful outcomes, including discrimination in lending practices against vulnerable populations, fraud, manipulation of customers, privacy breaches or intellectual property infringement","The passage discusses the risks and harmful outcomes associated with artificial intelligence, such as bias, discrimination, fraud, and privacy breaches, which aligns with AI risk, governance, and regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""incorrect, biased or misleading results or content generated by artificial intelligence, leading to harmful outcomes, including discrimination in lending practices against vulnerable populations, fraud, manipulation of customers, privacy breaches or intellectual property infringement"",
+  ""rationale"": ""The passage discusses the risks and harmful outcomes associated with artificial intelligence, such as bias, discrimination, fraud, and privacy breaches, which aligns with AI risk, governance, and regulation.""
+}
+```",
+G041,blk-FY2023-10-K-a990d2,C11,use,1,"BlackRock has made minority investments in financial technology and digital distribution providers, data and whole portfolio capabilities including Upvest, Avaloq, Human Interest, Circle, SpiderRock Advisors, Clarity AI, Envestnet, Acorns, Scalable Capital and iCapital.","The passage discusses the firm's minority investments in various fintech and portfolio capability companies (such as Clarity AI and others), which falls under corporate investments in external capabilities and technology.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""use"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""BlackRock has made minority investments in financial technology and digital distribution providers, data and whole portfolio capabilities including Upvest, Avaloq, Human Interest, Circle, SpiderRock Advisors, Clarity AI, Envestnet, Acorns, Scalable Capital and iCapital."",
+  ""rationale"": ""The passage discusses the firm's minority investments in various fintech and portfolio capability companies (such as Clarity AI and others), which falls under corporate investments in external capabilities and technology.""
+}
+```",
+G042,trow-FY2024-10-K-2faaac,C10: Research & investment insights,use,3,"We use various quantitative models (including ones supported by AI and machine-learning algorithms) to support investment decisions and investment processes, including those related to portfolio management and portfolio risk analysis","The passage discusses the firm's use of quantitative and AI/ML models to support investment decisions, portfolio management, and investment processes, which falls under research and investment insights.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C10: Research & investment insights"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""We use various quantitative models (including ones supported by AI and machine-learning algorithms) to support investment decisions and investment processes, including those related to portfolio management and portfolio risk analysis"",
+  ""rationale"": ""The passage discusses the firm's use of quantitative and AI/ML models to support investment decisions, portfolio management, and investment processes, which falls under research and investment insights.""
+}
+```",
+G043,trow-FY2023-10-K-76136a,C00,talk,1,increased investor interest in artificial intelligence,"The passage discusses general market conditions and macroeconomic trends, specifically mentioning investor interest in artificial intelligence as an external market driver rather than describing the firm's own use, development, or strategy regarding AI.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C00"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""increased investor interest in artificial intelligence"",
+  ""rationale"": ""The passage discusses general market conditions and macroeconomic trends, specifically mentioning investor interest in artificial intelligence as an external market driver rather than describing the firm's own use, development, or strategy regarding AI.""
+}
+```",
+G044,schw-FY2025-10-K-6fb936,"C01: Fraud, financial crime & KYC",talk,2,"Increasing sophistication in artificial intelligence and broad public availability of such technologies, including to organizations and individuals seeking to commit fraud, has resulted in increased risk of external fraud by enhanced or novel techniques",The passage discusses the increasing risk of external fraud and deceptive conduct facilitated by advanced artificial intelligence technologies used by malicious actors.,True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C01: Fraud, financial crime & KYC"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""Increasing sophistication in artificial intelligence and broad public availability of such technologies, including to organizations and individuals seeking to commit fraud, has resulted in increased risk of external fraud by enhanced or novel techniques"",
+  ""rationale"": ""The passage discusses the increasing risk of external fraud and deceptive conduct facilitated by advanced artificial intelligence technologies used by malicious actors.""
+}
+```",
+G045,jpm-2023Q4-10-K-1ed50b,C12,talk,2,"advances in artificial intelligence, such as the use of machine learning and generative artificial intelligence by malicious actors to develop more advanced social engineering attacks","The passage discusses the risks and security threats associated with advances in artificial intelligence and machine learning by malicious actors, which falls under AI risk and security governance.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""advances in artificial intelligence, such as the use of machine learning and generative artificial intelligence by malicious actors to develop more advanced social engineering attacks"",
+  ""rationale"": ""The passage discusses the risks and security threats associated with advances in artificial intelligence and machine learning by malicious actors, which falls under AI risk and security governance.""
+}
+```",
+G046,schw-FY2025-10-K-83fd66,C11,talk,1,"Industry and competitive trends including artificial intelligence, digital assets, private company securities and other alternative investments;","The passage mentions artificial intelligence broadly as an industry and competitive trend in the context of business strategy, representing high-level executive talk about AI rather than operational deployment, risk governance, or technical implementation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Industry and competitive trends including artificial intelligence, digital assets, private company securities and other alternative investments;"",
+  ""rationale"": ""The passage mentions artificial intelligence broadly as an industry and competitive trend in the context of business strategy, representing high-level executive talk about AI rather than operational deployment, risk governance, or technical implementation.""
+}
+```",
+G047,bac-FY2024-10-K-294fda,C12,talk,1,"policies and rulemaking related to FDIC assessments, loss allocations between financial institutions and clients regarding the use of our products and services, including electronic payments, emerging technologies, such as the development and use of AI (including machine learning and generative AI)","The passage discusses compliance with laws, regulations, and evolving regulatory expectations, specifically mentioning emerging technologies like AI and generative AI in the context of regulatory exposure and governance.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""policies and rulemaking related to FDIC assessments, loss allocations between financial institutions and clients regarding the use of our products and services, including electronic payments, emerging technologies, such as the development and use of AI (including machine learning and generative AI)"",
+  ""rationale"": ""The passage discusses compliance with laws, regulations, and evolving regulatory expectations, specifically mentioning emerging technologies like AI and generative AI in the context of regulatory exposure and governance.""
+}
+```",
+G048,blk-FY2025-10-K-945cb2,C12,talk,2,"In November 2025, the EC proposed a Digital Omnibus package intended to take a holistic view across digital legislation at the EU level, including the EU AI Act, GDPR, Data Act, ePrivacy Directive and cybersecurity laws to reduce complexity and duplication.","The passage discusses regulatory developments concerning the EU AI Act, data protection rules for AI models, and compliance timelines, which falls under AI risk, governance, and regulation.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""In November 2025, the EC proposed a Digital Omnibus package intended to take a holistic view across digital legislation at the EU level, including the EU AI Act, GDPR, Data Act, ePrivacy Directive and cybersecurity laws to reduce complexity and duplication."",
+  ""rationale"": ""The passage discusses regulatory developments concerning the EU AI Act, data protection rules for AI models, and compliance timelines, which falls under AI risk, governance, and regulation.""
+}
+```",
+G049,bac-FY2022-10-K-656461,C12,talk,2,"The proliferation of third-party financial data aggregators and emerging technologies, including our use of automation, artificial intelligence (AI) and robotics, increase our cybersecurity risks and exposure.","The passage discusses how the adoption of artificial intelligence and automation introduces cybersecurity risks and exposures, which falls under AI risk and governance concerns.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""The proliferation of third-party financial data aggregators and emerging technologies, including our use of automation, artificial intelligence (AI) and robotics, increase our cybersecurity risks and exposure."",
+  ""rationale"": ""The passage discusses how the adoption of artificial intelligence and automation introduces cybersecurity risks and exposures, which falls under AI risk and governance concerns.""
+}
+```",
+G050,bac-FY2024-10-K-4f3eeb,"C12: AI risk, governance & regulation",talk,2,"The pace of technological change, including in the field of AI, may heighten risks in those areas.","The passage discusses how the adoption and pace of AI technology heighten operational, model, and technology risks, fitting the category of AI risk and governance.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""The pace of technological change, including in the field of AI, may heighten risks in those areas."",
+  ""rationale"": ""The passage discusses how the adoption and pace of AI technology heighten operational, model, and technology risks, fitting the category of AI risk and governance.""
+}
+```",
+G051,bac-FY2023-10-K-d9b7b9,"C12: AI risk, governance & regulation",talk,1,"the risks related to the development, implementation, use and management of emerging technologies, including artificial intelligence and machine learning",The passage discusses risk factors related to emerging technologies like artificial intelligence and machine learning within a forward-looking risk disclosures section of a financial filing.,True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""the risks related to the development, implementation, use and management of emerging technologies, including artificial intelligence and machine learning"",
+  ""rationale"": ""The passage discusses risk factors related to emerging technologies like artificial intelligence and machine learning within a forward-looking risk disclosures section of a financial filing.""
+}
+```",
+G052,bac-FY2025-10-K-6b05c4,C11,plan,1,"Our businesses may be negatively impacted if we, or our third-party providers, do not timely develop and apply emerging technologies, such as AI and quantum computing, or if our initiatives in these areas are deficient or fail","The passage discusses the firm's plans, initiatives, and potential risks related to developing and applying emerging technologies like AI, fitting the AI strategy and investment capability category at a general mention level.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C11"",
+  ""framing"": ""plan"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Our businesses may be negatively impacted if we, or our third-party providers, do not timely develop and apply emerging technologies, such as AI and quantum computing, or if our initiatives in these areas are deficient or fail"",
+  ""rationale"": ""The passage discusses the firm's plans, initiatives, and potential risks related to developing and applying emerging technologies like AI, fitting the AI strategy and investment capability category at a general mention level.""
+}
+```",
+G053,bac-FY2022-10-K-f69968,C12,talk,1,"Cyber threats and the techniques used in cyberattacks change, develop and evolve rapidly, including from emerging technologies, such as advanced forms of AI and quantum computing.","The passage discusses the risks and challenges posed by emerging technologies like AI in the context of cyberattacks and security breaches, aligning with AI risk and governance.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Cyber threats and the techniques used in cyberattacks change, develop and evolve rapidly, including from emerging technologies, such as advanced forms of AI and quantum computing."",
+  ""rationale"": ""The passage discusses the risks and challenges posed by emerging technologies like AI in the context of cyberattacks and security breaches, aligning with AI risk and governance.""
+}
+```",
+G054,trow-FY2024-10-K-3c7c2a,"C12: AI risk, governance & regulation",talk,2,"In addition to our use of AI technologies, we are exposed to risks arising from the use of AI technologies by bad actors to commit fraud and misappropriate funds and to facilitate cyberattacks.","The passage discusses the risks associated with AI, specifically focusing on fraud, cyberattacks, brand harm, and legal liability stemming from the use or misuse of AI technologies.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""In addition to our use of AI technologies, we are exposed to risks arising from the use of AI technologies by bad actors to commit fraud and misappropriate funds and to facilitate cyberattacks."",
+  ""rationale"": ""The passage discusses the risks associated with AI, specifically focusing on fraud, cyberattacks, brand harm, and legal liability stemming from the use or misuse of AI technologies.""
+}
+```",
+G055,bac-FY2021-10-K-afb802,"C12: AI risk, governance & regulation",use,4,"Models are subject to inherent limitations due to the use of simplifying assumptions, uncertainty regarding economic and financial outcomes, and emerging risks from the use of applications that rely on AI.","The passage discusses model risk management, oversight, validation, and explicitly addresses emerging risks and limitations associated with applications that rely on AI under an enterprise model risk policy, fitting the AI risk and governance category.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""use"",
+  ""specificity"": 4,
+  ""evidence_quote"": ""Models are subject to inherent limitations due to the use of simplifying assumptions, uncertainty regarding economic and financial outcomes, and emerging risks from the use of applications that rely on AI."",
+  ""rationale"": ""The passage discusses model risk management, oversight, validation, and explicitly addresses emerging risks and limitations associated with applications that rely on AI under an enterprise model risk policy, fitting the AI risk and governance category.""
+}
+```",
+G056,bac-FY2025-10-K-5b1ca2,C12,talk,2,"Emerging technologies, such as AI and quantum computing, are expected to increase these risks.","The passage discusses the risks associated with emerging technologies like AI, specifically how they increase cybersecurity threats, falling under the purview of AI risk and governance.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""talk"",
+  ""specificity"": 2,
+  ""evidence_quote"": ""Emerging technologies, such as AI and quantum computing, are expected to increase these risks."",
+  ""rationale"": ""The passage discusses the risks associated with emerging technologies like AI, specifically how they increase cybersecurity threats, falling under the purview of AI risk and governance.""
+}
+```",
+G057,bac-FY2023-10-K-c97d40,"C12: AI risk, governance & regulation",talk,1,"Our reputation may also be harmed by actual or perceived failure to deliver the products and standards of service and quality expected by our customers, clients and the community, including... the implementation, management and/or use of emerging technologies, including quantum computing, AI and machine learning...","The passage discusses potential reputational risks arising from the implementation, management, and use of emerging technologies like AI and machine learning. This represents high-level discussion (talk) regarding AI-related risks and governance, with low specificity as it is a general risk factor disclosure.",False,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 1,
+  ""evidence_quote"": ""Our reputation may also be harmed by actual or perceived failure to deliver the products and standards of service and quality expected by our customers, clients and the community, including... the implementation, management and/or use of emerging technologies, including quantum computing, AI and machine learning..."",
+  ""rationale"": ""The passage discusses potential reputational risks arising from the implementation, management, and use of emerging technologies like AI and machine learning. This represents high-level discussion (talk) regarding AI-related risks and governance, with low specificity as it is a general risk factor disclosure.""
+}
+```",
+G058,bac-FY2024-10-K-140d97,C12,use,4,"To address AI-related risks, we have implemented internal processes and governance frameworks.","The passage discusses the implementation of internal processes and governance frameworks specifically to manage AI-related risks and ensure regulatory compliance, which aligns directly with AI risk, governance, and regulation.",True,True,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12"",
+  ""framing"": ""use"",
+  ""specificity"": 4,
+  ""evidence_quote"": ""To address AI-related risks, we have implemented internal processes and governance frameworks."",
+  ""rationale"": ""The passage discusses the implementation of internal processes and governance frameworks specifically to manage AI-related risks and ensure regulatory compliance, which aligns directly with AI risk, governance, and regulation.""
+}
+```",
+G059,jpm-2025Q4-10-K-ff6d9d,"C12: AI risk, governance & regulation",talk,3,"regulatory and compliance challenges arising from rapidly evolving applicable law, including differences, inconsistencies and conflicts in international standards, which could increase costs, lead to fines and sanctions, and restrict JPMorganChase’s use of AI technologies","The passage discusses the regulatory compliance challenges, risks of fines, and governance hurdles associated with using AI technologies, fitting best under AI risk, governance & regulation.",True,False,False,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C12: AI risk, governance & regulation"",
+  ""framing"": ""talk"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""regulatory and compliance challenges arising from rapidly evolving applicable law, including differences, inconsistencies and conflicts in international standards, which could increase costs, lead to fines and sanctions, and restrict JPMorganChase’s use of AI technologies"",
+  ""rationale"": ""The passage discusses the regulatory compliance challenges, risks of fines, and governance hurdles associated with using AI technologies, fitting best under AI risk, governance & regulation.""
+}
+```",
+G060,jpm-2023Q4-10-K-ee3167,C03,use,3,"The models and estimations that JPMorgan Chase uses, including those that use machine learning, artificial intelligence or quantum computing, may not be effective in all cases to identify, observe and mitigate risk","The passage discusses the firm's use of AI and machine learning models specifically for identifying, observing, and mitigating risk, and highlights the limitations and assumptions inherent in these risk management tools.",True,True,True,gemini-3.5-flash-lite,off,classified,"```json
+{
+  ""category"": ""C03"",
+  ""framing"": ""use"",
+  ""specificity"": 3,
+  ""evidence_quote"": ""The models and estimations that JPMorgan Chase uses, including those that use machine learning, artificial intelligence or quantum computing, may not be effective in all cases to identify, observe and mitigate risk"",
+  ""rationale"": ""The passage discusses the firm's use of AI and machine learning models specifically for identifying, observing, and mitigating risk, and highlights the limitations and assumptions inherent in these risk management tools.""
+}
+```",
