@@ -352,6 +352,7 @@ Text about risks created by AI (failures, bias, misuse, AI-enabled attacks, work
 **Exclude:**
 
 - The firm USING AI to manage risk (-> C03) or fight fraud (-> C01)
+- AI named only as an industry or competitive trend in a list, with no stated risk to the firm (-> C00)
 
 **Allowed framing:** talk
 
@@ -373,6 +374,7 @@ AI is mentioned, but the passage is not about the firm's own AI use, plans, stra
 - Third-party shareholder proposals
 - Glossary entries
 - Metaphors
+- AI named only as an industry or competitive trend in a list, with no own AI activity and no stated effect on the firm (an explicit competitive risk to the firm is C12)
 
 **Exclude:**
 
