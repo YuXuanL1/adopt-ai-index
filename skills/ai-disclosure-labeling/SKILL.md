@@ -25,7 +25,7 @@ Judge only from the passage text. Do not use outside knowledge about the firm.
 
 1. **Whose AI?** If the passage is not about this firm's own AI (its use, plans, spending, risks or oversight) - macro commentary, public policy, AI used by criminals, competitors or clients, a keyword false positive - code **C00**.
 2. **Which business use?** If it names a specific business use of AI as its main subject, code that use (**C01-C10**), even if strategy words appear around it. If several uses are named, pick the one described most.
-3. **Risk or oversight?** If it is about risks created by AI, AI regulation or oversight of AI - including risk factors saying the firm's own models may fail - code **C12**.
+3. **Risk or oversight?** If it is about risks created by AI, AI regulation or oversight of AI - including risk factors saying the firm's own models may fail, when the AI use appears only inside the risk clause - code **C12**.
 4. **Otherwise** - ambition, budgets, data readiness, talent, use-case counts, rankings - code **C11**.
 5. **Framing.** Set `talk`, `plan` or `use` with the rules below. It must be one the category allows (C12, C00 are always `talk`).
 6. **Specificity.** Score 1-5 for the claim about the chosen category, counting only what the passage states.
@@ -480,7 +480,7 @@ The pipeline adds the rest of the label record: `passage_id`, `quote_verified` (
 
 - One category per passage. Never invent a category or a framing.
 - The category/framing pair must be allowed; C12, C00 are always `talk`.
-- Risk-factor and forward-looking-statement text is `talk`, even when it implies the firm uses AI.
+- Risk-factor and forward-looking-statement text is `talk`, even when it implies the firm uses AI - unless a separate sentence states the firm's own AI use for a named function: code that function, `use`.
 - A passage that mixes `use` and `plan` for the coded category is `use`.
 - The evidence quote is copied, never paraphrased, shortened or merged from two places.
 - If unsure between two categories, follow the procedure order above and say why in the rationale.
