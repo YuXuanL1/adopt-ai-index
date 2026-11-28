@@ -1,0 +1,516 @@
+{
+ "config_hash": "5f60a332da46",
+ "frozen_on": "2026-11-28",
+ "params": {
+  "all": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 16,
+     "mean": 0.05538643742817931,
+     "sd": 0.143024861625419,
+     "min": 0.0,
+     "max": 0.516716458320771,
+     "full_sd": 0.5316889729767438,
+     "full_min": 0.0,
+     "full_max": 1.8817266540582833,
+     "note": "sd_floored"
+    },
+    "deployed_share": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.42290206176626033,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "too_few_baseline_obs"
+    },
+    "specificity": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.2088747681741914,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "sd_floored"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "use_breadth": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.38480764425479264,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "use_share": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.10672585941690389,
+     "full_min": 0.0,
+     "full_max": 0.5,
+     "note": "sd_floored"
+    }
+   }
+  },
+  "asset_mgmt": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 8,
+     "mean": 0.010382310515049042,
+     "sd": 0.0293656086783023,
+     "min": 0.0,
+     "max": 0.08305848412039234,
+     "full_sd": 0.637014167291145,
+     "full_min": 0.0,
+     "full_max": 1.8817266540582833,
+     "note": "sd_floored"
+    },
+    "deployed_share": {
+     "n": 8,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.4442616583193193,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 8,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.216930997481607,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "sd_floored"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 8,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.41039134083406165,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "use_share": {
+     "n": 8,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.08742406457486279,
+     "full_min": 0.0,
+     "full_max": 0.3333333333333333,
+     "note": "sd_floored"
+    }
+   }
+  },
+  "retirement": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 12,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.5535987613673563,
+     "full_min": 0.0,
+     "full_max": 1.8817266540582833,
+     "note": "sd_floored"
+    },
+    "deployed_share": {
+     "n": 12,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.4301830671520762,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 12,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.290549201456229,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "sd_floored"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 12,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.3790490217894517,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "use_share": {
+     "n": 12,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.11682500377805657,
+     "full_min": 0.0,
+     "full_max": 0.5,
+     "note": "sd_floored"
+    }
+   }
+  },
+  "bank": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 16,
+     "mean": 0.05538643742817931,
+     "sd": 0.143024861625419,
+     "min": 0.0,
+     "max": 0.516716458320771,
+     "full_sd": 0.5316889729767438,
+     "full_min": 0.0,
+     "full_max": 1.8817266540582833,
+     "note": "borrowed_all"
+    },
+    "deployed_share": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.42290206176626033,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.2088747681741914,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "borrowed_all"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.38480764425479264,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "use_share": {
+     "n": 16,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.10672585941690389,
+     "full_min": 0.0,
+     "full_max": 0.5,
+     "note": "borrowed_all"
+    }
+   }
+  },
+  "insurance": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.33638399911134753,
+     "full_min": 0.0,
+     "full_max": 0.9140558460666223,
+     "note": "sd_floored"
+    },
+    "deployed_share": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.4140393356054126,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.2421180068162374,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "sd_floored"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.25819888974716115,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "use_share": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.09406499074887598,
+     "full_min": 0.0,
+     "full_max": 0.3333333333333333,
+     "note": "sd_floored"
+    }
+   }
+  },
+  "broker_wealth": {
+   "baseline_quarters": [
+    "2021Q1",
+    "2022Q4"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 6,
+     "mean": 0.14769716647514483,
+     "sd": 0.21214969571111986,
+     "min": 0.0,
+     "max": 0.516716458320771,
+     "full_sd": 0.43751246872433097,
+     "full_min": 0.0,
+     "full_max": 1.4030796265141254,
+     "note": "sd_floored"
+    },
+    "deployed_share": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.4577377082170635,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": 0.0,
+     "full_min": 1.0,
+     "full_max": 1.0,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 1.2218253323847654,
+     "full_min": 0.0,
+     "full_max": 3.0,
+     "note": "sd_floored"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.4577377082170635,
+     "full_min": 0.0,
+     "full_max": 1.0,
+     "note": "sd_floored"
+    },
+    "use_share": {
+     "n": 6,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.1444291811227508,
+     "full_min": 0.0,
+     "full_max": 0.5,
+     "note": "sd_floored"
+    }
+   }
+  }
+ }
+}

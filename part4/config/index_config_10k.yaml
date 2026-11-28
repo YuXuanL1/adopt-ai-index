@@ -1,0 +1,173 @@
+# Part 4 settings for the TP3 scope: 10-K only, FY2021-FY2025, 8 firms, agent labels (talk/plan/use).
+# Differences from index_config.yaml:
+#   - one score per FISCAL YEAR (frequency: annual, date_basis: period): each year = that year's 10-K
+#   - baseline FY2021-FY2022 (pre-ChatGPT 10-Ks), frozen on the first official run
+#   - use measures come from the agent's FRAMING field (talk | plan | use), taxonomy v0.2
+#   - zero_when_no_evidence: a 10-K with no AI passages scores 0 on the use measures (not missing)
+#   - density = AI sentences (Person A's extractor: one passage per AI sentence) per 100k characters,
+#     log(1 + x) before z-scoring: counts are skewed and most FY2021-22 10-Ks have 0-2 AI sentences
+#   - scale: 100 = the FY2021-22 average, but distance is measured in FULL-SAMPLE standard deviations
+#     (frozen with the baseline). The pre-ChatGPT baseline is almost all zeros, so its own SD is tiny:
+#     with it, 9 of 40 firm-years sat at the +4 cap (z up to ~10) and rankings disappeared.
+time:
+  date_basis: period
+  window_quarters: 4
+  frequency: annual
+  last_quarter: 2025Q4
+baseline:
+  mode: fixed
+  start: 2021Q1
+  end: 2022Q4
+  first_n: 2
+  params_file: baseline_params.json
+normalization:
+  method: baseline_z
+  clip: 4.0
+  min_obs: 5
+  sd_floor_ratio: 1.0   # scale = max(baseline SD, full-sample SD frozen with the baseline); see header
+scale:
+  center: 100
+  spread: 10
+min_coverage: 0.5
+categories:
+  use:
+  - C01
+  - C02
+  - C03
+  - C04
+  - C05
+  - C06
+  - C07
+  - C08
+  - C09
+  - C10
+  - C13
+  talk:
+  - C11
+  - C12
+  context:
+  - C00
+metrics:
+  specificity_scope: use
+  deployed_values:
+  - deployed
+  - realized
+  - current
+  density_count: n_ai_sentences
+  density_per_chars: 100000
+  zero_when_no_evidence: true
+components:
+  density:
+    metrics:
+    - density_*
+    direction: 1
+    transform: log1p
+    what: log(1 + AI sentences per 100k characters of the 10-K), C00 false positives removed
+  use_breadth:
+    metrics:
+    - use_breadth
+    direction: 1
+    what: Distinct application categories (C01-C10, C13) with at least one passage framed 'use'
+  use_share:
+    metrics:
+    - use_share
+    direction: 1
+    what: Share of the firm's own AI passages (excl. C00) framed 'use'
+  specificity:
+    metrics:
+    - specificity
+    direction: 1
+    what: Mean 1-5 specificity of 'use' passages (0 if none)
+  deployed_share:
+    metrics:
+    - deployed_share
+    direction: 1
+    what: 'use / (use + plan): how much concrete AI talk is already in operation'
+  persistence:
+    metrics:
+    - persistence
+    direction: 1
+    what: Share of last year's use categories still in use this year
+  tone:
+    metrics:
+    - tone
+    direction: 1
+    what: Mean tone (-1 risk-framed .. +1 opportunity-framed). Reported; weight 0 by default
+weight_schemes:
+  equal:
+    density: 1
+    use_breadth: 1
+    use_share: 1
+    specificity: 1
+    deployed_share: 1
+    persistence: 1
+    tone: 0
+  equal_incl_tone:
+    density: 1
+    use_breadth: 1
+    use_share: 1
+    specificity: 1
+    deployed_share: 1
+    persistence: 1
+    tone: 1
+  substance_heavy:
+    density: 0.5
+    use_breadth: 1
+    use_share: 1.5
+    specificity: 2
+    deployed_share: 1.5
+    persistence: 1.5
+    tone: 0
+  mentions_only:
+    density: 1
+    use_breadth: 0
+    use_share: 0
+    specificity: 0
+    deployed_share: 0
+    persistence: 0
+    tone: 0
+  pca: auto
+default_scheme: equal
+sectors:
+- asset_mgmt
+- retirement
+- bank
+- insurance
+- broker_wealth
+- fintech
+- public_plan
+
+# ---------------------------------------------------------------------------------------------
+# PRIMARY INDEX: the five components follow Part 3's FINAL rules, i.e. the same arithmetic as
+# src/part3_calculate_metrics.py (c-metric, Nov 28); Part 4 adds the weighting. Fixed 0-100
+# scale per component; no baseline. tests/test_client_index.py checks the components against
+# C's metric_rows() whenever C's code is in the repo, so the two cannot drift apart.
+# The z-score index above is kept as the PEER-RELATIVE ALTERNATIVE.
+# ---------------------------------------------------------------------------------------------
+client_index:
+  metric_version: "Part 3 final rules (src/part3_calculate_metrics.py, 2026-11-28) + Part 4 weights"
+  taxonomy_version: "v1.0"
+  weights:                     # client-informed weights (sum = 1.00)
+    deployment_score: 0.30
+    specificity_score_normalized: 0.25
+    breadth_score: 0.20
+    investment_score: 0.15
+    mention_density_score: 0.10
+  density_divisor_per_1000_sentences: 10    # 100 x min(1, (1000 x qualified sentences / total sentences) / 10)
+  breadth_denominator: 10                   # distinct business-use categories (C01-C10) / 10
+  # Deployment = share of qualifying use cases labelled "use" (C: plan = 0; no 0.5 pilot step).
+  stage_values: {planned: 0.0, deployed: 1.0}
+  framing_to_stage: {plan: planned, use: deployed}
+  investment_values: {none: 0, announced: 50, documented: 100}
+  # Qualifying evidence = framing plan/use in a business-use category C01-C10, quote verified.
+  # C11 (strategy/capability), C12 (risk) and C00 (not the firm's AI) never count.
+  eligible_framings: [plan, use]
+  eligible_categories: [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10]
+  # Investment comes only from separately verified annotations (C's format:
+  # firm_id, period, investment_stage, evidence_id). Not there -> missing, never 0.
+  investment_annotations: outputs/part3/investment_annotations.csv
+  # reweight = spread investment's 15% over the other four while it is missing (flagged on every
+  # row); strict = no index until investment is verified.
+  missing_investment: reweight
+  # One use case = one passage unless the labels carry a use_case_id (C's rule).
+  use_case_key: passage

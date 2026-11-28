@@ -1,0 +1,522 @@
+{
+ "config_hash": "d78b727e903e",
+ "frozen_on": "2026-11-11",
+ "params": {
+  "all": {
+   "baseline_quarters": [
+    "2024Q4",
+    "2025Q3"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 4,
+     "mean": 1.2182477469348403,
+     "sd": 0.5413518037752559,
+     "min": 0.4062200412719562,
+     "max": 1.4889236488224682,
+     "full_sd": 0.8322894995939196,
+     "full_min": 0.4062200412719562,
+     "full_max": 2.7166623086875465,
+     "note": "too_few_baseline_obs"
+    },
+    "density_10-Q": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.0411228959951696,
+     "full_min": 0.0,
+     "full_max": 0.11054188183183374,
+     "note": "too_few_baseline_obs"
+    },
+    "density_8-K": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.7833583311309786,
+     "full_min": 0.0,
+     "full_max": 2.1009506801827826,
+     "note": "too_few_baseline_obs"
+    },
+    "density_ARS": {
+     "n": 4,
+     "mean": 3.604957213102761,
+     "sd": 0.07207729913330939,
+     "min": 3.542536441017145,
+     "max": 3.667377985188377,
+     "full_sd": 2.5762244722380845,
+     "full_min": 3.542536441017145,
+     "full_max": 9.189800272366666,
+     "note": "too_few_baseline_obs"
+    },
+    "density_DEF14A": {
+     "n": 4,
+     "mean": 4.6541543927998745,
+     "sd": 2.799258290384026,
+     "min": 2.229925601573111,
+     "max": 7.078383184026638,
+     "full_sd": 2.2678946404944305,
+     "full_min": 2.229925601573111,
+     "full_max": 7.224811112871001,
+     "note": "too_few_baseline_obs"
+    },
+    "deployed_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "specificity": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "use_breadth": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    },
+    "use_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "too_few_baseline_obs"
+    }
+   }
+  },
+  "asset_mgmt": {
+   "baseline_quarters": [
+    "2024Q4",
+    "2025Q3"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 4,
+     "mean": 1.2182477469348403,
+     "sd": 0.5413518037752559,
+     "min": 0.4062200412719562,
+     "max": 1.4889236488224682,
+     "full_sd": 0.8322894995939196,
+     "full_min": 0.4062200412719562,
+     "full_max": 2.7166623086875465,
+     "note": "borrowed_all"
+    },
+    "density_10-Q": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.0411228959951696,
+     "full_min": 0.0,
+     "full_max": 0.11054188183183374,
+     "note": "borrowed_all"
+    },
+    "density_8-K": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.7833583311309786,
+     "full_min": 0.0,
+     "full_max": 2.1009506801827826,
+     "note": "borrowed_all"
+    },
+    "density_ARS": {
+     "n": 4,
+     "mean": 3.604957213102761,
+     "sd": 0.07207729913330939,
+     "min": 3.542536441017145,
+     "max": 3.667377985188377,
+     "full_sd": 2.5762244722380845,
+     "full_min": 3.542536441017145,
+     "full_max": 9.189800272366666,
+     "note": "borrowed_all"
+    },
+    "density_DEF14A": {
+     "n": 4,
+     "mean": 4.6541543927998745,
+     "sd": 2.799258290384026,
+     "min": 2.229925601573111,
+     "max": 7.078383184026638,
+     "full_sd": 2.2678946404944305,
+     "full_min": 2.229925601573111,
+     "full_max": 7.224811112871001,
+     "note": "borrowed_all"
+    },
+    "deployed_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    }
+   }
+  },
+  "bank": {
+   "baseline_quarters": [
+    "2024Q4",
+    "2025Q3"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 4,
+     "mean": 1.2182477469348403,
+     "sd": 0.5413518037752559,
+     "min": 0.4062200412719562,
+     "max": 1.4889236488224682,
+     "full_sd": 0.8322894995939196,
+     "full_min": 0.4062200412719562,
+     "full_max": 2.7166623086875465,
+     "note": "borrowed_all"
+    },
+    "density_10-Q": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.0411228959951696,
+     "full_min": 0.0,
+     "full_max": 0.11054188183183374,
+     "note": "borrowed_all"
+    },
+    "density_8-K": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.7833583311309786,
+     "full_min": 0.0,
+     "full_max": 2.1009506801827826,
+     "note": "borrowed_all"
+    },
+    "density_ARS": {
+     "n": 4,
+     "mean": 3.604957213102761,
+     "sd": 0.07207729913330939,
+     "min": 3.542536441017145,
+     "max": 3.667377985188377,
+     "full_sd": 2.5762244722380845,
+     "full_min": 3.542536441017145,
+     "full_max": 9.189800272366666,
+     "note": "borrowed_all"
+    },
+    "density_DEF14A": {
+     "n": 4,
+     "mean": 4.6541543927998745,
+     "sd": 2.799258290384026,
+     "min": 2.229925601573111,
+     "max": 7.078383184026638,
+     "full_sd": 2.2678946404944305,
+     "full_min": 2.229925601573111,
+     "full_max": 7.224811112871001,
+     "note": "borrowed_all"
+    },
+    "deployed_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    }
+   }
+  },
+  "broker_wealth": {
+   "baseline_quarters": [
+    "2024Q4",
+    "2025Q3"
+   ],
+   "metrics": {
+    "density_10-K": {
+     "n": 4,
+     "mean": 1.2182477469348403,
+     "sd": 0.5413518037752559,
+     "min": 0.4062200412719562,
+     "max": 1.4889236488224682,
+     "full_sd": 0.8322894995939196,
+     "full_min": 0.4062200412719562,
+     "full_max": 2.7166623086875465,
+     "note": "borrowed_all"
+    },
+    "density_10-Q": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.0411228959951696,
+     "full_min": 0.0,
+     "full_max": 0.11054188183183374,
+     "note": "borrowed_all"
+    },
+    "density_8-K": {
+     "n": 4,
+     "mean": 0.0,
+     "sd": 0.0,
+     "min": 0.0,
+     "max": 0.0,
+     "full_sd": 0.7833583311309786,
+     "full_min": 0.0,
+     "full_max": 2.1009506801827826,
+     "note": "borrowed_all"
+    },
+    "density_ARS": {
+     "n": 4,
+     "mean": 3.604957213102761,
+     "sd": 0.07207729913330939,
+     "min": 3.542536441017145,
+     "max": 3.667377985188377,
+     "full_sd": 2.5762244722380845,
+     "full_min": 3.542536441017145,
+     "full_max": 9.189800272366666,
+     "note": "borrowed_all"
+    },
+    "density_DEF14A": {
+     "n": 4,
+     "mean": 4.6541543927998745,
+     "sd": 2.799258290384026,
+     "min": 2.229925601573111,
+     "max": 7.078383184026638,
+     "full_sd": 2.2678946404944305,
+     "full_min": 2.229925601573111,
+     "full_max": 7.224811112871001,
+     "note": "borrowed_all"
+    },
+    "deployed_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "persistence": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "specificity": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "tone": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_breadth": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    },
+    "use_share": {
+     "n": 0,
+     "mean": null,
+     "sd": null,
+     "min": null,
+     "max": null,
+     "full_sd": null,
+     "full_min": null,
+     "full_max": null,
+     "note": "borrowed_all"
+    }
+   }
+  }
+ }
+}

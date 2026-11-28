@@ -1,0 +1,12 @@
+variant,kind,n_firm_quarters,xs_spearman_mean,xs_spearman_min,ts_pearson_mean,mean_abs_rank_shift,max_abs_rank_shift,top1_overlap_2026Q3
+equal_incl_tone,weight scheme,8,,,1.0,0.0,0.0,1/1
+substance_heavy,weight scheme,8,,,1.0,0.0,0.0,1/1
+mentions_only,weight scheme,8,,,1.0,0.0,0.0,1/1
+drop density,leave one out,0,,,,,,
+drop use_breadth,leave one out,8,,,1.0,0.0,0.0,1/1
+drop use_share,leave one out,8,,,1.0,0.0,0.0,1/1
+drop specificity,leave one out,8,,,1.0,0.0,0.0,1/1
+drop deployed_share,leave one out,8,,,1.0,0.0,0.0,1/1
+drop persistence,leave one out,8,,,1.0,0.0,0.0,1/1
+baseline_minmax,normalization,8,,,0.995,0.0,0.0,1/1
+pooled_z,normalization,8,,,0.928,0.0,0.0,1/1

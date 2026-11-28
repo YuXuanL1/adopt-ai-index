@@ -1,0 +1,15 @@
+{
+ "run_on": "2026-11-09T22:50:06",
+ "last_quarter": "2026Q3",
+ "steps": [],
+ "unlabelled_share": 1.0,
+ "baseline": "fitted and frozen",
+ "history_check": {
+  "previous_vintage": null
+ },
+ "firms": 1,
+ "firm_quarters": 8,
+ "length_source": "estimated_from_passages",
+ "scored_share": 1.0,
+ "vintage": "example_outputs/jpm_real/vintages/2026Q3_2026-11-09"
+}

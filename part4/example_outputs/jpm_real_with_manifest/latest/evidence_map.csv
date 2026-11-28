@@ -1,0 +1,433 @@
+firm_id,quarter,passage_id,form,filing_date,category,dup_of,counted_as_unique
+jpm,2024Q4,jpm-2023Q4-10-K-1ed50b,10-K,2024-02-16,,,True
+jpm,2024Q4,jpm-2023Q4-10-K-ee3167,10-K,2024-02-16,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-aab5bf,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-df2e8a,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-2216ca,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-475056,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-d5b7f5,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-33c60a,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-df0bdc,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-5f72dc,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-9dbe79,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-a71ca4,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-88c2aa,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-979411,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-6a7094,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-27a5ef,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-bc8c3e,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-fa52b7,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-04814a,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-ARS-d6cdd3,ARS,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-6e3693,DEF 14A,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-bd4372,DEF 14A,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-91d7f9,DEF 14A,2024-04-08,,jpm-2024-annual-DEF14A-bd4372,False
+jpm,2024Q4,jpm-2024-annual-DEF14A-64ac6c,DEF 14A,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-037eeb,DEF 14A,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-5f9ad4,DEF 14A,2024-04-08,,,True
+jpm,2024Q4,jpm-2024-annual-DEF14A-0ea9e7,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-aab5bf,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-df2e8a,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-2216ca,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-475056,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-d5b7f5,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-33c60a,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-df0bdc,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-5f72dc,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-9dbe79,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-a71ca4,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-88c2aa,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-979411,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-6a7094,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-27a5ef,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-bc8c3e,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-fa52b7,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-04814a,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-ARS-d6cdd3,ARS,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-6e3693,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-bd4372,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-91d7f9,DEF 14A,2024-04-08,,jpm-2024-annual-DEF14A-bd4372,False
+jpm,2025Q1,jpm-2024-annual-DEF14A-64ac6c,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-037eeb,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-5f9ad4,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024-annual-DEF14A-0ea9e7,DEF 14A,2024-04-08,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-e9a018,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-6de97a,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-65947e,10-K,2025-02-14,,jpm-2023Q4-10-K-1ed50b,True
+jpm,2025Q1,jpm-2024Q4-10-K-176cb7,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-6805a2,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-61a712,10-K,2025-02-14,,jpm-2023Q4-10-K-ee3167,True
+jpm,2025Q1,jpm-2024Q4-10-K-5e7ebb,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-b766aa,10-K,2025-02-14,,,True
+jpm,2025Q1,jpm-2024Q4-10-K-4c8cb2,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-e9a018,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-6de97a,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-65947e,10-K,2025-02-14,,jpm-2023Q4-10-K-1ed50b,True
+jpm,2025Q2,jpm-2024Q4-10-K-176cb7,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-6805a2,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-61a712,10-K,2025-02-14,,jpm-2023Q4-10-K-ee3167,True
+jpm,2025Q2,jpm-2024Q4-10-K-5e7ebb,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-b766aa,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2024Q4-10-K-4c8cb2,10-K,2025-02-14,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-086963,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-c2a9dc,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-c402ba,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-117abe,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-dfbffe,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-f707ca,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-f38ad6,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-661e38,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-bb6e14,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-aaca57,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-ddb018,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-c34dea,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-18c6e2,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-c2c438,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-9f9a95,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-a5c7d4,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-ed64a6,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-4ea7a7,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-bae430,ARS,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-ARS-a0e9b6,ARS,2025-04-07,,jpm-2024Q4-10-K-4c8cb2,False
+jpm,2025Q2,jpm-2025-annual-DEF14A-cc5a91,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-c701c3,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-bd4926,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-608981,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-850c5c,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-d41596,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-5992a6,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-450c4d,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-00215f,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-0774f6,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-76d2db,DEF 14A,2025-04-07,,jpm-2025-annual-DEF14A-5992a6,False
+jpm,2025Q2,jpm-2025-annual-DEF14A-72548a,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-c6ecb5,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-c3ee31,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-52afd5,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-9495a2,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-ba70ce,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-79a684,DEF 14A,2025-04-07,,,True
+jpm,2025Q2,jpm-2025-annual-DEF14A-2c2314,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-e9a018,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-6de97a,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-65947e,10-K,2025-02-14,,jpm-2023Q4-10-K-1ed50b,True
+jpm,2025Q3,jpm-2024Q4-10-K-176cb7,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-6805a2,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-61a712,10-K,2025-02-14,,jpm-2023Q4-10-K-ee3167,True
+jpm,2025Q3,jpm-2024Q4-10-K-5e7ebb,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-b766aa,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2024Q4-10-K-4c8cb2,10-K,2025-02-14,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-086963,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-c2a9dc,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-c402ba,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-117abe,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-dfbffe,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-f707ca,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-f38ad6,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-661e38,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-bb6e14,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-aaca57,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-ddb018,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-c34dea,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-18c6e2,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-c2c438,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-9f9a95,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-a5c7d4,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-ed64a6,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-4ea7a7,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-bae430,ARS,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-ARS-a0e9b6,ARS,2025-04-07,,jpm-2024Q4-10-K-4c8cb2,False
+jpm,2025Q3,jpm-2025-annual-DEF14A-cc5a91,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-c701c3,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-bd4926,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-608981,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-850c5c,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-d41596,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-5992a6,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-450c4d,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-00215f,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-0774f6,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-76d2db,DEF 14A,2025-04-07,,jpm-2025-annual-DEF14A-5992a6,False
+jpm,2025Q3,jpm-2025-annual-DEF14A-72548a,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-c6ecb5,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-c3ee31,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-52afd5,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-9495a2,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-ba70ce,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-79a684,DEF 14A,2025-04-07,,,True
+jpm,2025Q3,jpm-2025-annual-DEF14A-2c2314,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-e9a018,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-6de97a,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-65947e,10-K,2025-02-14,,jpm-2023Q4-10-K-1ed50b,True
+jpm,2025Q4,jpm-2024Q4-10-K-176cb7,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-6805a2,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-61a712,10-K,2025-02-14,,jpm-2023Q4-10-K-ee3167,True
+jpm,2025Q4,jpm-2024Q4-10-K-5e7ebb,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-b766aa,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2024Q4-10-K-4c8cb2,10-K,2025-02-14,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-086963,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-c2a9dc,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-c402ba,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-117abe,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-dfbffe,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-f707ca,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-f38ad6,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-661e38,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-bb6e14,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-aaca57,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-ddb018,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-c34dea,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-18c6e2,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-c2c438,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-9f9a95,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-a5c7d4,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-ed64a6,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-4ea7a7,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-bae430,ARS,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-ARS-a0e9b6,ARS,2025-04-07,,jpm-2024Q4-10-K-4c8cb2,False
+jpm,2025Q4,jpm-2025-annual-DEF14A-cc5a91,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-c701c3,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-bd4926,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-608981,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-850c5c,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-d41596,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-5992a6,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-450c4d,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-00215f,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-0774f6,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-76d2db,DEF 14A,2025-04-07,,jpm-2025-annual-DEF14A-5992a6,False
+jpm,2025Q4,jpm-2025-annual-DEF14A-72548a,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-c6ecb5,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-c3ee31,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-52afd5,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-9495a2,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-ba70ce,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-79a684,DEF 14A,2025-04-07,,,True
+jpm,2025Q4,jpm-2025-annual-DEF14A-2c2314,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-086963,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-c2a9dc,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-c402ba,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-117abe,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-dfbffe,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-f707ca,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-f38ad6,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-661e38,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-bb6e14,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-aaca57,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-ddb018,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-c34dea,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-18c6e2,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-c2c438,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-9f9a95,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-a5c7d4,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-ed64a6,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-4ea7a7,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-bae430,ARS,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-ARS-a0e9b6,ARS,2025-04-07,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-cc5a91,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-c701c3,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-bd4926,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-608981,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-850c5c,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-d41596,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-5992a6,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-450c4d,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-00215f,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-0774f6,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-76d2db,DEF 14A,2025-04-07,,jpm-2025-annual-DEF14A-5992a6,False
+jpm,2026Q1,jpm-2025-annual-DEF14A-72548a,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-c6ecb5,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-c3ee31,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-52afd5,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-9495a2,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-ba70ce,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-79a684,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025-annual-DEF14A-2c2314,DEF 14A,2025-04-07,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-dcac89,10-K,2026-02-13,,jpm-2024Q4-10-K-e9a018,True
+jpm,2026Q1,jpm-2025Q4-10-K-0d3233,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-3e7cd5,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-4710fa,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-485837,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-e596b6,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-ff6d9d,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-6cd8e6,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-805f42,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-658de5,10-K,2026-02-13,,,True
+jpm,2026Q1,jpm-2025Q4-10-K-a89fb6,10-K,2026-02-13,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q1,jpm-2025Q4-10-K-335780,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-dcac89,10-K,2026-02-13,,jpm-2024Q4-10-K-e9a018,True
+jpm,2026Q2,jpm-2025Q4-10-K-0d3233,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-3e7cd5,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-4710fa,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-485837,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-e596b6,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-ff6d9d,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-6cd8e6,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-805f42,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-658de5,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2025Q4-10-K-a89fb6,10-K,2026-02-13,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q2,jpm-2025Q4-10-K-335780,10-K,2026-02-13,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-b2cb4e,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-d2427b,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-7402c6,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-a5bd6b,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-3e602f,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-a585a9,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-275b33,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-ab78a8,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-865eee,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-81c44d,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-4dafc9,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-833cf7,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-7d1d80,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-6b8918,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-b29aa6,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-a3ab9d,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-4285dc,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-2316f7,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-01e020,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-88b8f6,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-d961f9,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-7a64eb,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-ccdbd4,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-bb651a,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-fda116,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-cabfd5,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-62bbb3,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-c64c0e,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-cbc06e,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-db457d,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-b0094a,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-672c24,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-461216,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-1035b1,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-0c05be,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-d8093c,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-95d42a,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-be5fb2,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-41d604,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-e4253b,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-1eecf2,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-9be90e,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-5d6ff0,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-7616c7,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-3645f6,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-9ae227,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-0e0fa3,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-405104,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-4b8596,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-fc23cf,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-c0ffa9,ARS,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-ARS-d02ed7,ARS,2026-04-06,,jpm-2025Q4-10-K-658de5,False
+jpm,2026Q2,jpm-2026-annual-ARS-0e0d7b,ARS,2026-04-06,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q2,jpm-2026-annual-ARS-f3ef8e,ARS,2026-04-06,,jpm-2025Q4-10-K-335780,False
+jpm,2026Q2,jpm-2026-annual-DEF14A-de91a7,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-92ed69,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-d8a824,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-6b48af,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-bd4926,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-d1cd96,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-608981,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-49df1b,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-2218ad,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-f3d376,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-da3651,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-c9f4c3,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-7c8926,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-099930,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-396e00,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-541ae8,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-52afd5,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-08d3a2,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-aee2f7,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-96b46d,DEF 14A,2026-04-06,,jpm-2026-annual-DEF14A-aee2f7,False
+jpm,2026Q2,jpm-2026-annual-DEF14A-e45ee0,DEF 14A,2026-04-06,,,True
+jpm,2026Q2,jpm-2026-annual-DEF14A-0418c0,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-2c2314,True
+jpm,2026Q2,jpm-2026Q1-10-Q-5cc15b,10-Q,2026-05-01,,jpm-2025Q4-10-K-335780,False
+jpm,2026Q2,jpm-2026Q1-8-K-a5c082,8-K,2026-04-14,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-dcac89,10-K,2026-02-13,,jpm-2024Q4-10-K-e9a018,True
+jpm,2026Q3,jpm-2025Q4-10-K-0d3233,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-3e7cd5,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-4710fa,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-485837,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-e596b6,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-ff6d9d,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-6cd8e6,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-805f42,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-658de5,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2025Q4-10-K-a89fb6,10-K,2026-02-13,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q3,jpm-2025Q4-10-K-335780,10-K,2026-02-13,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-b2cb4e,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-d2427b,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-7402c6,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-a5bd6b,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-3e602f,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-a585a9,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-275b33,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-ab78a8,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-865eee,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-81c44d,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-4dafc9,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-833cf7,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-7d1d80,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-6b8918,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-b29aa6,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-a3ab9d,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-4285dc,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-2316f7,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-01e020,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-88b8f6,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-d961f9,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-7a64eb,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-ccdbd4,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-bb651a,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-fda116,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-cabfd5,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-62bbb3,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-c64c0e,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-cbc06e,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-db457d,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-b0094a,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-672c24,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-461216,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-1035b1,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-0c05be,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-d8093c,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-95d42a,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-be5fb2,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-41d604,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-e4253b,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-1eecf2,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-9be90e,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-5d6ff0,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-7616c7,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-3645f6,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-9ae227,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-0e0fa3,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-405104,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-4b8596,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-fc23cf,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-c0ffa9,ARS,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-ARS-d02ed7,ARS,2026-04-06,,jpm-2025Q4-10-K-658de5,False
+jpm,2026Q3,jpm-2026-annual-ARS-0e0d7b,ARS,2026-04-06,,jpm-2024Q4-10-K-4c8cb2,True
+jpm,2026Q3,jpm-2026-annual-ARS-f3ef8e,ARS,2026-04-06,,jpm-2025Q4-10-K-335780,False
+jpm,2026Q3,jpm-2026-annual-DEF14A-de91a7,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-92ed69,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-d8a824,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-6b48af,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-bd4926,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-d1cd96,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-608981,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-49df1b,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-2218ad,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-f3d376,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-da3651,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-c9f4c3,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-7c8926,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-099930,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-396e00,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-541ae8,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-52afd5,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-08d3a2,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-aee2f7,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-96b46d,DEF 14A,2026-04-06,,jpm-2026-annual-DEF14A-aee2f7,False
+jpm,2026Q3,jpm-2026-annual-DEF14A-e45ee0,DEF 14A,2026-04-06,,,True
+jpm,2026Q3,jpm-2026-annual-DEF14A-0418c0,DEF 14A,2026-04-06,,jpm-2025-annual-DEF14A-2c2314,True
+jpm,2026Q3,jpm-2026Q1-10-Q-5cc15b,10-Q,2026-05-01,,jpm-2025Q4-10-K-335780,False
+jpm,2026Q3,jpm-2026Q1-8-K-a5c082,8-K,2026-04-14,,,True
+jpm,2026Q3,jpm-2026Q2-10-Q-8732ba,10-Q,2026-08-06,,jpm-2025Q4-10-K-335780,False
+jpm,2026Q3,jpm-2026Q2-8-K-5394ec,8-K,2026-07-14,,,True
