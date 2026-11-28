@@ -228,3 +228,155 @@ out of v0.1; re-test them with the other banks and sectors.
   ids. Freeze the settings before the team starts coding.
 - **The v0.1 draft was written with an AI assistant.** The team must review every definition, rule and
   paraphrase against the cited passages before submission.
+
+## Part 3 — AI Classification and Guardrails
+
+### Classification pipeline
+
+The classification pipeline uses Gemini 3.5 Flash Lite with the frozen v1.0 taxonomy in `skills/ai-disclosure-labeling/SKILL.md`.
+
+Each AI-related passage is classified into three dimensions:
+
+- **Category:** C00–C12, representing the subject of the disclosure.
+- **Framing:** `talk`, `plan`, or `use`, distinguishing general discussion, concrete plans, and implemented activities.
+- **Specificity:** An ordinal score from 1 to 5 measuring the level of detail in the disclosure.
+
+Each classification also includes a verbatim evidence quote and a short rationale to support traceability and human review.
+
+### Guardrail design
+
+| Guardrail | Implementation |
+|---|---|
+| Codebook grounding | Uses the frozen taxonomy, decision rules, specificity rubric, and worked examples. |
+| Structured output | Enforces a fixed JSON schema with predefined categories, framing values, and specificity scores. |
+| Label validation | Rejects invalid category–framing combinations, out-of-range scores, and other rule violations. |
+| Evidence verification | Checks whether the evidence quote appears in the original source text after whitespace and line-break hyphenation normalization. |
+| Retry and flagging | Provides error feedback and retries classification once. Persistent failures are flagged or rejected. |
+| False-positive identification | Identifies C00 passages that should be excluded from AI adoption scoring. |
+
+The classifier and verification modules passed 23 automated unit and mock integration tests. A live Gemini integration test also successfully classified a real SEC 10-K passage and verified its evidence against the original filing.
+
+### Gold-set evaluation
+
+The classifier was evaluated against 60 adjudicated reference passages drawn from the SEC 10-K filings of eight financial institutions.
+
+Both experimental configurations used the same model and the same passages:
+
+- **Guardrails OFF:** Minimal classification instructions, without enforced structured output, the full codebook, validation, or corrective retries.
+- **Guardrails ON:** The frozen codebook, structured output, label validation, evidence verification, and corrective retries.
+
+### Guardrails with vs. without
+
+| Metric | Without guardrails | With guardrails |
+|---|---:|---:|
+| Category accuracy (strict IDs) | 41.67% | **90.00%** |
+| Category accuracy (normalized IDs) | 63.33% | **90.00%** |
+| Category macro-F1 | 0.260 | **0.847** |
+| Category Cohen's kappa | 0.204 | **0.800** |
+| Framing accuracy | 81.67% | **98.33%** |
+| Framing macro-F1 | 0.658 | **0.971** |
+| Framing Cohen's kappa | 0.524 | **0.933** |
+| Specificity accuracy | 55.00% | **65.00%** |
+| Specificity MAE | 0.533 | **0.383** |
+| Specificity weighted kappa | 0.536 | **0.667** |
+| Invalid category outputs | 15 | **0** |
+| Invalid label outputs | 17 | **0** |
+| Non-verbatim evidence quotes | 8 | **0** |
+| Passage-level quote verification rate | 86.67% | **100%** |
+| False predictions of use | 10 | **0** |
+| Use precision | 41.18% | **100%** |
+| Use recall | **100%** | 85.71% |
+| C00 recall | 25.00% | **100%** |
+
+The most important result is the reduction in false predictions of AI use from 10 to zero. Without guardrails, the model predicted 17 passages as use, compared with seven in the gold set. With guardrails, the model correctly identified six of the seven use passages without producing false use predictions.
+
+This directly addresses the business risk of interpreting general AI mentions and risk disclosures as actual AI adoption. The improvement in C00 recall also supports the exclusion of irrelevant disclosures from downstream index calculations.
+
+The experiment measures the combined effect of the guardrails rather than the independent causal contribution of each component. The firm-level index impact is evaluated separately in Part 4.
+
+### Full-filing evidence verification
+
+Following the passage-level evaluation, all 60 accepted evidence quotes from the guardrails-on experiment were checked against 28 original SEC 10-K filing files.
+
+- Evidence verified: 60/60
+- Verification coverage: 100%
+- Full-filing verification rate: 100%
+- Missing filings: 0
+- Filing errors: 0
+
+Quote verification establishes textual provenance, but does not independently establish the correctness of a classification or the truth of a firm's disclosure.
+
+### Reproducibility and demonstration
+
+The evaluation can be reproduced using the following scripts:
+
+| File | Purpose |
+|---|---|
+| `src/part3_classify_passage.py` | Codebook-grounded classification |
+| `src/part3_verify_quote.py` | Deterministic evidence verification |
+| `src/part3_agent_classifier.py` | Classification and verification integration |
+| `src/part3_evaluate_gold.py` | Guardrails-on gold-set evaluation |
+| `src/part3_evaluate_guardrails_off.py` | Unconstrained baseline evaluation |
+| `src/part3_compare_guardrails.py` | Guardrails comparison |
+| `src/part3_verify_full_filings.py` | Full-filing evidence audit |
+| `notebooks/guardrails_demo.ipynb` | Interactive demonstration |
+
+Evaluation results are available in `eval/`, including overall metrics, per-category performance, per-framing performance, and the guardrails comparison table.
+
+The demonstration notebook uses cached results from actual Gemini predictions by default, executes evidence verification against original filings, and demonstrates corrective retry through a controlled simulation. An optional live API mode is also available.
+
+The notebook completed a local cached-mode run in 2.81 seconds, meeting the two-minute execution requirement. Reproduction requires access to the corresponding prediction files and original filings.
+
+## Responsible AI
+
+### Disclosure is not proof of adoption
+
+The AI Adoption Index measures evidence of AI-related activities disclosed in public SEC filings. It does not directly measure firms' internal AI deployment, technical capabilities, operational performance, or undisclosed investments.
+
+The absence of qualifying evidence should therefore not be interpreted as evidence that a firm does not use AI.
+
+### Evidence traceability and reputational risk
+
+Incorrectly labeling a firm as overstating its AI capabilities or engaging in AI washing could create reputational harm.
+
+To mitigate this risk, accepted classifications carry a source passage identifier, an evidence quote, and a rationale. The verification process checks whether the quoted evidence exists in the original filing, while invalid outputs are rejected or flagged for review.
+
+However, a verified quote establishes that the text exists, not that the firm's claims are independently true or that the model's interpretation is necessarily correct.
+
+### Human oversight and taxonomy governance
+
+The taxonomy was initially developed with AI assistance and subsequently reviewed, refined, and frozen by the team as version 1.0.
+
+Reference labels were established through coding and adjudication. Model predictions were then evaluated against these labels using accuracy, Cohen's kappa, macro-F1, and specificity agreement.
+
+Because gold-set disagreements informed the final taxonomy rules, the gold set is an adjudicated evaluation benchmark rather than a fully independent held-out test set. Any AI assistance used during reference labeling should be disclosed when interpreting inter-rater agreement.
+
+Ambiguous classifications and consequential disagreements should remain subject to human review.
+
+### Precision–recall trade-off
+
+The guardrails prioritize reducing unsupported claims of AI adoption. On the gold set, use precision increased from 41.18% to 100%, while use recall decreased from 100% to 85.71%.
+
+This conservative approach reduces the risk of overstating adoption but may underestimate legitimate AI activities. It should not be interpreted as eliminating all classification errors.
+
+### Disclosure and sampling bias
+
+Financial institutions differ in disclosure length, reporting practices, regulatory obligations, and willingness to describe AI activities publicly. Firms with more extensive disclosures may appear more advanced even when their underlying capabilities are comparable.
+
+The current scope is limited to SEC 10-K filings from eight publicly traded financial institutions covering fiscal years 2021–2025. Private firms and undisclosed AI activities are excluded.
+
+The evaluation set is also imbalanced: 43 of the 60 passages belong to C12, and only seven are labeled as use. Seven taxonomy categories have no gold-set examples. Overall accuracy must therefore be interpreted alongside per-category results, class support, and use precision and recall.
+
+### Data access, privacy, and security
+
+Data collection is designed to follow SEC EDGAR fair-access requirements, including declared User-Agent information and request-rate limits. Restricted websites and unauthorized scraping are outside the project scope.
+
+API credentials must be stored in local environment variables or the hosted application's secret manager and must never be committed to the repository.
+
+The classifier treats filing content as untrusted source data rather than instructions, reducing the risk of document-based prompt injection.
+
+### Appropriate use
+
+The index is intended as a research and decision-support tool for comparing disclosed AI adoption signals. It should not be used as the sole basis for investment decisions, regulatory assessments, or definitive judgments about a firm's AI capabilities.
+
+Future improvements should include independent held-out evaluation, broader coverage of underrepresented categories, additional filing sources where permitted, and continued human review.
