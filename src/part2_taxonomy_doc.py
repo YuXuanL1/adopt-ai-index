@@ -11,7 +11,8 @@ Reads (missing files are reported, never fatal):
   data/framing_rules.csv                     talk / plan / use definitions, rules and examples
   data/specificity_rubric.csv                1-5 specificity scale
   data/taxonomy_changelog.csv                changes since v0.1 and open decisions
-  outputs/part2/ai_passages.csv              to count passages and check cited passage ids
+  outputs/part2/ai_passages.csv              TP3 10-K passages (8 firms): sample numbers + cited ids
+  outputs/part2/archive/draft_jpm_all_forms/ai_passages.csv   JPM all-forms pool v0.1 was drafted from
   outputs/part2/sample_manifest.csv          frozen sample, if any (else the draft is noted)
 
 Output:
@@ -37,7 +38,7 @@ FRAMING = DATA / "framing_rules.csv"
 RUBRIC = DATA / "specificity_rubric.csv"
 CHANGELOG = DATA / "taxonomy_changelog.csv"
 PASSAGES = PART2_OUT / "ai_passages.csv"
-TENK_PASSAGES = PART2_OUT / "tenk" / "ai_passages.csv"     # TP3 10-K pull, 8 firms: cited examples may come from here
+DRAFT_PASSAGES = PART2_OUT / "archive" / "draft_jpm_all_forms" / "ai_passages.csv"   # v0.1 drafting pool (JPM, all forms)
 FROZEN = PART2_OUT / "sample_manifest.csv"
 OUT = PART2_OUT / "taxonomy_document.md"
 OUT_DOCX = PART2_OUT / "taxonomy_document.docx"
@@ -84,7 +85,7 @@ def check_citations(rows: list[dict], passages: list[dict], key: str = "category
         if known:
             for pid in _PID.findall(r.get("example_citation", "")):
                 if pid not in known:
-                    out.append(f"{cid}: cited passage {pid} is in neither {rel(PASSAGES)} nor {rel(TENK_PASSAGES)}")
+                    out.append(f"{cid}: cited passage {pid} is in neither {rel(PASSAGES)} nor {rel(DRAFT_PASSAGES)}")
     return out
 
 
@@ -109,12 +110,15 @@ def _cell(text: str) -> str:
 
 
 def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: bool, today: str,
-          framing: list[dict] | None = None, rubric: list[dict] | None = None, changes: list[dict] | None = None) -> str:
+          framing: list[dict] | None = None, rubric: list[dict] | None = None, changes: list[dict] | None = None,
+          tenk: list[dict] | None = None) -> str:
+    """passages = the pool the taxonomy was drafted from; tenk = the TP3 10-K pool it was checked against."""
     framing, rubric, changes = framing or [], rubric or [], changes or []
     use = [r for r in rows if is_use(r)]
     non = [r for r in rows if not is_use(r)]
     status = sorted({r.get("status", "") for r in rows} - {""})
     f = sample_facts(passages) if passages else None
+    t = sample_facts(tenk) if tenk else None
     o = [f"# AI-Use Categorization Taxonomy — {status[0] if len(status) == 1 else 'draft'}", "",
          f"_Generated {today} by `src/part2_taxonomy_doc.py` from `{rel(TAXONOMY)}` and `{rel(CROSSWALK)}`. "
          "Edit those files and re-run; do not edit this document by hand._", ""]
@@ -156,12 +160,16 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
               f"Unique passages by form: {forms}.",
               "3. **Open coding.** Unique passages were read and their AI use described in free text before any "
               "category list was applied. For this draft that pass was done with AI assistance; the team's own "
-              f"open coding (`{rel(PART2_OUT / 'open_coding_sheet.csv')}`) is the check on it.",
+              f"open coding (`{rel(DRAFT_PASSAGES.parent / 'open_coding_sheet.csv')}`) is the check on it.",
               "4. **Grouping.** Similar uses were grouped into categories, then compared with the assignment's "
               "starter list: categories were kept, merged, split, or added when the filings required it "
               "(section 8). Uses with no supporting passage were not adopted (section 9).",
               "5. **Rules.** Each category got inclusion/exclusion rules written from the boundary cases met in "
-              "coding, and 2–3 paraphrased examples cited to the filing, page/section and passage id.", ""]
+              "coding, and 2–3 paraphrased examples cited to the filing, page/section and passage id.",
+              *([f"6. **10-K check.** The TP3 scope is the 10-K only. The 10-Ks of the eight TP3 firms "
+                 f"({', '.join(x.upper() for x in t['firms'])}) gave {t['passages']} AI passages, {t['unique']} "
+                 f"unique (`{rel(PASSAGES)}`); the gold set (`eval/gold_labels.csv`) was sampled from them and the "
+                 "v1.0 rules were confirmed on it."] if t else []), ""]
     else:
         o += [f"_`{rel(PASSAGES)}` not found — run `src/part2_extract_ai_passages.py` to add sample numbers._", ""]
 
@@ -274,18 +282,21 @@ def build(rows: list[dict], cross: list[dict], passages: list[dict], frozen: boo
           "cited passages before submission.", ""]
     o += ["## 12. Citation and paraphrase policy", "",
           "Examples are paraphrased, never copied, and each cites the firm, document, filing date, SEC accession "
-          f"number, page or section, and the passage id. The full passage text is in `{rel(PASSAGES)}` for checking; "
-          "it is a working file and is not reproduced here (see the appendix).", ""]
+          f"number, page or section, and the passage id. The full passage text is in `{rel(PASSAGES)}` (10-K) and "
+          f"`{rel(DRAFT_PASSAGES)}` (drafting pool) for checking; it is a working file and is not reproduced here (see the appendix).", ""]
 
     # Appendix: the passage file
     o += [f"## Appendix: Source passages (`{rel(PASSAGES)}`)", "",
-          "This file is the raw material the taxonomy was built from: every passage in the filings that mentions AI, "
+          "This file holds every passage in the TP3 10-K filings that mentions AI, "
           "one passage per row. `src/part2_extract_ai_passages.py` scans each filing for the AI terms in "
           "`data/ai_keywords.csv` (e.g. AI, artificial intelligence, machine learning, generative AI), cuts out the "
           "matching sentence with one sentence either side, and merges matches that sit close together."]
     if f:
-        o[-1] += (f" It currently holds {f['passages']} passages ({f['unique']} unique) from "
-                  f"{', '.join(x.upper() for x in f['firms'])}.")
+        o[-1] += (f" The taxonomy was first drafted from `{rel(DRAFT_PASSAGES)}`, the same columns for all "
+                  f"{', '.join(x.upper() for x in f['firms'])} forms: {f['passages']} passages ({f['unique']} unique).")
+    if t:
+        o[-1] += (f" The 10-K file holds {t['passages']} passages ({t['unique']} unique) from "
+                  f"{', '.join(x.upper() for x in t['firms'])}.")
     o += ["", "| Column | Meaning |", "|---|---|",
           "| `passage_id` | Unique id; the examples in section 5 cite it — search for it to find the original text |",
           "| `firm_id`, `quarter`, `form` | Firm, period and document type the passage comes from |",
@@ -429,15 +440,15 @@ def md_to_docx(md: str, path: Path) -> bool:
 
 
 def main() -> None:
-    rows, cross, passages = read_csv(TAXONOMY), read_csv(CROSSWALK), read_csv(PASSAGES)
+    rows, cross, passages, tenk = read_csv(TAXONOMY), read_csv(CROSSWALK), read_csv(DRAFT_PASSAGES), read_csv(PASSAGES)
     framing, rubric, changes = read_csv(FRAMING), read_csv(RUBRIC), read_csv(CHANGELOG)
     print("Inputs:")
     for path, data in ((TAXONOMY, rows), (CROSSWALK, cross), (FRAMING, framing), (RUBRIC, rubric),
-                       (CHANGELOG, changes), (PASSAGES, passages), (FROZEN, read_csv(FROZEN))):
+                       (CHANGELOG, changes), (DRAFT_PASSAGES, passages), (PASSAGES, tenk), (FROZEN, read_csv(FROZEN))):
         print(f"  {'ok     ' if data else 'MISSING'} {rel(path)} ({len(data)} rows)")
     if not rows:
         raise SystemExit(f"No categories in {rel(TAXONOMY)} - nothing to write.")
-    cite_pool = passages + read_csv(TENK_PASSAGES)          # examples may cite either passage file
+    cite_pool = passages + tenk                             # examples may cite either passage file
     problems = check_citations(rows, cite_pool) + check_citations(framing, cite_pool, key="framing")
     frames = {f["framing"] for f in framing}
     for r in rows:
@@ -445,14 +456,14 @@ def main() -> None:
         if bad:
             problems.append(f"{r['category_id']}: allowed_framing {bad} not defined in {rel(FRAMING)}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    md = build(rows, cross, passages, FROZEN.exists(), date.today().isoformat(), framing, rubric, changes)
+    md = build(rows, cross, passages, FROZEN.exists(), date.today().isoformat(), framing, rubric, changes, tenk)
     OUT.write_text(md, encoding="utf-8")
     wrote_docx = md_to_docx(md, OUT_DOCX)
     n_ex = sum(len(numbered(r.get("example_paraphrase", ""))) for r in rows)
     print(f"Categories: {len(rows)} ({sum(map(is_use, rows))} AI-use, {sum(not is_use(r) for r in rows)} non-use); "
           f"examples: {n_ex}; starter categories mapped: {len(cross)}")
-    if not passages:
-        print("WARNING: no ai_passages.csv - cited passage ids were not checked")
+    if not passages or not tenk:
+        print(f"WARNING: missing {rel(DRAFT_PASSAGES) if not passages else rel(PASSAGES)} - some cited ids were not checked")
     if not FROZEN.exists():
         print("WARNING: sample not frozen - the document says so")
     for p in problems:

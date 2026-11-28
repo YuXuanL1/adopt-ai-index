@@ -36,7 +36,7 @@ Automation, algorithms or models with **no AI term** in the passage are not AI.
 
 ## Categories
 
-Examples are paraphrases (never quotes) of JPMorgan text; 10 of 44 come from a 10-K, the rest from annual reports, proxies or 8-Ks. They show the meaning of each code - the wording of a 10-K is more formal. They will be replaced with 10-K examples before the codebook is frozen.
+Examples are paraphrases (never quotes). 10 of 44 come from 10-Ks of the TP3 firms; the rest are from JPMorgan annual reports, proxies or 8-Ks, because the 10-Ks have almost no AI-use passages outside the gold set. They show the meaning of each code - the wording of a 10-K is more formal.
 
 | ID | Category | Counts as AI use | Allowed framing |
 |---|---|---|---|

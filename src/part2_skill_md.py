@@ -93,9 +93,9 @@ def build(taxonomy: list[dict], framing: list[dict], rubric: list[dict]) -> str:
     tenk, total = example_sources(taxonomy + framing)
     o += ["## Categories", ""]
     if total and tenk < total:
-        o += [f"Examples are paraphrases (never quotes) of JPMorgan text; {tenk} of {total} come from a 10-K, the rest "
-              "from annual reports, proxies or 8-Ks. They show the meaning of each code - the wording of a 10-K is "
-              "more formal. They will be replaced with 10-K examples before the codebook is frozen.", ""]
+        o += [f"Examples are paraphrases (never quotes). {tenk} of {total} come from 10-Ks of the TP3 firms; the rest "
+              "are from JPMorgan annual reports, proxies or 8-Ks, because the 10-Ks have almost no AI-use passages "
+              "outside the gold set. They show the meaning of each code - the wording of a 10-K is more formal.", ""]
     o += ["| ID | Category | Counts as AI use | Allowed framing |", "|---|---|---|---|"]
     for t in taxonomy:
         o.append(f"| {t['category_id']} | {t['category']} | {'yes' if is_use(t) else 'no'} | "

@@ -1,6 +1,6 @@
 # AI-Use Categorization Taxonomy — v1.0 - frozen 2026-11-27
 
-_Generated 2026-11-27 by `src/part2_taxonomy_doc.py` from `data/taxonomy.csv` and `data/taxonomy_starter_crosswalk.csv`. Edit those files and re-run; do not edit this document by hand._
+_Generated 2026-11-28 by `src/part2_taxonomy_doc.py` from `data/taxonomy.csv` and `data/taxonomy_starter_crosswalk.csv`. Edit those files and re-run; do not edit this document by hand._
 
 > **Status.** Frozen codebook; rules confirmed on the 10-K gold set (`eval/gold_labels.csv`). First drafted from all filings on disk (sample not frozen yet) for **JPM** only. Rules and examples were then checked against the 10-Ks of the eight TP3 firms.
 
@@ -17,9 +17,10 @@ Besides the category, each passage gets two more labels: **framing** — whether
 
 1. **Documents.** Filings already downloaded in Part 1 (10-K, 10-Q, earnings 8-K, proxy DEF 14A, annual report ARS). AI terms were found in 14 documents.
 2. **Passages.** A keyword list (`data/ai_keywords.csv`) found 165 AI passages; 147 remain after removing repeated text (e.g. the annual report reprinting the 10-K). Unique passages by form: 10-K 19, 8-K 2, ARS 88, DEF 14A 38.
-3. **Open coding.** Unique passages were read and their AI use described in free text before any category list was applied. For this draft that pass was done with AI assistance; the team's own open coding (`outputs/part2/open_coding_sheet.csv`) is the check on it.
+3. **Open coding.** Unique passages were read and their AI use described in free text before any category list was applied. For this draft that pass was done with AI assistance; the team's own open coding (`outputs/part2/archive/draft_jpm_all_forms/open_coding_sheet.csv`) is the check on it.
 4. **Grouping.** Similar uses were grouped into categories, then compared with the assignment's starter list: categories were kept, merged, split, or added when the filings required it (section 8). Uses with no supporting passage were not adopted (section 9).
 5. **Rules.** Each category got inclusion/exclusion rules written from the boundary cases met in coding, and 2–3 paraphrased examples cited to the filing, page/section and passage id.
+6. **10-K check.** The TP3 scope is the 10-K only. The 10-Ks of the eight TP3 firms (BAC, BLK, JPM, MET, PFG, SCHW, TROW, VOYA) gave 187 AI passages, 120 unique (`outputs/part2/ai_passages.csv`); the gold set (`eval/gold_labels.csv`) was sampled from them and the v1.0 rules were confirmed on it.
 
 ## 3. Categories at a glance
 
@@ -596,11 +597,11 @@ These stay out of the taxonomy until passages from other firms or sectors suppor
 
 ## 12. Citation and paraphrase policy
 
-Examples are paraphrased, never copied, and each cites the firm, document, filing date, SEC accession number, page or section, and the passage id. The full passage text is in `outputs/part2/ai_passages.csv` for checking; it is a working file and is not reproduced here (see the appendix).
+Examples are paraphrased, never copied, and each cites the firm, document, filing date, SEC accession number, page or section, and the passage id. The full passage text is in `outputs/part2/ai_passages.csv` (10-K) and `outputs/part2/archive/draft_jpm_all_forms/ai_passages.csv` (drafting pool) for checking; it is a working file and is not reproduced here (see the appendix).
 
 ## Appendix: Source passages (`outputs/part2/ai_passages.csv`)
 
-This file is the raw material the taxonomy was built from: every passage in the filings that mentions AI, one passage per row. `src/part2_extract_ai_passages.py` scans each filing for the AI terms in `data/ai_keywords.csv` (e.g. AI, artificial intelligence, machine learning, generative AI), cuts out the matching sentence with one sentence either side, and merges matches that sit close together. It currently holds 165 passages (147 unique) from JPM.
+This file holds every passage in the TP3 10-K filings that mentions AI, one passage per row. `src/part2_extract_ai_passages.py` scans each filing for the AI terms in `data/ai_keywords.csv` (e.g. AI, artificial intelligence, machine learning, generative AI), cuts out the matching sentence with one sentence either side, and merges matches that sit close together. The taxonomy was first drafted from `outputs/part2/archive/draft_jpm_all_forms/ai_passages.csv`, the same columns for all JPM forms: 165 passages (147 unique). The 10-K file holds 187 passages (120 unique) from BAC, BLK, JPM, MET, PFG, SCHW, TROW, VOYA.
 
 | Column | Meaning |
 |---|---|
