@@ -282,3 +282,58 @@ out of v1.0: the 10-Ks of the eight TP3 firms showed no AI-use evidence for them
   ids. Freeze the settings before the team starts coding.
 - **The v0.1 draft was written with an AI assistant.** The team must review every definition, rule and
   paraphrase against the cited passages before submission.
+
+## 9. Research basis
+
+**Why an LLM labels the passages.** Keyword counts find AI text but cannot tell what it says.
+Cao, Liu, Qiu and Zhao (2024) make the same point for 10-Ks: a keyword can sit in a sentence about
+products, costs or risk, and only the context shows which. Their two-step method is close to ours.
+They locate AI keywords in 10-Ks of U.S. public firms (2010–2023), then have ChatGPT-4o, zero-shot,
+classify the text around each hit: five uses in Items 1 and 7 (for example product development and
+operational efficiency) and six risk types in Item 1A (for example regulatory and cybersecurity).
+They find that AI disclosure rose from about 2% of firms in 2010 to about 20% in 2023, tracks the share of
+AI-skilled employees, and helps predict growth and efficiency. On whether LLMs can do this kind of coding,
+Bermejo, Gago, Gálvez and Harari (2025) compared four LLMs and outsourced student coders against
+expert labels on five tasks in 210 news articles. The LLMs were more accurate on every task, most of
+all on tasks that need context, and were more consistent.
+
+**Why we still check the labels.** Bermejo et al. add their own caveats. Provider updates changed
+GPT-3.5-turbo's answers between runs months apart, and errors are most likely on fine-grained,
+context-heavy tasks. They advise tracking model versions and re-evaluating whenever a commercial
+model changes. LLM accuracy also depends on the task. Kristensen-McLachlan et al.
+(2025) tested ChatGPT and open-source LLMs on simple binary labeling of news-media tweets. Results
+varied widely across tasks, prompts and zero- versus few-shot setups, and a supervised DistilBERT
+classifier trained on human labels usually did better. The authors advise caution in using ChatGPT
+for substantive annotation and recommend human-labeled data instead. They also note that their own
+human coders did not agree perfectly, so no automated labeler should be expected to. We keep the LLM
+for its reach across many filings and label types, but we measure it against human labels instead
+of trusting it. Two of us coded a 60-passage 10-K gold set on our own (category κ 0.81, framing κ 0.58,
+specificity weighted κ 0.74; Cohen, 1960, 1968; read with Landis & Koch, 1977). We settled the
+disagreements and froze the answers in `eval/gold_labels.csv`. Every agent label must carry an
+evidence quote, and `verify_quote` checks that it appears word for word in the filing.
+
+**What we add.** Cao et al. ask *what* AI is used for. They do not ask whether the firm says it
+uses AI, plans to, or only mentions it, and as far as we can tell they check only their keyword step
+against human reading, not ChatGPT's labels. Our codebook adds two labels to each passage. Framing
+(talk, plan or use) separates claims of deployment from boilerplate, which matters because regulators
+have warned about "AI washing". Specificity (1–5) scores how concrete the claim is. Both are tested
+against human labels before the index uses them. We also restrict the scope to the 10-Ks of eight
+financial firms, where AI text is dominated by risk factors (C12 is 72% of the gold set).
+
+## 10. References
+
+- Bermejo, V. J., Gago, A., Gálvez, R. H., & Harari, N. (2025). LLMs outperform outsourced human
+  coders on complex textual analysis. *Scientific Reports, 15*, 40122.
+  https://doi.org/10.1038/s41598-025-23798-y
+- Cao, Y., Liu, M., Qiu, J., & Zhao, R. (2024). *Information in disclosing emerging technologies:
+  Evidence from AI disclosure* [Working paper]. SSRN. https://doi.org/10.2139/ssrn.4987085
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological
+  Measurement, 20*(1), 37–46. https://doi.org/10.1177/001316446002000104
+- Cohen, J. (1968). Weighted kappa: Nominal scale agreement provision for scaled disagreement or
+  partial credit. *Psychological Bulletin, 70*(4), 213–220. https://doi.org/10.1037/h0026256
+- Kristensen-McLachlan, R. D., Canavan, M., Kárdos, M., Jacobsen, M., & Aarøe, L. (2025). Are
+  chatbots reliable text annotators? Sometimes. *PNAS Nexus, 4*(4), pgaf069.
+  https://doi.org/10.1093/pnasnexus/pgaf069
+- Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data.
+  *Biometrics, 33*(1), 159–174. https://doi.org/10.2307/2529310
+- U.S. Securities and Exchange Commission. (n.d.). *EDGAR*. https://www.sec.gov/edgar
