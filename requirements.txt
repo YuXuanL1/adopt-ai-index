@@ -15,3 +15,10 @@ openai>=1.40
 python-dotenv>=1.0
 # Optional: embeddings for `--nlp-check --nlp-method embed` (downloads a ~90 MB model the first time)
 # sentence-transformers>=3.0
+# Part 4 index (Person D): scoring, config; matplotlib only for the result figures
+pandas>=2.0
+pyyaml>=6.0
+matplotlib>=3.8
+# Ask-the-agent web app (app/): server and streaming
+starlette>=0.37
+uvicorn>=0.29
