@@ -1,0 +1,92 @@
+# Part 4 - AI Adoption Index configuration.
+# Every choice here is a methodology decision; p4_appendix.py prints it into the appendix tables.
+# Change a value -> re-run -> the appendix and outputs change with it.
+
+time:
+  # filing = the quarter a document became PUBLIC (point-in-time; no look-ahead). Recommended.
+  # period = the fiscal period the document describes.
+  date_basis: filing
+  # Trailing window in quarters. 4 = trailing twelve months (TTM): an annual report or proxy
+  # counts in all four quarters after it is filed, so the series is quarterly but not a sawtooth.
+  window_quarters: 4
+  # Last quarter to score. "auto" = last COMPLETE calendar quarter on the run date.
+  last_quarter: auto
+
+baseline:
+  # The index is standardized against a FIXED baseline period, not re-standardized every quarter.
+  # Re-standardizing each quarter would force the cross-firm average to 0 every quarter and erase the trend.
+  # fixed   -> use start..end below (recommended once the backfill reaches 2021)
+  # first_n -> use each scope's first N scored quarters (fallback while the backfill is short)
+  mode: fixed
+  start: 2021Q1
+  end: 2022Q4          # ends before ChatGPT (Nov 2022) so the index reads "vs the pre-GenAI norm"
+  first_n: 4
+  # Baseline parameters are written to this file the first time and REUSED on every refresh,
+  # so adding a quarter never rewrites history. Delete it (or pass --rebaseline) only as a deliberate index revision.
+  params_file: baseline_params.json
+
+normalization:
+  method: baseline_z   # baseline_z | baseline_minmax | pooled_z (pooled_z is only for the sensitivity test)
+  clip: 4.0            # cap |z| so one outlier firm-quarter cannot dominate the composite
+  min_obs: 5           # fewer baseline observations than this in a sector -> borrow the all-firms baseline
+  # Pre-GenAI baselines can be nearly flat (almost nobody names an AI use in 2021), and a tiny SD
+  # makes every later z-score explode. If baseline SD < this share of the full-sample SD
+  # (measured when the baseline is frozen), the full-sample SD is used as the scale instead.
+  sd_floor_ratio: 0.25
+
+scale:
+  center: 100          # index = 100 + 10 * composite z. 100 = average firm in the baseline period.
+  spread: 10
+
+# A firm-quarter needs at least this share of the total weight available to get an index value.
+min_coverage: 0.5
+
+categories:            # from the Part 2 taxonomy (v0.1)
+  use: [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10]
+  talk: [C11, C12]
+  context: [C00]       # keyword false positives: excluded from every metric
+
+metrics:
+  # Which passages count for specificity / deployed share: use passages only (a risk factor cannot be "specific about a use").
+  specificity_scope: use
+  # Framing values (Part 3 tense/modal tagging) counted as deployed.
+  deployed_values: [deployed, realized, current]
+  # Terms counted for density: n_strong only (weak terms like "automation" are not AI on their own, per taxonomy rule).
+  density_count: n_strong
+  density_per_chars: 100000      # density = strong AI-term hits per 100,000 characters of filing text
+
+# Components that enter the composite. Every component is oriented so that HIGHER = MORE ADOPTION.
+# A component may average several metrics (density is computed separately per document type,
+# then averaged, so a 10-K never competes with a press release).
+components:
+  density:        {metrics: ["density_*"], direction: 1,
+                   what: "AI-term hits per 100k chars, z-scored within each document type, then averaged"}
+  use_breadth:    {metrics: [use_breadth], direction: 1,
+                   what: "Distinct AI-use categories (C01-C10) named in the window"}
+  use_share:      {metrics: [use_share], direction: 1,
+                   what: "Share of the firm's own AI passages that describe a use (C01-C10) rather than talk (C11-C12)"}
+  specificity:    {metrics: [specificity], direction: 1,
+                   what: "Mean 1-5 specificity score of use passages"}
+  deployed_share: {metrics: [deployed_share], direction: 1,
+                   what: "Share of use passages framed as deployed rather than planned"}
+  persistence:    {metrics: [persistence], direction: 1,
+                   what: "Share of last year's use categories still named this year"}
+  tone:           {metrics: [tone], direction: 1,
+                   what: "Mean tone (-1 risk-framed .. +1 opportunity-framed). Reported; weight 0 by default"}
+
+weight_schemes:
+  # Default per the assignment: equal weights. Tone is excluded because it measures how a firm
+  # FRAMES AI, not how much it adopts; a firm that writes careful risk factors should not score lower.
+  equal:              {density: 1, use_breadth: 1, use_share: 1, specificity: 1, deployed_share: 1, persistence: 1, tone: 0}
+  equal_incl_tone:    {density: 1, use_breadth: 1, use_share: 1, specificity: 1, deployed_share: 1, persistence: 1, tone: 1}
+  # "Substance over volume": evidence of real deployment counts more than how often AI is mentioned.
+  substance_heavy:    {density: 0.5, use_breadth: 1, use_share: 1.5, specificity: 2, deployed_share: 1.5, persistence: 1.5, tone: 0}
+  # Volume-only baseline - what a naive "AI mentions" tracker would show.
+  mentions_only:      {density: 1, use_breadth: 0, use_share: 0, specificity: 0, deployed_share: 0, persistence: 0, tone: 0}
+  # Data-driven: weights = first principal component loadings on baseline z-scores (computed at run time).
+  pca: auto
+
+default_scheme: equal
+
+# Sector codes used in firms.csv (same codes as the Part 2 passages file).
+sectors: [asset_mgmt, retirement, bank, insurance, broker_wealth, fintech, public_plan]

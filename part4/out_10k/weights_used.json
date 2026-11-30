@@ -1,0 +1,38 @@
+{
+ "equal": {
+  "density": 1.0,
+  "use_breadth": 1.0,
+  "use_share": 1.0,
+  "specificity": 1.0,
+  "deployed_share": 1.0,
+  "persistence": 1.0,
+  "tone": 0.0
+ },
+ "equal_incl_tone": {
+  "density": 1.0,
+  "use_breadth": 1.0,
+  "use_share": 1.0,
+  "specificity": 1.0,
+  "deployed_share": 1.0,
+  "persistence": 1.0,
+  "tone": 1.0
+ },
+ "substance_heavy": {
+  "density": 0.5,
+  "use_breadth": 1.0,
+  "use_share": 1.5,
+  "specificity": 2.0,
+  "deployed_share": 1.5,
+  "persistence": 1.5,
+  "tone": 0.0
+ },
+ "mentions_only": {
+  "density": 1.0,
+  "use_breadth": 0.0,
+  "use_share": 0.0,
+  "specificity": 0.0,
+  "deployed_share": 0.0,
+  "persistence": 0.0,
+  "tone": 0.0
+ }
+}

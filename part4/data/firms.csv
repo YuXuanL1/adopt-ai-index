@@ -1,0 +1,26 @@
+firm_id,firm_name,sectors,public,ticker,cik,notes
+jpm,JPMorgan Chase & Co.,asset_mgmt;bank;broker_wealth,True,JPM,19617,Pilot firm (Part 2 passages exist)
+bac,Bank of America (incl. Merrill),bank;broker_wealth,True,BAC,,Merrill Lynch is reported inside BAC filings
+wfc,Wells Fargo,bank;broker_wealth,True,WFC,,
+c,Citigroup,bank,True,C,,
+usb,U.S. Bancorp,bank,True,USB,,
+blk,BlackRock,asset_mgmt;retirement,True,BLK,,Holding-company CIK changed after the 2024 GIP deal - check both CIKs for full history
+trow,T. Rowe Price,asset_mgmt;retirement,True,TROW,,
+stt,State Street,asset_mgmt;bank,True,STT,,
+ivz,Invesco,asset_mgmt,True,IVZ,,
+schw,Charles Schwab,broker_wealth;retirement,True,SCHW,,
+ms,Morgan Stanley,broker_wealth;asset_mgmt,True,MS,,
+voya,Voya Financial,retirement;insurance,True,VOYA,,
+pfg,Principal Financial Group,retirement;insurance;asset_mgmt,True,PFG,,
+alit,Alight,retirement,True,ALIT,,Benefits administration / recordkeeping
+pru,Prudential Financial,insurance;retirement,True,PRU,,
+met,MetLife,insurance;retirement,True,MET,,
+lnc,Lincoln National,insurance;retirement,True,LNC,,
+jones,Edward Jones (The Jones Financial Companies),broker_wealth,True,,,Files 10-K without a ticker - look up CIK on EDGAR
+vanguard,Vanguard,asset_mgmt;retirement,False,,,Private: press releases / newsroom / Form ADV - manual sources
+fidelity,Fidelity Investments,asset_mgmt;retirement,False,,,Private: press releases / newsroom / Form ADV - manual sources
+empower,Empower,retirement;fintech,False,,,Private (Great-West Lifeco); check EDGAR for an insurance-subsidiary 10-K
+tiaa,TIAA,retirement;insurance;asset_mgmt,False,,,Private; TIAA Real Estate Account files on EDGAR (limited)
+nationwide,Nationwide,insurance;retirement,False,,,Mutual; check EDGAR for a life-insurance subsidiary filer
+betterment,Betterment,fintech;broker_wealth,False,,,Private: newsroom + Form ADV
+wealthfront,Wealthfront,fintech;broker_wealth,False,,,Verify current listing status before relying on filings

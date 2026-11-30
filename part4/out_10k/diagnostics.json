@@ -1,0 +1,59 @@
+{
+ "default_scheme": "equal",
+ "weights": {
+  "equal": {
+   "density": 1.0,
+   "use_breadth": 1.0,
+   "use_share": 1.0,
+   "specificity": 1.0,
+   "deployed_share": 1.0,
+   "persistence": 1.0,
+   "tone": 0.0
+  },
+  "equal_incl_tone": {
+   "density": 1.0,
+   "use_breadth": 1.0,
+   "use_share": 1.0,
+   "specificity": 1.0,
+   "deployed_share": 1.0,
+   "persistence": 1.0,
+   "tone": 1.0
+  },
+  "substance_heavy": {
+   "density": 0.5,
+   "use_breadth": 1.0,
+   "use_share": 1.5,
+   "specificity": 2.0,
+   "deployed_share": 1.5,
+   "persistence": 1.5,
+   "tone": 0.0
+  },
+  "mentions_only": {
+   "density": 1.0,
+   "use_breadth": 0.0,
+   "use_share": 0.0,
+   "specificity": 0.0,
+   "deployed_share": 0.0,
+   "persistence": 0.0,
+   "tone": 0.0
+  }
+ },
+ "normalization": "baseline_z",
+ "baseline_status": "given",
+ "cronbach_alpha_core_components": null,
+ "alpha_complete_rows": 0,
+ "component_availability": {
+  "density": 1.0,
+  "use_breadth": 1.0,
+  "use_share": 1.0,
+  "specificity": 1.0,
+  "deployed_share": 1.0,
+  "persistence": 0.0,
+  "tone": 0.0
+ },
+ "share_firm_quarters_scored": 1.0,
+ "share_low_coverage": 0.0,
+ "baseline_mean_index": 100.0,
+ "latest_quarter": "2025Q4",
+ "latest_mean_index": 114.05
+}

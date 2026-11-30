@@ -1,0 +1,5 @@
+variant,years_compared,mean_spearman,mean_abs_rank_shift,max_abs_rank_shift
+equal-weight index (20% each),3,1.0,0.0,0
+peer min-max normalization (spec s.10),3,1.0,0.0,0
+peer-relative z-score index (baseline FY2021-22),3,0.747,1.17,3
+mentions only (all AI sentences),3,0.317,2.12,5
