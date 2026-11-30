@@ -8,5 +8,10 @@ pytest>=8.0
 pypdf>=5.0
 # Part 2: Word copy of the taxonomy document (optional - the Markdown is always written)
 python-docx>=1.1
+# TP3 agent (Person A): model APIs. Gemini/Groq/GitHub Models use the OpenAI-compatible API
+anthropic>=0.40
+openai>=1.40
+# Person C's guardrails-off baseline imports it
+python-dotenv>=1.0
 # Optional: embeddings for `--nlp-check --nlp-method embed` (downloads a ~90 MB model the first time)
 # sentence-transformers>=3.0

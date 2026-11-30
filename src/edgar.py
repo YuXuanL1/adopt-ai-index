@@ -22,6 +22,31 @@ def cik10(cik: str | int) -> str:
     return str(int(str(cik).strip())).zfill(10)
 
 
+def ciks(cell: str) -> list[str]:
+    """A firms.csv cik cell can hold several CIKs ("2012383;1364742") when a firm's filings
+    moved to a new legal entity (BlackRock's 2024 holding-company change). First = current."""
+    return [c.strip() for c in (cell or "").split(";") if c.strip()]
+
+
+def select_annual(filings: list[Filing], fy_start: int, fy_end: int,
+                  forms: tuple[str, ...] = ("10-K",)) -> dict[int, Filing]:
+    """One original annual report per fiscal year: {fiscal_year: Filing}.
+
+    Fiscal year = the calendar year of the period the report covers (all TP3 firms
+    have December year-ends). Amendments (10-K/A) are ignored; if two originals cover
+    the same year, the earliest filed wins.
+    """
+    out: dict[int, Filing] = {}
+    for f in sorted(filings, key=lambda x: x.filing_date):
+        if f.form not in forms or not f.report_date:
+            continue
+        fy = date.fromisoformat(f.report_date).year
+        if fy_start <= fy <= fy_end and fy not in out:
+            f.period_label = f"FY{fy}"
+            out[fy] = f
+    return out
+
+
 @dataclass
 class Filing:
     cik: str
