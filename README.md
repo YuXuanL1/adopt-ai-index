@@ -5,9 +5,13 @@
 | 1 — Sourcing & ethics | `src/part1_check_sources.py` | Source register: robots.txt check + flagged terms-of-use clauses per site |
 | 1 — Sourcing & ethics | `src/part1_edgar_pull.py` | 10-K/10-Q/earnings 8-K/proxy filings per firm from SEC's official APIs (12 quarters; 16 for retirement firms) |
 | 1.5 — Firm universe | `src/part15_build_universe.py` | Every firm tagged with the sectors it belongs to, each tag backed by cited evidence, plus a coverage report |
-| 2 — Taxonomy | `src/part2_sample_docs.py` | Stratified 30–50 filing sample (draft, then frozen on approval) + coverage report |
+| 2 — Taxonomy | `src/part2_sample_docs.py` | (v0.1 only) Stratified 30–50 filing sample across form types + coverage report |
 | 2 — Taxonomy | `src/part2_extract_ai_passages.py` | Every AI passage with firm/quarter/form/section/page + a blank open-coding sheet |
 | 2 — Taxonomy | `src/part2_taxonomy_doc.py` | The taxonomy document (deliverable, Markdown + Word) built from `data/taxonomy.csv`, with every cited passage checked |
+| 2 — Taxonomy | `src/part2_gold_sample.py` | 60-passage gold set: two identical blank coder sheets + labeling guide |
+| 2 — Taxonomy | `src/part2_label_tool.py` | One-file HTML labeling tool per coder; imports the exported sheet back |
+| 2 — Taxonomy | `src/part2_kappa.py` | Coder agreement (Cohen's kappa), disagreements sheet, `eval/gold_labels.csv` |
+| 2 — Taxonomy | `src/part2_skill_md.py` | `skills/ai-disclosure-labeling/SKILL.md`: the agent's codebook, built from `data/` |
 
 ## 1. Set up (once)
 
@@ -121,32 +125,82 @@ changes:
 ## 7. Part 2 — Categorization taxonomy
 
 Part 2 turns the filings into AI passages and a taxonomy built **from those passages** (not from the
-starter list): **what the AI is used for** (`data/taxonomy.csv`), with inclusion/exclusion rules
-and cited, paraphrased examples. Scoring (specificity, evidence, sentiment) and the inter-rater
-check belong to Part 3. Nothing in Part 2 touches the network.
+starter list). Every passage gets three labels: **category** — what it is about
+(`data/taxonomy.csv`); **framing** — whether the firm only *talks* about AI, *plans* it or *uses* it
+(`data/framing_rules.csv`); and **specificity** 1–5 (`data/specificity_rubric.csv`). Nothing in
+Part 2 touches the network.
+
+**TP3 scope** (`data/part2_settings.json`): 10-K filings only, FY2021–FY2025, 8 firms
+(`jpm bac trow blk voya pfg met schw`). The extractor reads every filing on disk inside that scope;
+`--firms`, `--forms` and `--years` override it. `outputs/part2/ai_passages.csv` holds the 10-K
+passages (187, 120 unique); the JPMorgan all-forms pool v0.1 was drafted from is kept in
+`outputs/part2/archive/draft_jpm_all_forms/`. Neither is committed (the `text` column is verbatim
+filing text).
 
 ```bash
-python src/part2_sample_docs.py                     # draft sample + coverage report (re-run freely)
-python src/part2_sample_docs.py --freeze --reason "5 banks downloaded, approved by team"
-python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv
+python src/part2_extract_ai_passages.py             # passages + open_coding_sheet.csv (TP3 scope)
+python src/part2_gold_sample.py                     # 60-passage gold set: two blank coder sheets + guide
+python src/part2_label_tool.py --coder 1            # outputs/part2/label_tool_coder1.html (open in a browser)
+python src/part2_label_tool.py --coder 1 --import ~/Downloads/gold_coder1.csv   # bring labels back
+python src/part2_kappa.py                           # coder agreement (kappa) + disagreements sheet
+python src/part2_kappa.py --finalize                # eval/gold_labels.csv once every disagreement is settled
+python src/part2_skill_md.py                        # skills/ai-disclosure-labeling/SKILL.md (agent codebook)
 python src/part2_taxonomy_doc.py                    # outputs/part2/taxonomy_document.md + .docx
+python src/part2_sample_docs.py                     # (v0.1 only) stratified sample across form types
 ```
 
-**Workflow.** (1) Freeze the sample. (2) Extract passages. (3) Each team member fills
-`open_coding_sheet.csv` — a free-text `use_description` and a `proposed_category` per passage
-(rows marked `duplicate` need no coding). (4) Revise `data/taxonomy.csv` from what you found.
-(5) Re-run `part2_taxonomy_doc.py` to rebuild the taxonomy document — edit the CSVs, never the
-document itself.
+**Gold set.** `part2_gold_sample.py` draws 60 unique passages in scope, spread over firm × fiscal
+year, and writes `gold_coder1.csv` (B) and `gold_coder2.csv` (C): same rows, same order, blank
+`category`, `framing`, `specificity`, `evidence_quote`, plus `gold_rating_guide.md`. The coders label
+on their own. The sheets stay in `outputs/part2/` (not committed — the `text` column is verbatim
+filing text) and the script will not overwrite them (`--force` archives first). `--forms all` draws
+from every form on disk instead.
 
-**Which filings are read.** The folder tree `data/raw/edgar/` is the source of truth (hard links to
-`data/cache/`); `outputs/part1/edgar_manifest.csv` only adds dates and links, because
+**Labeling tool.** `part2_label_tool.py --coder N` writes `label_tool_coderN.html`, a single file that
+opens in any browser: one passage at a time, category list with its rules, talk/plan/use buttons
+(framings the category does not allow are disabled), the 1–5 rubric, the codebook in a side panel, and
+the same checks as `part2_kappa.py`. Selecting text in the passage fills the evidence quote. It never
+suggests a label. Work is autosaved in the browser; **Export CSV** saves `gold_coderN.csv` to
+Downloads, and `--import` checks it against the gold set and copies it into `outputs/part2/` (old
+sheet archived). The HTML embeds the passage text, so it is not committed.
+
+**Agreement and gold labels.** When both sheets are filled, `python src/part2_kappa.py` checks every
+label (known category, framing allowed for it, specificity 1–5, quote found in the passage), computes
+Cohen's kappa for category and framing and quadratic-weighted kappa for specificity, and writes
+`gold_agreement.md` and `gold_disagreements.csv` (rows where the coders differ, with blank `final_*`
+columns; re-running keeps what is already filled). After B and C settle each disagreement,
+`python src/part2_kappa.py --finalize` writes `eval/gold_labels.csv`, the agent's answer key — it
+refuses while any row is unresolved or invalid. The script never fills in a label itself.
+
+**Agent codebook (SKILL.md).** `skills/ai-disclosure-labeling/SKILL.md` tells the labeling agent how to
+code one passage: the procedure, every category with its include/exclude rules and allowed framing,
+the talk/plan/use rules, the specificity rubric, and the JSON output (`category`, `framing`,
+`specificity`, `evidence_quote`, `rationale`). It is generated from `data/taxonomy.csv`,
+`data/framing_rules.csv` and `data/specificity_rubric.csv` — after editing any of them, run
+`python src/part2_skill_md.py` (a test fails if the committed file is out of date; `--check` tells
+you without writing).
+
+**Workflow.** How v1.0 was built: (1) extract passages; (2) open-code them in
+`open_coding_sheet.csv` (a free-text `use_description` and a `proposed_category` per passage; rows
+marked `duplicate` need no coding) and draft `data/taxonomy.csv`; (3) draw the gold set and code it
+twice; (4) compute agreement, settle the disagreements, finalize `eval/gold_labels.csv` and write the
+rules that came out of it into the data files; (5) regenerate `SKILL.md` and the taxonomy document.
+v1.0 is frozen: a later change needs a `data/taxonomy_changelog.csv` entry and a re-run of
+`part2_skill_md.py` and `part2_taxonomy_doc.py` — edit the CSVs, never the generated files.
+
+**Which filings are read.** The folder tree `data/raw/edgar/<firm>/<period>/` is the source of truth
+(hard links to `data/cache/`). Part 1 folders are named by quarter (`2024Q4`); the TP3 10-K pull uses
+fiscal-year folders (`FY2024`) listed in `outputs/part1/tenk_manifest.csv`, and a filing found in
+both is read once. `outputs/part1/edgar_manifest.csv` only adds dates and links, because
 `part1_edgar_pull.py --firms X` rewrites it with firm X alone. Missing or empty files are listed,
 never fatal. Each script prints a coverage table and warns about gaps: one firm only, one year only,
-fewer than 30 documents, pilot banks with no filings.
+fewer than 30 documents, pilot firms with no filings.
 
-**Sampling.** Unit = one filing (an 8-K's cover + EX-99.1 + EX-99.2 count as one). Strata = firm ×
-form, with the per-firm numbers in `data/part2_sample_plan.csv` (10-K 2, 10-Q 2, 8-K 2, DEF 14A 1,
-ARS 2 → 9 per bank, 45 for the 5 pilot banks); picks of a form are spread over different years.
+**Sampling (v0.1 only).** The TP3 run reads every 10-K in scope and uses no document sample
+(`doc_set = all_available`). For the v0.1 draft: unit = one filing (an 8-K's cover + EX-99.1 +
+EX-99.2 count as one). Strata = firm × form, with the per-firm numbers in
+`data/part2_sample_plan.csv` (10-K 2, 10-Q 2, 8-K 2, DEF 14A 1, ARS 2 → 9 per bank, 45 for the 5 pilot banks);
+picks of a form are spread over different years.
 Each firm × form has its own seeded random stream, so adding a bank later never changes the picks
 for banks already sampled. The proxy (DEF 14A) and annual report (ARS, a PDF) are included because
 most AI text sits there — a 10-Q usually has none.
@@ -177,16 +231,25 @@ earliest passage, so it is coded once but still counted per filing later.
 | To… | Edit |
 | --- | --- |
 | Add/remove AI terms or false-positive vetoes | `data/ai_keywords.csv` (quote a pattern that contains a comma) |
-| Change how many filings per firm and form | `data/part2_sample_plan.csv` |
-| Change seed, pilot firms, passage window | `data/part2_settings.json` |
+| Change how many filings per firm and form (v0.1 sample) | `data/part2_sample_plan.csv` |
+| Change seed, firms, forms, fiscal years, passage window, gold-set size | `data/part2_settings.json` |
 | Fix section labels | `data/part2_sections.csv` |
 | Revise categories, rules and examples | `data/taxonomy.csv` (+ `data/taxonomy_starter_crosswalk.csv`) |
+| Revise talk / plan / use or specificity | `data/framing_rules.csv`, `data/specificity_rubric.csv` |
+| Record a taxonomy decision | `data/taxonomy_changelog.csv` |
 
-### Taxonomy v0.1 (DRAFT — for team review)
+### Taxonomy v1.0 (frozen 2026-11-27)
 
-Drafted with AI assistance from **JPMorgan only** — all 30 filings on disk on 2026-11-09, 147 unique
-passages. It must be re-checked when the other four banks arrive. Each category has a definition,
-include/exclude rules, three paraphrased and cited examples, and the passage ids that support it.
+v0.1 was drafted with AI assistance from **JPMorgan only** — all 30 filings on disk on 2026-11-09,
+147 unique passages. v0.2 (2026-11-26) added framing and specificity, `allowed_framing` per category
+(C12 and C00 are always talk), and renamed C00. v1.0 adds the rules B and C settled while resolving the
+60-passage 10-K gold set (agreement before discussion: category κ 0.81, framing κ 0.58, specificity
+weighted κ 0.74): specificity for risk text, the own-model-failure rule, C11 use, and AI-as-trend = C00
+(CHG10–CHG13). Insurance underwriting, portfolio construction, retirement sub-tags and a C05 split were
+rejected for lack of 10-K evidence (CHG06–CHG09). Examples for C00, C11, C12 and talk now come from
+10-Ks; the AI-use categories keep annual-report examples because the 10-Ks have almost no AI-use
+passages outside the gold set, and examples never reuse gold passages (CHG05). Every change is in
+`data/taxonomy_changelog.csv`.
 
 | ID | Category | AI use? | Starter list |
 | --- | --- | --- | --- |
@@ -202,32 +265,96 @@ include/exclude rules, three paraphrased and cited examples, and the passage ids
 | C10 | Research & investment insights | yes | kept, narrowed |
 | C11 | AI strategy, investment & capability | no | **new** — most "hype" text |
 | C12 | AI risk, governance & regulation | no | **new** — dominates 10-K risk factors and proxies |
-| C00 | Context only (not the firm's AI) | no | **new** — macro, policy, metaphors, glossary |
+| C00 | Not the firm's AI (incl. false positives) | no | **new** — macro, policy, trends, metaphors, glossary |
 
 **No evidence in the sample:** portfolio construction/optimization, compliance surveillance and
 regulatory reporting, insurance underwriting, AI for cyber-defence, customer chatbots. They stay
-out of v0.1; re-test them with the other banks and sectors.
+out of v1.0: the 10-Ks of the eight TP3 firms showed no AI-use evidence for them either.
 
 ## 8. Part 2 limits to state in your methodology
 
-- **One bank so far.** Only JPMorgan's filings were on disk when v0.1 was drafted (BAC, WFC, C and USB
-  had not been downloaded), so the taxonomy describes how one firm talks about AI. Freeze the sample
-  and revise the taxonomy once all five banks are present.
-- **Where AI text lives.** In this sample, 10-Qs held almost no AI language and earnings 8-Ks only
-  macro commentary; most concrete uses came from the annual-report shareholder letters, which are
-  promotional and unaudited: they record what the firm *claims*, not verified deployment.
+- **Drafted from one bank.** v0.1 was built from JPMorgan's filings alone (all forms, 147 unique
+  passages), so the category boundaries started from how one bank describes AI. v1.0 checked them
+  against the 10-Ks of the eight TP3 firms (BAC, BLK, JPM, MET, PFG, SCHW, TROW, VOYA; FY2021–2025),
+  but no category was added from them: the proposed additions (CHG06–CHG09) found no 10-K
+  evidence.
+- **10-Ks say little about AI use.** The 10-K pool holds 187 AI passages (120 unique), and most of
+  them are about risk, regulation or oversight: C12 is 43 of the 60 gold passages (72%), and only 7
+  are framed as use. The index therefore mostly measures talk, and per-category scores for the
+  AI-use categories rest on very few passages.
+- **Examples come partly from annual reports.** Examples for C00, C11, C12 and talk are 10-K
+  passages. The AI-use categories (C01–C10) and plan keep JPMorgan annual-report examples, because
+  the 10-Ks have almost no AI-use passages outside the gold set, and examples must not reuse gold
+  passages. Annual-report letters are promotional and unaudited, and their wording is less formal
+  than a 10-K's.
+- **A small gold set.** The 60 gold passages were coded by two people (B and C). Category agreement
+  was high (κ 0.81) but framing was only moderate (κ 0.58); all 5 framing disagreements were use
+  versus talk. The v1.0 rules (CHG10–CHG13) were written from these disagreements, so agreement on
+  new passages may be lower than on the passages that shaped the rules.
+  BAC supplies 16 of the 60 passages, so firm-level results are uneven.
+- **Claims, not verified deployment.** Labels record what a firm *says* in its filing. A `use`
+  label means the filing states the AI is in place, not that it was independently checked.
 - **Keyword recall.** Uses described without any AI term ("models that flag suspicious payments") are
   missed, and weak terms are dropped unless a strong term is near. Precision is measurable (C00
   passages); recall is not.
-- **Text quality.** PDF text keeps hyphenation and page headers ("work - flows"); flattened HTML tables
-  can form one huge "sentence" (trimmed to 3,000 characters and marked `truncated`). Section labels are
-  best-effort (nearest heading).
+- **Text quality.** Flattened HTML tables can form one huge "sentence" (trimmed to 3,000 characters
+  and marked `truncated`). Section labels are best-effort (nearest heading), so a passage's section
+  can be wrong.
 - **Duplicates.** Near-identical text (≥80% overlap, same firm) is coded once. Small year-to-year edits
   to boilerplate can hide inside a duplicate group — check `dup_score` when tracking wording changes.
 - **Passage ids** come from accession + file + start position, so changing the window settings changes
-  ids. Freeze the settings before the team starts coding.
-- **The v0.1 draft was written with an AI assistant.** The team must review every definition, rule and
-  paraphrase against the cited passages before submission.
+  ids, and the gold labels and codebook citations would no longer match.
+- **Drafted with an AI assistant.** Definitions, rules and paraphrased examples were drafted with AI
+  assistance. The team reviewed them while coding and adjudicating the gold set, but every paraphrase
+  should still be checked against its cited passage.
+
+## 9. Research basis
+
+**Why an LLM labels the passages.** Keyword counts find AI text but cannot tell what it says.
+Cao, Liu, Qiu and Zhao (2024) make the same point for 10-Ks: a keyword can sit in a sentence about
+products, costs or risk, and only the context shows which. Their two-step method is close to ours.
+They locate AI keywords in 10-Ks of U.S. public firms (2010–2023), then have ChatGPT-4o, zero-shot,
+classify the text around each hit: five uses in Items 1 and 7 (for example product development and
+operational efficiency) and six risk types in Item 1A (for example regulatory and cybersecurity).
+They find that AI disclosure rose from about 2% of firms in 2010 to about 20% in 2023, tracks the share of
+AI-skilled employees, and helps predict growth and efficiency. On whether LLMs can do this kind of coding,
+Bermejo, Gago, Gálvez and Harari (2025) compared four LLMs and outsourced student coders against
+expert labels on five tasks in 210 news articles. The LLMs were more accurate on every task, most of
+all on tasks that need context, and were more consistent.
+
+**Why we still check the labels.** Bermejo et al. add their own caveats. Provider updates changed
+GPT-3.5-turbo's answers between runs months apart, and errors are most likely on fine-grained,
+context-heavy tasks. They advise tracking model versions and re-evaluating whenever a commercial
+model changes. LLM accuracy also depends on the task. Kristensen-McLachlan et al.
+(2025) tested ChatGPT and open-source LLMs on simple binary labeling of news-media tweets. Results
+varied widely across tasks, prompts and zero- versus few-shot setups, and a supervised DistilBERT
+classifier trained on human labels usually did better. The authors advise caution in using ChatGPT
+for substantive annotation and recommend human-labeled data instead. They also note that their own
+human coders did not agree perfectly, so no automated labeler should be expected to. We keep the LLM
+for its reach across many filings and label types, but we measure it against human labels instead
+of trusting it. Two of us coded a 60-passage 10-K gold set on our own (category κ 0.81, framing κ 0.58,
+specificity weighted κ 0.74). We settled the
+disagreements and froze the answers in `eval/gold_labels.csv`. Every agent label must carry an
+evidence quote, and `verify_quote` checks that it appears word for word in the filing.
+
+**What we add.** Cao et al. ask *what* AI is used for. They do not ask whether the firm says it
+uses AI, plans to, or only mentions it, and as far as we can tell they check only their keyword step
+against human reading, not ChatGPT's labels. Our codebook adds two labels to each passage. Framing
+(talk, plan or use) separates claims of deployment from boilerplate, which matters because regulators
+have warned about "AI washing". Specificity (1–5) scores how concrete the claim is. Both are tested
+against human labels before the index uses them. We also restrict the scope to the 10-Ks of eight
+financial firms, where AI text is mostly about risk, regulation and oversight (C12 is 72% of the gold set).
+
+## 10. References
+
+- Bermejo, V. J., Gago, A., Gálvez, R. H., & Harari, N. (2025). LLMs outperform outsourced human
+  coders on complex textual analysis. *Scientific Reports, 15*, 40122.
+  https://doi.org/10.1038/s41598-025-23798-y
+- Cao, Y., Liu, M., Qiu, J., & Zhao, R. (2024). *Information in disclosing emerging technologies:
+  Evidence from AI disclosure* [Working paper]. SSRN. https://doi.org/10.2139/ssrn.4987085
+- Kristensen-McLachlan, R. D., Canavan, M., Kárdos, M., Jacobsen, M., & Aarøe, L. (2025). Are
+  chatbots reliable text annotators? Sometimes. *PNAS Nexus, 4*(4), pgaf069.
+  https://doi.org/10.1093/pnasnexus/pgaf069
 
 ## Part 3 — AI Classification and Guardrails
 

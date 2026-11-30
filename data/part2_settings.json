@@ -1,11 +1,14 @@
 {
-  "_comment": "Part 2 settings. Edit here - no code changes needed. See README section 'Part 2'.",
+  "_comment": "Part 2 settings. Edit here - no code changes needed. See README section 'Part 2'. TP3 scope (plan of Nov 24): 10-K only, FY2021-FY2025, 8 firms across 5 sectors.",
   "seed": 20261109,
-  "pilot_firms": ["jpm", "bac", "wfc", "c", "usb"],
+  "pilot_firms": ["jpm", "bac", "trow", "blk", "voya", "pfg", "met", "schw"],
+  "forms": ["10-K"],
+  "fiscal_years": [2021, 2025],
   "target_docs_min": 30,
   "target_docs_max": 50,
   "context_sentences": 1,
   "weak_window_sentences": 2,
   "max_passage_sentences": 6,
-  "max_passage_chars": 3000
+  "max_passage_chars": 3000,
+  "gold_sample_size": 60
 }
