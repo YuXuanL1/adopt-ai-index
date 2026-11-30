@@ -1,0 +1,22 @@
+{
+  "taxonomy_version": "v1.0",
+  "guardrails": "on",
+  "verification_scope": "passage_only",
+  "gold_total": 60,
+  "evaluated": 60,
+  "classified": 60,
+  "rejected": 0,
+  "complete": true,
+  "classification_coverage": 1.0,
+  "category_accuracy": 0.9,
+  "category_macro_f1": 0.8474254742547425,
+  "category_kappa": 0.7999999999999999,
+  "framing_accuracy": 0.9833333333333333,
+  "framing_macro_f1": 0.9711227284042817,
+  "framing_kappa": 0.9334811529933481,
+  "specificity_evaluated": 60,
+  "specificity_accuracy": 0.65,
+  "specificity_mae": 0.38333333333333336,
+  "specificity_weighted_kappa": 0.6666666666666667,
+  "passage_quote_verified_rate": 1.0
+}

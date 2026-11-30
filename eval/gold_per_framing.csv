@@ -1,0 +1,4 @@
+label,support,predicted_count,precision,recall,f1
+talk,51,52,0.9808,1.0,0.9903
+plan,2,2,1.0,1.0,1.0
+use,7,6,1.0,0.8571,0.9231

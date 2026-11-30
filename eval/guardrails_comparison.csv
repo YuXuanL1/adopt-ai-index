@@ -1,0 +1,27 @@
+metric,guardrails_off,guardrails_on,change_on_minus_off
+Sample Size,60.0000,60.0000,0.0000
+Classified Outputs,60.0000,60.0000,0.0000
+Rejected Outputs,0.0000,0.0000,0.0000
+Category Accuracy,0.4167,0.9000,0.4833
+Category Accuracy (Normalized IDs),0.6333,0.9000,0.2667
+Category Macro-F1,0.2598,0.8474,0.5876
+Category Kappa,0.2036,0.8000,0.5964
+Framing Accuracy,0.8167,0.9833,0.1667
+Framing Macro-F1,0.6582,0.9711,0.3129
+Framing Kappa,0.5238,0.9335,0.4097
+Specificity Evaluated,60.0000,60.0000,0.0000
+Specificity Accuracy,0.5500,0.6500,0.1000
+Specificity MAE,0.5333,0.3833,-0.1500
+Specificity Weighted Kappa,0.5361,0.6667,0.1306
+Invalid Category Outputs,15.0000,0.0000,-15.0000
+Invalid Category Rate,0.2500,0.0000,-0.2500
+Invalid Label Outputs,17.0000,0.0000,-17.0000
+Unverified Quotes in Classified Outputs,8.0000,0.0000,-8.0000
+Quote Verification Rate,0.8667,1.0000,0.1333
+Predicted Use Count,17.0000,6.0000,-11.0000
+False Use Predictions,10.0000,0.0000,-10.0000
+Use Precision,0.4118,1.0000,0.5882
+Use Recall,1.0000,0.8571,-0.1429
+C00 Correctly Identified,2.0000,8.0000,6.0000
+C00 Recall,0.2500,1.0000,0.7500
+C00 Missed,6.0000,0.0000,-6.0000
