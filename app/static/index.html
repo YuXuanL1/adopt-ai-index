@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the agent · AI Adoption Index</title>
+<style>
+  :root {
+    --ink:#0b1b33; --text:#1d2939; --muted:#667085; --faint:#98a2b3; --line:#e4e7ec; --line2:#d0d5dd;
+    --panel:#f7f8fa; --blue:#0a66ff; --navy:#0b1b33; --ok:#1a7f4b; --ok-bg:#f1faf5; --bad:#b42318; --bad-bg:#fef3f2;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.5 var(--sans); color:var(--text); background:#fff; }
+  .wrap { display:grid; grid-template-columns:minmax(320px, 36%) 1fr; min-height:100vh; }
+  /* ---------- left: run configuration ---------- */
+  .left { padding:10px; border-right:1px solid var(--line); }
+  .card { border:1px solid var(--line2); padding:22px 20px 0; }
+  .eyebrow { color:var(--blue); font-size:10px; letter-spacing:.16em; font-weight:600; text-transform:uppercase; }
+  h1 { font-family:var(--serif); font-weight:700; font-size:20px; color:var(--ink); margin:8px 0 6px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font-size:10.5px; margin:0 0 16px; }
+  .seg { display:grid; grid-template-columns:1fr 1fr; width:100%; max-width:360px; border:1px solid var(--line2); }
+  .seg button { border:0; background:#fff; padding:13px 12px; font:600 11px var(--sans); color:var(--text); cursor:pointer; text-align:left; }
+  .seg button small { display:block; font-weight:400; color:var(--faint); font-size:9.5px; margin-top:2px; }
+  .seg button.on { background:var(--navy); color:#fff; }
+  .seg button.on small { color:#c5cede; }
+  .seg button:disabled { opacity:.45; cursor:not-allowed; }
+  label.field { display:block; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:18px 0 7px; font-weight:600; }
+  textarea, select { width:100%; border:1px solid var(--line2); border-radius:0; padding:11px 12px; font:13px var(--sans); color:var(--text); background:#fff; }
+  textarea { min-height:78px; resize:vertical; }
+  textarea:focus, select:focus { outline:2px solid #c7dbff; border-color:var(--blue); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { border:1px solid var(--line2); background:#fff; padding:4px 9px; font:11px var(--sans); color:var(--text); cursor:pointer; text-align:left; }
+  .chip:hover { border-color:var(--blue); color:var(--blue); }
+  .toggle { display:flex; align-items:center; gap:8px; font-size:12px; }
+  .go { margin-top:20px; width:100%; padding:15px; border:0; background:var(--blue); color:#fff; font:600 12px var(--sans); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .go:disabled { opacity:.55; cursor:wait; }
+  .note { font-size:11px; color:var(--muted); margin-top:8px; min-height:16px; }
+  .note.warn { color:var(--bad); }
+  .meta { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:14px -20px 0; }
+  .meta div { padding:10px 8px; font:700 10.5px var(--sans); color:var(--ink); }
+  .meta div + div { border-left:1px solid var(--line); }
+  .meta b { display:block; font-size:8.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:2px; }
+  /* ---------- right: execution trace ---------- */
+  .right { padding:4px 14px 40px 22px; }
+  .trace-head { display:flex; justify-content:space-between; align-items:flex-start; }
+  .trace-head h2 { font-family:var(--serif); font-weight:400; font-size:17px; color:var(--ink); margin:8px 0 14px; }
+  .count { color:var(--blue); font:600 10px var(--sans); }
+  .rule { height:3px; background:var(--blue); margin-bottom:6px; }
+  .asked { font-family:var(--serif); font-style:italic; color:var(--muted); margin:12px 0 0 40px; font-size:13px; }
+  .model { font:10px ui-monospace, Menlo, monospace; color:var(--faint); margin-left:40px; }
+  ol.steps { list-style:none; margin:10px 0 0; padding:0; position:relative; }
+  ol.steps::before { content:""; position:absolute; left:13px; top:18px; bottom:18px; width:1px; background:var(--navy); }
+  ol.steps li { position:relative; padding:14px 0 6px 40px; }
+  .dot { position:absolute; left:1px; top:12px; width:25px; height:25px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:12px; }
+  li.run .dot { background:#fff; border:2px solid var(--blue); color:var(--blue); }
+  li.err .dot { background:var(--bad); }
+  .stage { font:700 8.5px var(--sans); letter-spacing:.14em; color:var(--faint); text-transform:uppercase; }
+  .row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .title { font-size:12.5px; color:var(--ink); margin-top:2px; }
+  .title code { font:10.5px ui-monospace, Menlo, monospace; color:var(--faint); margin-left:6px; }
+  .badge { font:700 8.5px var(--sans); letter-spacing:.1em; padding:4px 7px; border:1px solid #9fd8b8; color:var(--ok); background:var(--ok-bg); white-space:nowrap; text-transform:uppercase; }
+  .badge.run { border-color:#b2ccff; color:var(--blue); background:#f2f6ff; }
+  .badge.err { border-color:#fda29b; color:var(--bad); background:var(--bad-bg); }
+  .box { background:var(--panel); border-left:2px solid var(--line2); padding:12px 14px; margin-top:10px; font-size:12px; }
+  .box .k { color:var(--faint); font-size:10.5px; margin-right:6px; }
+  .box .sub2 { color:var(--muted); font-size:11px; margin-top:4px; }
+  details summary { cursor:pointer; color:var(--blue); font-size:10.5px; margin-top:6px; }
+  pre { white-space:pre-wrap; word-break:break-word; font:11px ui-monospace, Menlo, monospace; margin:6px 0 0; max-height:220px; overflow:auto; color:var(--text); }
+  .answer .box { background:#fff; border:1px solid var(--line); border-left:2px solid var(--ok); }
+  .answer .text { font-family:var(--serif); font-size:13.5px; line-height:1.6; color:var(--ink); }
+  .answer.err .box { border-left-color:var(--bad); }
+  .empty { color:var(--faint); padding:28px 0 0 40px; }
+  @media (max-width:860px) { .wrap { grid-template-columns:1fr; } .left { border-right:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="left">
+    <div class="card">
+      <div class="eyebrow">Ask the agent</div>
+      <h1>Any question. One auditable trace.</h1>
+      <p class="sub">Ask in plain English. The agent chooses its own tools: read the verified results, or open the 10-K and label every AI sentence again.</p>
+
+      <div class="seg">
+        <button id="m-replay" class="on" type="button">Cached replay<small>Recorded real run · demo safe</small></button>
+        <button id="m-live" type="button">Live run<small>Server execution</small></button>
+      </div>
+
+      <div id="replay-box">
+        <label class="field" for="replay">Recorded run</label>
+        <select id="replay"></select>
+      </div>
+
+      <label class="field" for="q">Question</label>
+      <textarea id="q" maxlength="400" placeholder="e.g. Why does Bank of America score 0 even though it mentions AI a lot?"></textarea>
+      <div class="chips" id="examples"></div>
+
+      <label class="field">Guardrails</label>
+      <div class="toggle"><input type="checkbox" id="guard" checked> <span id="guard-text">On: codebook, quote checks, verified results</span></div>
+
+      <button class="go" id="go" type="button"><span aria-hidden="true">✦</span> <span id="go-text">Ask the agent</span></button>
+      <div class="note" id="status"></div>
+      <div class="meta">
+        <div><b>Mode</b><span id="x-mode">–</span></div>
+        <div><b>Tool calls</b><span id="x-steps">–</span></div>
+        <div><b>Elapsed</b><span id="x-time">–</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="trace-head">
+      <div><div class="eyebrow">Execution trace</div><h2 id="trace-title">Ready</h2></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="rule"></div>
+    <div class="asked" id="asked"></div>
+    <div class="model" id="model"></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="empty" id="empty">Ask a question to see each step the agent takes.</div>
+  </section>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");   // escape first, then bold
+let mode = "replay", live = false, replays = [], t0 = 0, timer = null;
+let n = 0, pending = {}, lastText = "", calls = 0;
+
+function setMode(m) {
+  mode = m;
+  $("m-replay").classList.toggle("on", m === "replay");
+  $("m-live").classList.toggle("on", m === "live");
+  $("replay-box").style.display = m === "replay" ? "" : "none";
+  $("q").disabled = m === "replay";
+  $("guard").disabled = m === "replay";
+  $("go-text").textContent = m === "replay" ? "Play recorded run" : "Ask the agent";
+  if (m === "replay") pickReplay();
+}
+function pickReplay() {
+  const r = replays.find(r => r.id === $("replay").value);
+  if (r) { $("q").value = r.question; $("guard").checked = r.guardrails; guardText(); }
+}
+function guardText() {
+  $("guard-text").textContent = $("guard").checked ? "On: codebook, quote checks, verified results"
+                                                   : "Off: no codebook, no quote checks (for comparison)";
+}
+async function init() {
+  const [st, ex, rp] = await Promise.all(["api/status", "api/examples", "api/replays"].map(u => fetch(u).then(r => r.json())));
+  live = st.live_available;
+  $("m-live").disabled = !live;
+  if (!live) $("status").textContent = `Live runs are off on this server (${st.reason}).`;
+  $("examples").innerHTML = ex.examples.map(e => `<button class="chip" type="button">${esc(e)}</button>`).join("");
+  [...document.querySelectorAll(".chip")].forEach(c => c.onclick = () => { if (live) setMode("live"); $("q").value = c.textContent; });
+  replays = rp.replays;
+  $("replay").innerHTML = replays.length
+    ? replays.map(r => `<option value="${esc(r.id)}">${esc(r.question)}${r.guardrails ? "" : " (guardrails off)"}</option>`).join("")
+    : `<option value="">No recorded runs yet</option>`;
+  setMode(replays.length || !live ? "replay" : "live");
+}
+const inputText = inp => Object.entries(inp || {}).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`).join(" · ") || "no inputs";
+const pad = k => String(k).padStart(2, "0");
+
+function addStep(ev) {
+  $("empty").style.display = "none";
+  n += 1; calls += 1; $("x-steps").textContent = calls; $("count").textContent = `${calls} tool call${calls > 1 ? "s" : ""}`;
+  const li = document.createElement("li");
+  li.className = "run";
+  li.innerHTML = `<span class="dot">${n}</span>
+    <div class="row"><div><div class="stage">Step ${pad(n)}</div>
+      <div class="title">${esc(ev.label)}<code>${esc(ev.tool)}</code></div></div>
+      <span class="badge run">Running</span></div>
+    <div class="box"><span class="k">Input</span>${esc(inputText(ev.input))}<div class="res sub2">Working…</div></div>`;
+  $("steps").appendChild(li);
+  (pending[ev.tool] = pending[ev.tool] || []).push(li);
+}
+function finishStep(ev) {
+  const li = (pending[ev.tool] || []).shift();
+  if (!li) return;
+  li.className = ev.is_error ? "err" : "";
+  li.querySelector(".dot").textContent = ev.is_error ? "!" : "✓";
+  const b = li.querySelector(".badge");
+  b.className = "badge" + (ev.is_error ? " err" : ""); b.textContent = ev.is_error ? "Failed" : "Complete";
+  li.querySelector(".res").innerHTML = `<span class="k">Result</span>${esc(ev.summary)} · ${(ev.seconds ?? 0).toFixed(1)}s
+    ${ev.result ? `<details><summary>Raw tool output</summary><pre>${esc(ev.result)}</pre></details>` : ""}`;
+}
+function finalCard(kind, title, html) {
+  const li = document.createElement("li");
+  li.className = "answer" + (kind === "err" ? " err" : "");
+  li.innerHTML = `<span class="dot" style="${kind === "err" ? "" : "background:var(--ok)"}">${kind === "err" ? "!" : "✓"}</span>
+    <div class="row"><div><div class="stage">${kind === "err" ? "Stopped" : "Answer"}</div><div class="title">${esc(title)}</div></div>
+      <span class="badge${kind === "err" ? " err" : ""}">${kind === "err" ? "Stopped" : "Complete"}</span></div>
+    <div class="box"><div class="text">${html}</div></div>`;
+  $("empty").style.display = "none";
+  $("steps").appendChild(li);
+}
+function onEvent(ev) {
+  switch (ev.type) {
+    case "status": $("trace-title").textContent = ev.text || "Working…"; break;
+    case "replay_meta": $("model").textContent = ev.model ? `recorded run · ${ev.model}` : "recorded run"; break;
+    case "start": if (ev.model && !ev.replay) $("model").textContent = ev.model; break;
+    case "tool_call": $("trace-title").textContent = "Working…"; addStep(ev); break;
+    case "tool_result": finishStep(ev); break;
+    case "model_text": if ((ev.text || "").trim()) lastText = ev.text; break;
+    case "model_error": case "error": finalCard("err", "The run stopped", esc(ev.error)); break;
+    case "finish":
+      $("trace-title").textContent = "Analysis complete";
+      if (lastText) finalCard("ok", "Agent's answer", md(lastText));
+      break;
+  }
+}
+async function ask() {
+  const q = $("q").value.trim();
+  if (mode === "live" && !q) { $("status").textContent = "Type a question first."; return; }
+  if (mode === "replay" && !$("replay").value) { $("status").textContent = "No recorded run to replay yet."; return; }
+  n = 0; calls = 0; pending = {}; lastText = "";
+  $("steps").innerHTML = ""; $("empty").style.display = ""; $("empty").textContent = "Waiting for the agent's first step…";
+  $("model").textContent = ""; $("count").textContent = "";
+  $("asked").textContent = `“${q}”`; $("trace-title").textContent = "Working…";
+  $("x-mode").textContent = mode === "live" ? "Live server run" : "Cached replay"; $("x-steps").textContent = "0";
+  $("go").disabled = true; $("status").textContent = ""; $("status").className = "note";
+  t0 = Date.now(); timer = setInterval(() => $("x-time").textContent = ((Date.now() - t0) / 1000).toFixed(1) + "s", 200);
+  try {
+    const res = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, mode, guardrails: $("guard").checked, replay_id: $("replay").value }) });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.error || res.statusText); }
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        const line = chunk.split("\n").find(l => l.startsWith("data: "));
+        if (line) onEvent(JSON.parse(line.slice(6)));
+      }
+    }
+    if ($("trace-title").textContent !== "Analysis complete") $("trace-title").textContent = "Stopped";
+  } catch (e) {
+    $("trace-title").textContent = "Stopped"; $("status").className = "note warn"; $("status").textContent = e.message;
+  } finally {
+    clearInterval(timer); $("go").disabled = false;
+    if (!n && !$("steps").children.length) $("empty").textContent = "Ask a question to see each step the agent takes.";
+  }
+}
+$("m-replay").onclick = () => setMode("replay");
+$("m-live").onclick = () => { if (live) setMode("live"); };
+$("replay").onchange = pickReplay;
+$("guard").onchange = guardText;
+$("go").onclick = ask;
+init();
+</script>
+</body>
+</html>
