@@ -12,6 +12,8 @@
 | 2 — Taxonomy | `src/part2_label_tool.py` | One-file HTML labeling tool per coder; imports the exported sheet back |
 | 2 — Taxonomy | `src/part2_kappa.py` | Coder agreement (Cohen's kappa), disagreements sheet, `eval/gold_labels.csv` |
 | 2 — Taxonomy | `src/part2_skill_md.py` | `skills/ai-disclosure-labeling/SKILL.md`: the agent's codebook, built from `data/` |
+| 1 — TP3 data | `src/part1_edgar_pull.py --core --tenk 2021 2025` | The 40 10-Ks (8 core firms × FY2021–25) + `outputs/part1/tenk_manifest.csv` |
+| Agent (A) | `python -m agent.agent` | The tool-use agent: labels every AI passage → `outputs/agent/agent_labels.csv` |
 
 ## 1. Set up (once)
 
@@ -355,6 +357,145 @@ financial firms, where AI text is mostly about risk, regulation and oversight (C
 - Kristensen-McLachlan, R. D., Canavan, M., Kárdos, M., Jacobsen, M., & Aarøe, L. (2025). Are
   chatbots reliable text annotators? Sometimes. *PNAS Nexus, 4*(4), pgaf069.
   https://doi.org/10.1093/pnasnexus/pgaf069
+
+## TP3 data sourcing and compliance (Person A)
+
+**What we collect.** Annual reports (Form 10-K) for fiscal years 2021–2025 from 8 public
+firms across 5 sectors: JPMorgan Chase, Bank of America, T. Rowe Price, BlackRock, Voya
+Financial, Principal Financial, MetLife and Charles Schwab. That is one 10-K per firm per
+year, 40 in total. All 8 file 10-Ks with December fiscal year-ends, so the years line up.
+BlackRock's 10-Ks sit under two SEC IDs (CIK 1364742 through FY2023, 2012383 from FY2024,
+after its 2024 holding-company change); our code searches both.
+
+**Where it comes from.** Only SEC EDGAR, through SEC's official interfaces:
+- `data.sec.gov/submissions/` (JSON list of each firm's filings)
+- `www.sec.gov/Archives/edgar/data/` (the filed 10-K documents)
+
+We read structured data from SEC's API instead of scraping web pages, as the assignment
+requires where an API exists.
+
+**How we stay within SEC's rules** ([SEC: Accessing EDGAR Data](https://www.sec.gov/os/accessing-edgar-data)).
+SEC requires automated tools to declare who they are and caps traffic at 10 requests per
+second. Our client (`src/polite_http.py`):
+- sends a User-Agent with our team name and a shared team contact email on every request;
+- stays at 5 requests per second across all SEC hosts, half the published limit;
+- checks robots.txt before fetching a page;
+- caches every file, so a filing is never downloaded twice;
+- backs off when SEC signals overload (HTTP 403/429/5xx) and stops after 3 straight failures;
+- logs every request to `outputs/compliance/` so the run can be audited.
+
+**What we dropped, and why.**
+
+| Source | Decision | Reason |
+| --- | --- | --- |
+| Earnings-call transcripts (Seeking Alpha, Motley Fool) | Not collected | Their terms ban robots, scraping and data mining |
+| Press releases (PR Newswire) | Not collected | Terms ban scraping and using content to develop software or train AI |
+| News (NewsAPI, Reuters, etc.) | Not collected | NewsAPI's free plan is for development only; news sites are paywalled and licensed for personal use |
+| Company websites, incl. careers pages (job postings) | Not collected | Firm terms often ban automated copying (JPMorgan's do); dropped on instructor advice |
+| Earnings 8-Ks, proxies, 10-Qs | Not used in this phase | Scope frozen to 10-Ks so firms and years are comparable |
+| Private firms (Vanguard, Fidelity, TIAA) | Excluded | They file no 10-K |
+
+**Using an AI model on the text.** The agent sends short passages from public 10-K filings
+to Google's Gemini API (`gemini-3.5-flash-lite`) for planning and labelling; the code also
+supports Claude, Groq and GitHub Models. Only public SEC text is sent: no personal,
+confidential or client data.
+
+### Protecting client data
+
+- **No client data enters the system.** Every input is a public SEC filing. The client
+  shared no internal documents, and none are needed.
+- **The client is not identified.** We refer to her by role only (the author of a book
+  chapter on AI in retirement), in the code, the README, the poster and the presentation.
+- **Keys stay secret.** API keys and the EDGAR contact email live in a local `.env` file,
+  which git ignores, and in the hosting service's secret settings for the app. They are
+  never in code, logs or commits; `.env.example` holds placeholders only.
+- **Little is stored.** Raw filings and extracted text stay out of git and can be
+  re-downloaded from SEC at any time. The shared repository holds only derived data
+  (passages, labels, scores) plus the filing IDs needed to trace each one to EDGAR.
+
+### Simulated test data
+
+The automated tests (`python -m pytest -q tests`) never touch SEC or a model API: they use
+**synthetic 10-Ks** (`tests/fake_sec.py`) served from a fake cache, and a **fake model**
+that returns scripted answers. This lets anyone check the tools without a key or a network,
+and keeps test runs from adding load to SEC.
+
+How we keep the synthetic data realistic and useful:
+- **Same structure as real filings.** The fake 10-Ks copy the real layout: SEC's
+  submissions JSON, accession-number folders, HTML with "Item 1 / 1A / 7" sections and a
+  table of contents, five fiscal years, and long filler text, so the same parsing code runs.
+- **Built around known hard cases.** Each fake filing includes one example of each:
+  deployed use ("we deployed … to 200,000 employees"), a plan ("we plan to expand …"),
+  risk-factor text, a false positive ("AIG"), and AI appearing in later years only, so
+  trends can be checked. Tests also feed the agent an invented quote to confirm
+  `verify_quote` rejects it, retries once and then flags it.
+- **Known answers.** Because we wrote the fake text, we know exactly which sentences should
+  be found and how each should be framed. The tests assert those exact results.
+- **Checked against real data.** Every behaviour tested on synthetic data was confirmed on
+  the real 40 10-Ks: 278 AI passages found, 278 quotes verified, 0 flagged, with spot-checks
+  of JPMorgan's FY2025 labels against the codebook.
+
+**Storage and attribution.** Raw filings and extracted text stay in the team's working
+folders (excluded from git). The shared outputs are passages, labels and index scores. Every
+label carries a quote that is checked word for word against the filing, plus the filing's
+accession number, so any data point can be traced back to its source on EDGAR.
+
+**Limits.** A 10-K says what a firm chooses to disclose; it is not proof of internal AI use.
+Firms that write longer or more promotional filings can look more advanced. Sections are
+detected from "Item N." headings, which some firms (JPMorgan, for example) do not use
+consistently, so section tags are best-effort.
+
+## The agent (Person A)
+
+An LLM agent (Gemini by default) labels every AI passage in the 40 10-Ks. The model **plans**: it
+decides which tool to call next, with what inputs, and when it is done. Our code **acts**: it runs
+the tool and hands the result back. Every call is logged.
+
+**Run it** (needs `EDGAR_USER_AGENT` and one model key, e.g. `GEMINI_API_KEY`, in `.env`):
+
+```bash
+python3 src/part1_edgar_pull.py --core --tenk 2021 2025          # the 40 10-Ks + outputs/part1/tenk_manifest.csv
+python -m agent.agent --firm jpm --fy 2025 2025                    # one firm, one year
+python -m agent.agent --core --fy 2021 2025                        # all 8 core firms
+python -m agent.agent --core --fy 2021 2025 --guardrails off       # comparison run
+python -m pytest -q tests                                          # offline tests, no key or network
+```
+
+Options: `--provider gemini|anthropic|groq|github`, `--model`, `--max-steps` (default 120),
+`--offline` (cached SEC files only), `--planner scripted` (no model; for testing).
+
+**The 7 tools** (`agent/tools.py`, `agent/agent.py`). Each has a description and an input schema
+written for the model.
+
+| Tool | Owner | What it does |
+| --- | --- | --- |
+| `list_filings` | A | A firm's 10-Ks on EDGAR, one original per fiscal year (amendments skipped); reports missing years |
+| `fetch_filing` | A | Downloads one 10-K (cached), converts it to text, returns its size and sections, not the text |
+| `find_ai_passages` | A | One passage per AI sentence (focus sentence + one sentence each side), with section and exact character offsets; case-sensitive, so "AIG" is not AI; paged |
+| `get_codebook` | B | The labelling rules from `skills/ai-disclosure-labeling/SKILL.md` |
+| `classify_passage` | C | Category, framing, specificity, exact quote, rationale (`agent/classify.py` calls C's `src/part3_*.py`) |
+| `verify_quote` | C | Is the quote word for word in the 10-K? (`agent/verify.py`); a failed quote is re-labelled once, then flagged |
+| `score_firm` | D | The firm's index from the verified labels (`part4/`) |
+
+**How the loop is kept in check**
+- **Every tool call is logged** to `outputs/agent/runs/<run>/trace.jsonl`, with a `report.md` and `summary.json` per run.
+- **Steps are capped** (`--max-steps`). Long tool results are shrunk and paged, so the model always
+  receives valid JSON and nothing is silently skipped.
+- **A model failure** (overload, rate limit, bad key) ends the run cleanly and keeps the work done so far.
+- **After the run, code checks** any quote the agent did not verify itself
+  (`checked_by_code_not_agent` in `summary.json`).
+- **Fixed label set:** a category outside C00-C12, framing outside talk/plan/use or specificity
+  outside 1-5 makes a label invalid.
+- **Teammates' code plugs in without changing the loop:** `agent/classify.py`, `agent/verify.py` and
+  `part4/` replace clearly labelled stand-ins (`AGENT_STANDINS=1` forces the stand-ins, as the tests do).
+
+**Outputs** (team format, read by Part 4 and the app):
+- `outputs/agent/ai_passages.csv`: every AI passage with firm, fiscal year, section and text.
+- `outputs/agent/agent_labels.csv`: `passage_id, category, framing, specificity, evidence_quote,
+  quote_verified, rationale, model, guardrails`.
+
+**Result on the 8 core firms, FY2021-25:** 40 10-Ks, 278 AI passages, all 278 quotes verified, 0 flagged.
+AI passages per year: 7 (FY2021), 9, 48, 90, 124 (FY2025).
 
 ## Part 3 — AI Classification and Guardrails
 
