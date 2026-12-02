@@ -38,9 +38,44 @@ second. Our client (`src/polite_http.py`):
 | Private firms (Vanguard, Fidelity, TIAA) | Excluded | They file no 10-K |
 
 **Using an AI model on the text.** The agent sends short passages from public 10-K filings
-to the Anthropic API for labelling. The filings are public records, and no personal or
-confidential data is involved. The API key is kept in a local `.env` file (or Streamlit
-secrets in the hosted app) and is never committed to the repository.
+to Google's Gemini API (`gemini-3.5-flash-lite`) for planning and labelling; the code also
+supports Claude, Groq and GitHub Models. Only public SEC text is sent: no personal,
+confidential or client data.
+
+### Protecting client data
+
+- **No client data enters the system.** Every input is a public SEC filing. The client
+  shared no internal documents, and none are needed.
+- **The client is not identified.** We refer to her by role only (the author of a book
+  chapter on AI in retirement), in the code, the README, the poster and the presentation.
+- **Keys stay secret.** API keys and the EDGAR contact email live in a local `.env` file,
+  which git ignores, and in the hosting service's secret settings for the app. They are
+  never in code, logs or commits; `.env.example` holds placeholders only.
+- **Little is stored.** Raw filings and extracted text stay out of git and can be
+  re-downloaded from SEC at any time. The shared repository holds only derived data
+  (passages, labels, scores) plus the filing IDs needed to trace each one to EDGAR.
+
+### Simulated test data
+
+The automated tests (`python -m pytest -q tests`) never touch SEC or a model API: they use
+**synthetic 10-Ks** (`tests/fake_sec.py`) served from a fake cache, and a **fake model**
+that returns scripted answers. This lets anyone check the tools without a key or a network,
+and keeps test runs from adding load to SEC.
+
+How we keep the synthetic data realistic and useful:
+- **Same structure as real filings.** The fake 10-Ks copy the real layout: SEC's
+  submissions JSON, accession-number folders, HTML with "Item 1 / 1A / 7" sections and a
+  table of contents, five fiscal years, and long filler text, so the same parsing code runs.
+- **Built around known hard cases.** Each fake filing includes one example of each:
+  deployed use ("we deployed … to 200,000 employees"), a plan ("we plan to expand …"),
+  risk-factor text, a false positive ("AIG"), and AI appearing in later years only, so
+  trends can be checked. Tests also feed the agent an invented quote to confirm
+  `verify_quote` rejects it, retries once and then flags it.
+- **Known answers.** Because we wrote the fake text, we know exactly which sentences should
+  be found and how each should be framed. The tests assert those exact results.
+- **Checked against real data.** Every behaviour tested on synthetic data was confirmed on
+  the real 40 10-Ks: 278 AI passages found, 278 quotes verified, 0 flagged, with spot-checks
+  of JPMorgan's FY2025 labels against the codebook.
 
 **Storage and attribution.** Raw filings and extracted text stay in the team's working
 folders (excluded from git). The shared outputs are passages, labels and index scores. Every
