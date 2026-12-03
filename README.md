@@ -65,9 +65,9 @@ not precise rankings.
 | --- | --- | --- | --- |
 | Vidushi Bist | Person A: data sourcing, compliance and the agent | [@vidushi998](https://github.com/vidushi998) | Master of AI Systems Management student at Carnegie Mellon University with a background in Computer Science. She is interested in the intersection of AI and finance, and on this project built the data pipeline from SEC EDGAR and the LLM agent with its custom tools. |
 | Yu-Hsuan Li | Person B: AI-use taxonomy and codebook | [@YuXuanL1](https://github.com/YuXuanL1) | Master of AI Systems Management student at Carnegie Mellon University with a background in Information Systems Management. |
-| [Name C] | Person C: classifier, guardrails and evaluation | [@github-username-C](https://github.com/github-username-C) | [1–2 sentence bio] |
-| [Trisha Sharma] | Person D: index construction and the Ask the Agent app | [@trisha30904](https://github.com/trisha30904) | [Mathematical Analytics and Operations Research recent grad from UC Davis] |
-| [Name E] | Person E: dashboard design | [@github-username-E](https://github.com/github-username-E) | [1–2 sentence bio] |
+| Han Yang | Person C: classifier, guardrails and evaluation | [@YHhange](https://github.com/YHhange) | Master of AI Systems Management student at Carnegie Mellon University with a background in Computer Science, Data Science and Applied Math. |
+| Trisha Sharma | Person D: index construction and the Ask the Agent app | [@trisha30904](https://github.com/trisha30904) | Master of Science in AI Systems Management with a background in Mathematical Analytics and Operations Research |
+| Megan Lin | Person E: dashboard design | [@meganxlin](https://github.com/meganxlin) |  Master of AI Systems Management student at Carnegie Mellon University with a background in Data Science. |
 
 ## Project scope
 
