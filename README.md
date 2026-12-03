@@ -64,7 +64,7 @@ not precise rankings.
 | Member | Role | GitHub | Bio |
 | --- | --- | --- | --- |
 | Vidushi Bist | Person A: data sourcing, compliance and the agent | [@vidushi998](https://github.com/vidushi998) | Master of AI Systems Management student at Carnegie Mellon University with a background in Computer Science. She is interested in the intersection of AI and finance, and on this project built the data pipeline from SEC EDGAR and the LLM agent with its custom tools. |
-| [Name B] | Person B: AI-use taxonomy and codebook | [@github-username-B](https://github.com/github-username-B) | [1–2 sentence bio] |
+| Yu-Hsuan Li | Person B: AI-use taxonomy and codebook | [@YuXuanL1](https://github.com/YuXuanL1) | Master of AI Systems Management student at Carnegie Mellon University with a background in Information Systems Management. |
 | [Name C] | Person C: classifier, guardrails and evaluation | [@github-username-C](https://github.com/github-username-C) | [1–2 sentence bio] |
 | [Trisha Sharma] | Person D: index construction and the Ask the Agent app | [@trisha30904](https://github.com/trisha30904) | [Mathematical Analytics and Operations Research recent grad from UC Davis] |
 | [Name E] | Person E: dashboard design | [@github-username-E](https://github.com/github-username-E) | [1–2 sentence bio] |
